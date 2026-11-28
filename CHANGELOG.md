@@ -2,6 +2,12 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.78.0 — 2026-11-28
+
+**Page audit now checks the platform too.** Send a link and say *"audit this page"*: besides the text, PARASITER now looks at the platform behind it. How the page was put there (a post, a static page, a profile, an automated clone), why Google indexes it, 3–10 other affiliate posts on the same platform with dates, and the main question: **do pages on this platform reach the Google top 10** for this product and its neighbours, and who ranks there instead. Plus what the platform's own rules say about promotion, affiliate links and your niche. You get two scores, **Page NN/100 · Platform NN/100**, and a clear verdict: post now, test 1–3 posts, or skip. This works on every plan, Free included; the full platform checks and scoring are on Pro and Insider.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.77.0 — 2026-11-28
 
 From Daniel's test of 0.76.0 on the Free plan — thank you!

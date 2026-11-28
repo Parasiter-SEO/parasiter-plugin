@@ -1,6 +1,6 @@
 ---
 name: page-audit
-description: Audit a parasite SEO or affiliate page by link or pasted text and find why it does not get clicks or sales — snippet and title, first screen, quick facts and deals box, author block, table of contents and headings, structure for the content type, CTAs, honesty and disclosure, platform fit, readability, indexing — with a 0–100 score and a prioritized fix list. Use when the user asks to check, review, audit or improve a page, article or post, asks "why no sales", or before publishing a draft.
+description: Audit a parasite SEO or affiliate page by link or pasted text and find why it does not get clicks or sales — snippet and title, first screen, quick facts and deals box, author block, table of contents and headings, structure for the content type, CTAs, honesty and disclosure, platform fit, readability, indexing — with a 0–100 score and a prioritized fix list; plus the platform behind the page (how the page was added, why it is indexed, other posts there, whether they reach the Google top 10, the platform's rules) with a 0–100 platform score and a verdict on whether to post there. Use when the user asks to check, review, audit or improve a page, article or post, asks "why no sales", or before publishing a draft.
 ---
 
 # Page Audit
@@ -46,10 +46,14 @@ The user must always know what to type next. End every reply with a short number
 Options that usually fit after this part (adapt to the user's products and words):
 - If the article already carries the writer's self-check line ("Check by Rumer's rules: N/100 …"), don't offer an audit first: option 1 is "write the next one" (the next topic of the approved list) or "I published" (send the links), and a full audit only as the last option.
 - "apply the fixes" — rewrite with every fix
+- "analyze <the domain that ranks instead>" — the lead found in the top 10
+- "where else can this rank" — platforms that do rank for this query
 - "second opinion" — a fresh-eyes review
 - "make the snippet photo"
 
 Part of PARASITER by Rumer (Affiliate Credo).
+
+**Every audit has two parts — RULE (№92):** the page (Steps 1–3) and the platform behind it (Step 4). An audit of a page given by link never ends with the content score alone.
 
 Ranking is not the problem — conversion is. A page that ranks but does not sell usually fails in the first screen: no reason to trust the author, no clear offer, no decision help. This audit checks the page the way a buyer reads it.
 
@@ -101,6 +105,20 @@ Fastest win: [one change]
 If there is no photo under the title, it is always in the list: "Add a real product photo at the top — it is what Google takes for the snippet image." Then the free way, in this order (from `post-illustrations`, "How we work with images"): the user's own or the merchant's real product photo; otherwise one ready cover prompt in a code block with the link [Open Gemini](https://gemini.google.com) — free, about 30 seconds (ChatGPT / DALL·E only if the user already pays for it). Missing infographics: Claude draws them in the chat as JPG for free. If the user hasn't heard it yet, add the one line once: "How we work with images: infographics I draw myself, the cover is made free in Gemini from my prompt — 30 seconds."
 
 Give rewritten fragments for the top 1–3 critical issues (new title, quick facts box, author intro, CTA) — ready to paste. Offer to rewrite the whole page with sales-review-writer.
+
+## Step 4 — The platform behind the page (№92)
+
+Always for a page with a URL; for pasted text ask for the platform and run what can be run. Method: `references/platform-part.md` (from the server, free), scored with `platform-analyzer/references/scoring.md` and checked with `platform-analyzer/references/checks.md` (full on Pro / Insider, short outline on Free). Covers:
+1. **How the page was added** — page type, automation signs, clones on the same account / subdomain.
+2. **Why it is indexed** — `site:` the subdomain or profile, the exact title in quotes, how fast new posts there get in.
+3. **Other posts on the platform** — 3–10 recent affiliate posts, same niche first, links with dates.
+4. **Top 10** — 2–3 buyer queries for the page's product and 1–2 for neighbour products: does the platform rank, and who ranks instead.
+5. **Rules** — the platform's policy on spam, affiliate links, auto-generated content and the niche, with the link.
+6. **Platform score 0–100 → verdict** (post now · test 1–3 posts · only if nothing better · skip) with the labels line.
+
+Free web search first; the user's own SerpApi / DataForSEO only for the top-10 queries, cost shown first when it is more than ~5 searches. `platform_get` first — a platform already in Rumer's base gets its note and examples from there.
+
+The report starts with one line carrying both scores: `Page NN/100 · Platform NN/100 → [verdict]`.
 
 ## Rules
 
