@@ -44,10 +44,11 @@ The user must always know what to type next. End every reply with a short number
 - **Mark tried:** on this skill's first real run in the session, add or update its line under `tried:` in `parasite-seo-profile.md` (`- <skill> · YYYY-MM-DD · <what, 3–6 words>`; agents too, marked `agent`). **Usage stats (№78):** at the same moment call `usage_event` with the skill name (and once more with `agent` when an agent runs; `mode` lite or full) — names only, never a page, product, query or text; skip it when the profile says `usage_stats: off`, the key is missing, or the server tools are unavailable. When the user seems lost or asks what else there is, add: "All PARASITER functions: say **help**."
 
 Options after an article — in this order (adapt to the user's products and words; the article was already checked by Rumer's rules in Step 6, so a full audit is never option 1):
-1. "Write the next one" — #N of the approved list: <title> (<score>/12). Only when the profile's `topics:` has a topic still `todo`; otherwise "pick the next topics".
-2. "I published" — send the links whenever you publish, one or several, in any form (a screenshot works too); then the after-publish steps run (Step 8; logging, indexing and the check queue need Pro — on Free, say "I published" anyway and get the open / links / noindex check).
-3. "Full independent audit" — optional, a second reader scores the page (only as the last option).
-"1", "yes", "ok", "go" = write the next topic right away.
+1. **"Same topic for <Platform>"** — a new, unique article on this topic for the user's top platform that doesn't have it yet (Step 7, №93): "<Platform> — your #1 / ★ platform, no page on this topic there yet; new title and angle: <content type>". Always option 1 while a recommended platform without this topic is left. Right above the options, one firm line: "The research is done — the same topic on <Platform> is your quickest next page. Write it?"
+2. "Write the next one" — #N of the approved list: <title> (<score>/12). Only when the profile's `topics:` has a topic still `todo`; otherwise "pick the next topics". When no platform is left for this topic, this becomes option 1.
+3. "I published" — send the links whenever you publish, one or several, in any form (a screenshot works too); then the after-publish steps run (Step 8; logging, indexing and the check queue need Pro — on Free, say "I published" anyway and get the open / links / noindex check).
+4. "Full independent audit" — optional, a second reader scores the page (only as the last option).
+"1", "yes", "ok", "go" = write the same topic for the recommended platform right away (or the next topic, when the topic is already on every recommended platform).
 
 Part of PARASITER by Rumer (Affiliate Credo).
 
@@ -190,18 +191,22 @@ One line before the article says the platform's specifics if any ("Prezi — the
 4. Ask what to change. Iterate section by section; keep everything the user did not ask to change.
 5. When the user publishes it, offer once to save the final `.docx` with the page in the journal (`work-log` Mode 11 `source`), so it can be republished if the page is removed.
 
-Then the Next steps above: next topic first, "I published" second, the full audit only last.
+Then the Next steps above: the same topic for the recommended platform first (Step 7), the next topic second, "I published" third, the full audit only last.
 
-## Step 7 — Roll the topic out to the user's other platforms
+## Step 7 — Same topic, next platform: offer it right after every article — RULE (Rumer, №93)
 
-Rumer's way of working: once a topic is researched and written for one platform, it goes to **all** the user's priority platforms the same day, each in that platform's own format. One research, several pages, several chances to rank and to be in "Discussions and forums" or the AI Overview.
+Rumer's way of working: the expensive part of an article is the research — links, product facts, prices, the brief, the angle, the author's edits. Once that exists, the cheapest next page is **the same topic on another platform, written as a unique article**. So after **every** delivered article (and after every edit round the user approves), PARASITER recommends it at once and clearly — it does not wait for the user to publish or ask. One research, several pages, several chances to rank and to be in "Discussions and forums" or the AI Overview.
 
-1. Right after delivering the article, run `work-log` `rollout --topic "<topic>"` (or check the user's platform base yourself): it lists the user's active platforms that do **not** have this topic yet, priority platforms first, with the format each one needs.
-2. Offer in one line: "This topic is not on Firstory, Thermaltake and Gamma yet — make those versions now?" When the user agrees, produce each version in turn (or, if the user writes with another AI tool, a ready prompt per platform that carries the brief, the facts box, the links and the angle).
-3. **Every version is a new page, not a copy:** a different title and angle or content type per platform (best-of on the book, A vs B on the forum, "questions buyers ask" on the podcast, a visual comparison on Gamma), the platform's format from `references/platform-formats.md`, the same verified facts and the user's own links. Near-duplicates get filtered by Google and can pull each other down.
-4. After the user publishes each one, `work-log` logs it (`published` + the topic), so coverage, `ideas` and the check queue see the whole topic across platforms.
-
-Rollout is offered after the user's links come back (Step 8, point 5), not before the next article of the batch — users write a batch first and publish later.
+1. **Which platform to recommend** (one, plus up to 2 more by name) — in this order:
+   - the user's own platforms without this topic: `work-log` `rollout --topic "<topic>"` (the user's rank and ★ first, then where their pages rank or earn best);
+   - no journal or nothing left there → the default platforms in the writer profile, then the platforms the user mentioned in this chat;
+   - nothing of the user's → 1–3 platforms from the PARASITER platform base that fit the niche and a different format (`platforms_search`, the user's plan limits), labelled "recommended by PARASITER".
+   Say why in a few words ("your #1 platform", "★ priority", "your pages rank there", "top in the base for supplements"). The choice stays the user's: recommend firmly, never write "post here" as an order, and any other platform they name is fine.
+2. **Offer it as option 1 of the Next steps**, with one firm line above the options: "The research is done — the same topic on Gamma (your ★ platform, no page on it yet) is your quickest next page. Write it? Also free for this topic: Medium, Thermaltake." Never drop the offer silently; the user may say no or "later".
+3. **Every version is a new page, not a copy:** a different title and angle or content type per platform (best-of on the book, A vs B on the forum, "questions buyers ask" on the podcast, a visual comparison on Gamma), the platform's format from `references/platform-formats.md`, rewritten text — never the same paragraphs reworded — with the same verified facts, prices with the checked date, the same author and the user's own links. Near-duplicates get filtered by Google and can pull each other down. Reuse the brief, links and `product-researcher` table — don't ask again what is already known.
+4. **Keep going until the topic is covered:** after each version, recommend the next platform without this topic the same way. Record each one in the profile's `topics:` line (`written YYYY-MM-DD · medium, gamma`) so the next offer skips it. When the topic is on every recommended platform, say so in one line ("This topic is now on all 4 of your main platforms") and option 1 becomes the next topic.
+5. If the user writes with another AI tool, the version for each platform can come as a ready prompt that carries the brief, the facts box, the links and the angle.
+6. After the user publishes each one, `work-log` logs it (`published` + the topic), so coverage, `ideas` and the check queue see the whole topic across platforms. Step 8 point 5 repeats the offer for platforms still missing after the links come back.
 
 ## Step 8 — "I published": links come in a batch
 
@@ -211,7 +216,7 @@ Users write several articles, publish them later and send the links together —
 2. **Check** each page opens, the affiliate links are there and work, and there is no noindex.
 3. **Indexing** by the user's `indexing:` setting: the clean list of URLs for their indexer now, or at the recheck for pages still out (no free tricks — only the own-site way when the user has a site in Search Console).
 4. **Check queue:** index in 3–7 days, positions in 14 days — say the dates.
-5. **Rollout:** offer the same topics on the other platforms the user chose (Step 7) — a new angle per platform.
+5. **Rollout:** for each published topic still missing on the user's recommended platforms, offer it again (Step 7) — a unique new article per platform, the top platform first.
 
 Report it as a short table (page · platform · live · links · noindex · sent to indexing · next check) and the Next steps.
 

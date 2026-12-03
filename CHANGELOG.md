@@ -2,6 +2,12 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.79.0 — 2026-12-03
+
+**Same topic, next platform — right after every article.** The research for an article is the hard part: links, product facts, prices, the angle, your edits. Now, as soon as an article is ready, PARASITER recommends the quickest next page: **the same topic on your next platform** that doesn't have it yet — your #1 / ★ platform first, then where your pages rank best; with no base yet, a platform from Rumer's base that fits your niche. It says why it picked it, and you write it with one word: reply **"1"** or **"yes"**. Every version is a **new, unique article** — new title, new angle or content type, that platform's format — with the same verified facts, prices and your affiliate links, never a reworded copy. It keeps going platform by platform until the topic is on all your main platforms, then moves to the next topic. The choice of platform is always yours: name any other one, or say *"next topic"*.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.78.0 — 2026-11-28
 
 **Page audit now checks the platform too.** Send a link and say *"audit this page"*: besides the text, PARASITER now looks at the platform behind it. How the page was put there (a post, a static page, a profile, an automated clone), why Google indexes it, 3–10 other affiliate posts on the same platform with dates, and the main question: **do pages on this platform reach the Google top 10** for this product and its neighbours, and who ranks there instead. Plus what the platform's own rules say about promotion, affiliate links and your niche. You get two scores, **Page NN/100 · Platform NN/100**, and a clear verdict: post now, test 1–3 posts, or skip. This works on every plan, Free included; the full platform checks and scoring are on Pro and Insider.
