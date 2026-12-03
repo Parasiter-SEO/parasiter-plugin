@@ -2,6 +2,18 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.80.0 — 2026-12-03
+
+From Rumer's own forum test of Platform Finder.
+
+**No more "live" platforms that are actually dead.** The quick built-in search sometimes showed removed threads, redirects to a forum's front page or "site unavailable" pages as working. Now a platform is shown as working only after two real checks: its position and post date come from real Google on your SerpApi or DataForSEO, and its example post and section pass a real status check. A removed thread, a redirect to the index or an "unavailable" page is dropped before you see it; a site that blocks the check is marked "open by hand". Finds from the built-in search alone are labelled "found in web search — not verified" and stay out of the working list. SerpApi first while it has searches, then DataForSEO with the cost shown first.
+
+**Forums: semi-abandoned only.** We now hunt semi-abandoned and abandoned forums: sign-up still open, but the real community is gone, so nobody cleans up your posts. Each forum shows the date of its last real post and its status — abandoned or semi-abandoned. Forums with fresh real discussions (last posts minutes or days ago, staff online) are dropped: moderators there remove reviews fast. Say *"find new forums"*.
+
+**How Platform Finder improves.** Rumer tests it himself on his own searches, goes through the platforms one by one, checks every result by hand, and after each test run the rules get corrected. This release is the result of one such run.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.79.0 — 2026-12-03
 
 **Same topic, next platform — right after every article.** The research for an article is the hard part: links, product facts, prices, the angle, your edits. Now, as soon as an article is ready, PARASITER recommends the quickest next page: **the same topic on your next platform** that doesn't have it yet — your #1 / ★ platform first, then where your pages rank best; with no base yet, a platform from Rumer's base that fits your niche. It says why it picked it, and you write it with one word: reply **"1"** or **"yes"**. Every version is a **new, unique article** — new title, new angle or content type, that platform's format — with the same verified facts, prices and your affiliate links, never a reworded copy. It keeps going platform by platform until the topic is on all your main platforms, then moves to the next topic. The choice of platform is always yours: name any other one, or say *"next topic"*.

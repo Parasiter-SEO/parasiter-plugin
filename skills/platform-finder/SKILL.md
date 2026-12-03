@@ -115,6 +115,15 @@ Details:
 
 **Blocked hosts are not dropped — RULE (№91).** When a host blocks automatic fetches (403 / 429 / captcha / timeout), `platformscan.py` (scan, `--check-urls`, `--verify`) looks for free evidence elsewhere: the RSS / Atom feed → the sitemap → the platform's public API (Discourse, Flarum, Reddit, WordPress). Found → the page stays in the list marked **"blocked — evidence from <source> (date)"** (Evidence column; indexing not verified); the API says the topic does not exist → removed. Google's cache no longer exists — the indexed snippet comes from targeted verification (`site:`), so a blocked page is a good pick for it. Without a shell, do the same by hand in that order. Only when nothing is found anywhere: "could not verify — open by hand".
 
+**Discovery is not proof — RULE (№94).** From Rumer's forum test of 3 Dec 2026: the built-in web search and its page reader showed dead forums as live (a wpForo thread with 404, JavaScript redirects to the forum index, a "site currently unavailable" page, forums long gone). So:
+- The built-in search finds candidates only. A platform is shown as working only after (1) a real Google SERP on the user's SerpApi or DataForSEO (position and post date read from Google) and (2) a real HTTP status check of its example page and section — `platformscan.py --check-urls` or DataForSEO on-page instant pages: **200 + no noindex** = live; **404 / 410, a redirect (HTTP, JavaScript or meta refresh) to the index, home or login page, an "unavailable / not found" page** = removed; **403 / Cloudflare** = "open by hand", never live. The page reader's own summary ("appears live") never counts.
+- Source order for every search: SerpApi while it has searches → DataForSEO (cost shown first) → built-in search only as discovery, its finds labelled **"found in web search — not verified"** and kept out of the working table. The user's SerpApi balance is used up → say so and go to DataForSEO, never silently fall back to the built-in search.
+
+**Forums: semi-abandoned only — RULE (№95).** From the same test (Rumer: "if there are many fresh discussions, last messages 17 minutes ago — it doesn't fit, we look for semi-abandoned forums"). For every forum record the **date of the newest real (non-spam) post** and its activity, by the forum pattern's §3 activity filter:
+- **abandoned** (newest real post older than ~6 months, content stuck in old years, guests only online) and **semi-abandoned** (real posts rare, older than ~2 months, spam left up for weeks) → shown;
+- **active** (real discussions from today or the last weeks, many members or staff online, sponsors, daily threads) → dropped before showing, one line "dropped: live community — moderated". Brand / vendor help forums with live staff and big live hobby communities are dropped the same way, even when spam ranks there.
+- The forum table always has the columns **Last real post** and **Activity**. A forum the user asks for by name is checked and shown with its activity, whatever it is.
+
 **Never shown:** stop types and blacklisted sites (`references/exclusions.md`, the live list comes from the server), platforms whose example pages are removed, and the author's own posts as examples (filtered by the server). The author's private platforms are never named, not even as "skipped".
 
 Reply in the user's language.
@@ -239,7 +248,7 @@ D. Everything — A, then B on the searches left, then C only for what is still 
 **5. Output** — one row per platform, the user should be able to act from the row without searching:
 ```
 New platforms · [category] · [niche, language] · checked [date] · by Rumer's pattern · links opened [date]
-| # | Platform | Class | Discovery | Home | Sign-up | Live example (only if it opens) | Thread availability | Indexing eligibility | Evidence | Policy | History | Software | Topic · language | Affiliates (newest post / clean) | Wave | Indexing | Filters | Verdict |
+| # | Platform | Class | Discovery | Home | Sign-up | Live example (only if it opens) | Thread availability | Indexing eligibility | Evidence | Policy | History | Software | Topic · language | Last real post · Activity (forums, №95) | Affiliates (newest post / clean) | Wave | Indexing | Filters | Verdict |
 ```
 Home and Sign-up are clickable links in every row (№84: full `https://` URLs in `[text](url)` form, never a bare domain). The "Live example" cell is a link only for a post that opened; otherwise "none live" or "clean — no posts yet". Under the table no list of example links that were not checked.
 Order: follow with a live wave → clean → fading ("check"). Closed ones only as a count line. Same exclusions and the local private filter as in every step; the author's private platforms are never named. ★ up to 3 with the reason; the user chooses by numbers and the choice is saved as in Step 5 (state `testing`). Never register or post for the user.
