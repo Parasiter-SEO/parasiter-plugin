@@ -12,6 +12,8 @@ From Rumer's own forum test of Platform Finder.
 
 **How Platform Finder improves.** Rumer tests it himself on his own searches, goes through the platforms one by one, checks every result by hand, and after each test run the rules get corrected. This release is the result of one such run.
 
+**Indexing: variants with reasons, honest sources.** Ask *"which indexer should I use?"* and you get 2–3 variants for your case — cheap start (SpeedyIndex only), two steps (SpeedyIndex, then Rapid URL Indexer for what is still out, both paid only for results) or two services at once for your ★ pages — each with why, the recommended one marked; you pick by number. Rumer's indexer comparison now adds the 2025 BHW study, Indexing Expert and Indexing Fire, and warns that most "best indexer" lists online are paid for by an indexer — and which services share one owner. Once you have 10+ checked submissions, your own stats decide.
+
 **Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
 
 ## 0.79.0 — 2026-12-03
