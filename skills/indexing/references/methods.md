@@ -10,9 +10,9 @@
 
 Links from indexed pages, links inside the platform, posts on X / Reddit / Pinterest / LinkedIn / Quora, YouTube descriptions, Google Sites or Blogger pages, RSS, pings: in Rumer's experience none of them gets parasite pages indexed. Never offer them. The only free way is the user's **own site in Search Console** (below); everything else is a paid indexing service.
 
-## Instant indexing (say it, never name the tools)
+## Instant indexing (named since 0.81.0)
 
-"There are instant indexing services: a page usually gets into the index within one to a few minutes. They are paid — one link can cost about $0.50. They really work. The specific tools are Rumer's secret: finding one is your own honest task — some work only through a Telegram bot, some have their own sites."
+"There are instant indexing services: Googlebot comes to the page within seconds to minutes, not days. They are paid, and their speed claims come from the vendors themselves — a fast crawl is not yet indexing. Rumer's list with prices and what is really known about each one is in his indexer comparison." Name the services from Rumer's comparison (`method_get` `indexers`, section "Instant indexing services") — Rapid Indexer, Indx.it, Sinbyte Instant and the Telegram-bot indexers — with what is a vendor claim and what is tested. Instant is for 1–10 pages that matter today, never for bulk.
 
 ## Own site only — the one free way
 

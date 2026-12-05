@@ -2,6 +2,12 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.81.0 — 2026-12-05
+
+**Instant indexing services are now named.** Before, PARASITER only said that instant indexers exist and kept the names secret. Now Rumer's indexer comparison has its own section for them: Rapid Indexer, Indx.it, Sinbyte Instant and the Telegram-bot indexers (SpeedyIndex, Link Indexing Bot, IndexBotik) — each with its price, what the vendor claims and what was actually tested. Honest notes come with them: a fast Googlebot visit is not yet indexing, the "minutes" claims are mostly the vendors' own, the "top instant indexer" rankings you find online are posted by the vendors themselves, and "instant indexing" plugins built on Google's Indexing API work only for your own site, not for parasite pages. Ask *"which indexer should I use?"* — for a page that must be in Google today, instant is now one of the variants, with why. Pro and Insider.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.80.0 — 2026-12-03
 
 From Rumer's own forum test of Platform Finder.

@@ -52,7 +52,7 @@ Part of PARASITER by Rumer (Affiliate Credo). Plan: **Pro**. Reply in the user's
 
 A page that is not in Google can't rank and can't earn. **There are no free tricks — RULE (Rumer, №27).** Links from indexed pages, links inside the platform, posts on X, Pinterest, Reddit, YouTube descriptions, pings: in Rumer's experience none of it gets parasite pages indexed, so never offer them. Two ways only:
 1. **Your own site + Google Search Console (free)** — only for users with their own site verified in Search Console: link the new page from a page of their site and request indexing of *that own page* in Search Console. No own site → don't mention this way.
-2. **An indexing service (paid)** — the main way: regular services (results in days, about $0.03–0.25 per URL, `references/indexers.md`) and instant services (see "Instant indexing" below).
+2. **An indexing service (paid)** — the main way: regular services (results in days, about $0.03–0.25 per URL, `references/indexers.md`) and instant services — Googlebot within minutes (Step 2 and `references/indexers.md`).
 This skill picks the service, gives the clean list, logs what was sent and remembers what worked. **The user sends pages to indexers themselves** (their dashboard, Telegram bot or plugin), to one service or several; PARASITER never sends, never holds indexer keys and never buys credits.
 
 Files: `references/indexers.md` (top services, prices, refunds, API, test results, checked date), `references/methods.md` (the own-site way, what Google says, blockers, how to check). Settings live in the user's profile `parasite-seo-profile.md` under `indexing:` (the services they use, alone or mixed, and when they send).
@@ -77,7 +77,7 @@ Why: Free users say they will buy when they see a result. A page that is not in 
 5. **Recheck (day 4–8):** "is my page indexed?" → the free check (`site:` search) or the user's own SerpApi free plan / DataForSEO with the cost shown first. Indexed → `free_event` `page_indexed` and one line: "Your page is in Google — next: its position". Still out after day 8 → Step 1 again on that page (what blocks it), never resend before day 7.
 6. **One 🔒 line, once per session, after a real result:** "🔒 Pro: Rumer's comparison of the top indexers and mixes for ★ pages, indexing stats by service, rechecks on schedule and Telegram alerts — <upgrade link>".
 
-7. **Instant indexing — say it once in Free mode too**, after the SpeedyIndex steps (the same words as Step 2): instant indexing services exist and really work (a page in the index within minutes, paid, about $0.50 a link); Rumer keeps his tools secret, finding one is the user's own honest task — some work only through a Telegram bot, some have their own sites. Never name one.
+7. **Instant indexing — say it once in Free mode too**, after the SpeedyIndex steps (the same words as Step 2): instant indexing services exist (Googlebot within minutes, paid, speed claims are the vendors' own). The names and Rumer's notes on each are Pro — show them as part of the 🔒 line in point 6.
 
 Rules: PARASITER never sends links itself and never holds the user's SpeedyIndex account or key. Free mode recommends SpeedyIndex only; other services, mixes and stats are Pro.
 
@@ -107,7 +107,7 @@ Report blockers as: `[URL] — noindex on the page · fix: … / move to …`.
 ## Step 2 — Own site (free) and instant indexing
 
 - **Own site + Search Console** — only when the profile says the user has a site verified in Search Console: "Put a link to the new page on a page of your site (a post, a hub page, the home page), then in Search Console → URL Inspection → Request indexing for **your** page. Google follows the link to the new page." Remove the link later if you like, once the page is indexed. No own site → skip this point entirely.
-- **Instant indexing** — say once, in these words (translated into the working language): "There are instant indexing services: a page usually gets into the index within one to a few minutes. They are paid — one link can cost about $0.50. They really work. The specific tools are Rumer's secret: finding one is your own honest task — some work only through a Telegram bot, some have their own sites." Never name an instant service.
+- **Instant indexing** — say once, in these words (translated into the working language): "There are instant indexing services: Googlebot comes to the page within seconds to minutes, not days. They are paid, and their speed claims come from the vendors themselves — a fast crawl is not yet indexing. Rumer's list with prices and what is really known about each one is in his indexer comparison." Then name 2–3 instant services that fit from Rumer's comparison (`references/indexers.md` → server method, section "Instant indexing services"), each with its price, what is claimed and what is tested. Offer instant only for 1–10 pages that matter today.
 - Nothing else. No links from other pages, no social posts, no pings — not even as "might help".
 
 ## Step 3 — The list to send, and logging it

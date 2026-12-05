@@ -35,7 +35,7 @@ Free $0 · Pro and Insider: one payment, lifetime access, no subscription — pr
 
 A page that is not in Google's index can't rank and can't sell — so every new page needs a way in.
 - **No free tricks:** links from other pages, posts on X / Pinterest / communities don't get parasite pages indexed (Rumer's experience). The only free way: your own site verified in Google Search Console — link the new page from your site and request indexing of your page.
-- **Instant indexing:** there are instant indexing services — a page usually gets into the index within one to a few minutes; they are paid, one link can cost about $0.50. The specific tools are kept secret, but you can find them yourself.
+- **Instant indexing:** there are instant indexing services — Googlebot comes within minutes; they are paid and their speed claims are the vendors' own. Rumer's list with prices and evidence is in the `indexing` skill.
 - **Regular paid indexers (results in days) — Rumer's top** (about; prices change, details and tests in `indexing/references/indexers.md`):
 
 | Service | Price per URL | Unindexed URLs |
