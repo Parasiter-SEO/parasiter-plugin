@@ -13,7 +13,7 @@ No other free ways: links from other pages, posts on X / Pinterest / communities
 
 ## Paid indexer (only with the user's yes)
 
-Instant services (one to a few minutes, about $0.50 per link) exist; the tools are kept secret — say so, never name one. Regular services below:
+Instant services (Googlebot within minutes; speed claims are the vendors' own) are listed in Rumer's indexer comparison (`indexing/references/indexers.md`). Regular services below:
 
 For URLs still not indexed after 7–14 days — third-party pages the creator can't put in Search Console. Google says there is no "premium" indexing and supports its Indexing API only for job postings and livestreams; indexers work in ways Google doesn't endorse and results vary. None confirms support for YouTube, Instagram or TikTok URLs — **test with 5–10 URLs first**.
 
