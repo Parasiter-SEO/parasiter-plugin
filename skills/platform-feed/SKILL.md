@@ -54,13 +54,13 @@ Reply in the user's working language.
 
 ## Requires the server (Pro or Insider)
 
-Tools: `news_latest`, `news_seen`, `feed_latest`, `analysis_latest`, `account_info`, `telegram_link`, `telegram_status`, `telegram_settings`, `telegram_unlink`; for scheduled paid checks (work-log Mode 9) `paid_check_schedule`, `paid_check_pending`, `paid_check_report`; for the Monday sales check-in (work-log) `weekly_checkin`.
+Tools: `news_latest`, `news_seen`, `feed_latest`, `analysis_latest`, `indexing_rate`, `account_info`, `telegram_link`, `telegram_status`, `telegram_settings`, `telegram_unlink`; for scheduled paid checks (work-log Mode 9) `paid_check_schedule`, `paid_check_pending`, `paid_check_report`; for the Monday sales check-in (work-log) `weekly_checkin`.
 
 If they are not available: say in one line that the feed and the Pro / Insider channels come with Pro and Insider, what they contain, and offer platform-finder for a live search instead. On Free only `telegram_link` works (the Free part). Do not invent feed items, updates or poll results.
 
 ## Mode 1 — What's new
 
-1. `news_latest` (default: since the user last saw news). For platform details also `feed_latest`; for the full weekly analysis `analysis_latest`.
+1. `news_latest` (default: since the user last saw news). For platform details also `feed_latest`; for the full weekly analysis `analysis_latest`. With the weekly analysis ("market analysis", "what changed after the Google update") also show the week's 📡 Global Indexing Rate from `indexing_rate` in one line — number, level, trend (format: `navigator/references/panel.md`).
 2. Present by type, newest first, most useful first:
 ```
 What's new · since [date]

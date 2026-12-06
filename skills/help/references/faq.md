@@ -53,6 +53,9 @@ These are Rumer's own terms. They don't mean what they usually mean on the inter
 - **Web 3.0**: a platform whose pages sit in the top for everyone to see, but where few know how to publish. Rumer's example is Amazon S3. Say "how do people publish on <domain>?" and the analyzer researches the legitimate route from the service's own documentation, along with its cost, indexing and risks.
 - **Creative SEO**: Rumer's main principle of inventing new strategies, methods and tools that nobody uses yet. PARASITER itself is one. Say "give me a Creative SEO idea" whenever the standard route stops working. Every idea comes as a hypothesis with the cheapest test, never as a proven method.
 
+## What is the Global Indexing Rate (GIR)?
+Rumer's weekly pulse of how fast Google indexes new posts **right now**, from 1 to 100. Every Monday PARASITER checks every live platform of the checked base, plus the Top-10 of the week: how many days ago the newest post on each one appeared in Google. Today = 100, 1 day = 90, 3 days = 70, 5 days = 50, 7 days = 40, 9 days = 30, up to a month = 10–20, nothing for a month = 0. Top-10 platforms count double, and more platforms with posts from the last 24 hours lift the rate. **80+**: indexing works fast and indexing services cope, so a page still out after 2–3 days has its own problem. **50–79**: normal pace, give new pages 3–5 days. **Under 50**: Google is slow for everyone this week. Don't delete or rewrite pages, recheck later. Say **"GIR"** or *"what's the indexing rate?"*. Every plan sees the number and the trend; Insider also sees which platforms index fastest this week.
+
 ## Saving my reviews
 After you publish a text you worked on yourself, say "save this .docx with the page": it is kept in `parasite-seo-sources/` linked to the page. If the page or the whole platform is removed, "which of my pages were on X?" lists them with their sources to republish. Plain AI drafts are not worth saving — quicker to write again.
 

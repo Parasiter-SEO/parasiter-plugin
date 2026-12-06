@@ -121,6 +121,8 @@ Mode `instant`, or `after-check` and the page is still not indexed after the pla
 
 Rechecks come from the journal's queue (`work-log` `due`) and run through `platform-monitor` (page-checker; DataForSEO checks only with the user's yes, as there). Each result is logged as `check` with indexed / not-indexed.
 
+**Read the week's 📡 Global Indexing Rate first (№90, every plan):** call `indexing_rate` once per session and judge "not indexed" against it in one line. GIR 80+ → Google indexes new posts within a day on most platforms, so a page still out has its own problem — go to point 3 sooner. GIR 50–79 → normal pace, 3–5 days is fine. GIR under 50 → Google is slow for everyone this week: say so, don't resend or rewrite yet, recheck after the next Monday's rate. Insider: if the page's platform is in `platforms` with a high score, that platform indexes fast now — the page itself is the suspect.
+
 Still out after the recheck:
 1. Before the service's refund window closes (SpeedyIndex 7 days, GIGA 9, IndexMeNow 10, Rapid URL Indexer 14 — `indexers.md`) → wait; resending now pays twice.
 2. After the window → suggest resending once, preferably to another service (Indexceptional is the strong second try for ★ pages).

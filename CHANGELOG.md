@@ -2,6 +2,12 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.82.0 — 2026-12-06
+
+**New: 📡 Global Indexing Rate (GIR) — how fast Google indexes right now.** Every Monday PARASITER checks every live platform in Rumer's base and the Top-10 of the week: how many days ago the newest post on each one appeared in Google. That becomes one number from 1 to 100: posts from today give the most, a day old 90, three days 70, a week about 40, a month 10–20. **80+** — indexing is fast and indexing services cope; a page still out after 2–3 days has its own problem. **50–79** — normal pace, give pages 3–5 days. **Under 50** — Google is slow for everyone this week: don't delete or rewrite pages, recheck later. The rate sits on the panel under the Top-10, and the indexing skill uses it before telling you a page "failed". Say **"GIR"** or *"what's the indexing rate?"*. Every plan, Free too; Insider also sees which platforms index fastest this week.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.81.0 — 2026-12-05
 
 **Instant indexing services are now named.** Before, PARASITER only said that instant indexers exist and kept the names secret. Now Rumer's indexer comparison has its own section for them: Rapid Indexer, Indx.it, Sinbyte Instant and the Telegram-bot indexers (SpeedyIndex, Link Indexing Bot, IndexBotik) — each with its price, what the vendor claims and what was actually tested. Honest notes come with them: a fast Googlebot visit is not yet indexing, the "minutes" claims are mostly the vendors' own, the "top instant indexer" rankings you find online are posted by the vendors themselves, and "instant indexing" plugins built on Google's Indexing API work only for your own site, not for parasite pages. Ask *"which indexer should I use?"* — for a page that must be in Google today, instant is now one of the variants, with why. Pro and Insider.
