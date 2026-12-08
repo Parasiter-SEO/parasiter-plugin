@@ -81,6 +81,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "work-log", "scripts"))
 import rankcheck as rc  # noqa: E402
 import worklog as w  # noqa: E402
+sys.path.insert(0, HERE)
+import researchlog as rlog  # noqa: E402  №98 what the user already researched / parked / rejected
 
 # Stores and review aggregators: never a platform to publish on. Matched by host label / domain
 # suffix, never by substring (№66: "google.com" as a substring removed sites.google.com).
@@ -937,6 +939,22 @@ def signup_cell(p):
     return f"sign-up link not found · {p.get('home') or 'https://' + p['domain'] + '/'}"
 
 
+def cleanup_temp(paths):
+    """№98 a two-step (headless) run leaves no working files behind: the raw collect file, the example list for the
+    private filter and its answer are removed once the report is written. The report (--out) and *-dead.txt stay."""
+    gone = []
+    for pth in paths:
+        if pth and os.path.isfile(pth):
+            try:
+                os.remove(pth)
+                gone.append(os.path.basename(pth))
+            except OSError:
+                pass
+    if gone:
+        print("Temporary files removed: " + ", ".join(gone))
+    return gone
+
+
 # №70 evidence labels, research history and discovery status (beta-tester report on v0.50.0)
 def load_history(paths, journal=None, today=None):
     """Everything the user already has on a platform: earlier scans (platforms-scan*.csv) and the journal's positions.
@@ -1005,10 +1023,22 @@ def history_of(p, hist):
     return urls, best
 
 
-def discovery_cell(p, hist, yours):
-    """NEW platform · EXISTING with NEW evidence · EXISTING repeated from saved research."""
+def _rlog_entry(p, log):
+    for k in [p["domain"], p["platform"]] + [host_of(pg["url"]) for pg in p["pages"][:3]]:
+        e = (log or {}).get(rlog.norm_host(k or ""))
+        if e:
+            return e
+    return None
+
+
+def discovery_cell(p, hist, yours, log=None):
+    """NEW platform · EXISTING with NEW evidence · EXISTING repeated from saved research ·
+    №98 SEEN <date> · parked/researched (from the research log, not only the journal)."""
     urls, best = history_of(p, hist)
     known = bool(urls or best) or p["platform"] in yours or p["domain"] in yours
+    seen = _rlog_entry(p, log)
+    if not known and seen:
+        return rlog.label(seen)
     if not known:
         return "NEW platform"
     now_urls = {pg["url"].rstrip("/") for pg in p["pages"]}
@@ -1033,10 +1063,15 @@ def history_cell(p, hist, live_status):
     return cell, conflict
 
 
-def report(platforms, skipped, out, allowed, yours, today, hist=None):
+def report(platforms, skipped, out, allowed, yours, today, hist=None, log=None):
     shown_hidden = 0
     rows = []
+    rejected = []
     for p in platforms:
+        e = _rlog_entry(p, log)
+        if e and e.get("status") == "rejected":          # №98 the user said "not for me": never offered again
+            rejected.append(p["domain"])
+            continue
         live_pages = [pg for pg in p["pages"][:3] if pg.get("status") == "live"] or \
             [pg for pg in p["pages"][:3] if pg.get("status") == "blocked"]
         if allowed is not None:
@@ -1057,7 +1092,7 @@ def report(platforms, skipped, out, allowed, yours, today, hist=None):
                      "product_names": "; ".join(p["products"])[:300], "checked": today})
         hist = hist if hist is not None else {}
         rows[-1]["evidence"] = evidence_cell(live_pages[0] if live_pages else None, p["live"])
-        rows[-1]["discovery"] = discovery_cell(p, hist, yours)
+        rows[-1]["discovery"] = discovery_cell(p, hist, yours, log)
         rows[-1]["history"], rows[-1]["conflict"] = history_cell(p, hist, p["live"])
         rows[-1]["policy"] = "UNKNOWN"          # the platform's own rules: filled by the skill with the official URL
     order = {"live": 0, "blocked": 1, "unverified": 2, "removed": 3, "abuse": 4}
@@ -1082,7 +1117,10 @@ def report(platforms, skipped, out, allowed, yours, today, hist=None):
     n_new = sum(r["discovery"] == "NEW platform" for r in found_rows)
     n_ev = sum(r["discovery"] == "EXISTING · NEW evidence" for r in found_rows)
     n_rep = sum(r["discovery"].startswith("EXISTING · repeated") for r in found_rows)
-    print(f"Discovery: NEW platforms {n_new} · EXISTING with NEW evidence {n_ev} · EXISTING repeated from saved research {n_rep}")
+    n_seen = sum(r["discovery"].startswith("SEEN") for r in found_rows)
+    print(f"Discovery: NEW platforms {n_new} · EXISTING with NEW evidence {n_ev} · EXISTING repeated from saved research {n_rep}"
+          + (f" · SEEN before (research log) {n_seen}" if n_seen else "")
+          + (f" · hidden as rejected by you {len(rejected)}" if rejected else ""))
     if found_rows and not n_new:
         print("No genuinely new platform in this scan: every platform found is already in your base or earlier research.")
     conf = [r for r in rows if r["conflict"]]
@@ -1125,6 +1163,7 @@ def report(platforms, skipped, out, allowed, yours, today, hist=None):
         f.write("\n".join(hosts) + ("\n" if hosts else ""))
     if dead:
         print(f"Dead domains saved to {dead_path} — skip them in your next scans (--exclude) so you don't pay to scan them again.")
+    return rows
 
 
 # ---------- №90 cheap targeted verification: between free discovery and a full paid SERP scan ----------
@@ -1429,6 +1468,12 @@ def self_test():
         fresh = {"platform": "fresh.example", "domain": "fresh.example", "best_position": 4,
                  "pages": [{"url": "https://fresh.example/x", "position": 4}]}
         assert discovery_cell(fresh, hist, set()) == "NEW platform" and history_cell(fresh, hist, "live") == ("", "")
+        # №98 a platform the user already researched / parked is SEEN, not NEW
+        log = {"fresh.example": {"host": "fresh.example", "status": "parked", "first_seen": "2026-12-02", "reason": "no dofollow"}}
+        assert discovery_cell(fresh, hist, set(), log) == "SEEN 2026-12-02 · parked: no dofollow", discovery_cell(fresh, hist, set(), log)
+        tmpf = os.path.join(d, "x.raw.json")
+        open(tmpf, "w").write("{}")
+        assert cleanup_temp([tmpf, os.path.join(d, "missing.txt"), ""]) == ["x.raw.json"] and not os.path.exists(tmpf)
     # №91 blocked host: evidence from the feed, sitemap or public API instead of dropping the page
     T = "https://forum.example.com/t/acme-review/123"
 
@@ -1530,6 +1575,9 @@ def main():
     ap.add_argument("--auth-fd", help=argparse.SUPPRESS)
     ap.add_argument("--history", default="", help="earlier scans / research CSVs, comma-separated (the previous --out file is always read too): "
                                                   "platforms found before are marked EXISTING and their old rankings are shown, never overwritten")
+    ap.add_argument("--research-log", default="", help="№98 the research log CSV (default: parasite-seo-research-log.csv next to --base)")
+    ap.add_argument("--no-research-log", action="store_true", help="do not mark the shown platforms as researched")
+    ap.add_argument("--keep-temp", action="store_true", help="keep the .raw.json / .examples.txt / allowed.json of a two-step run")
     ap.add_argument("--self-test", action="store_true", help="offline test of exclusions and the live-check rules")
     ap.add_argument("--check-urls", help="free page check only: a file with one URL per line (optionally TAB + expected thread title); "
                                          "prints thread availability and indexing eligibility as two fields (№71)")
@@ -1596,7 +1644,18 @@ def main():
         verify(platforms, signup=not a.no_signup)
     hist_paths = [x.strip() for x in a.history.split(",") if x.strip()] + [a.out]
     hist = load_history(hist_paths, a.base, date.today())          # read BEFORE the new scan overwrites --out
-    report(platforms, skipped, a.out, load_allowed(a.allowed), yours, date.today().isoformat(), hist)
+    log_path = a.research_log or rlog.path_for(a.base)
+    log = rlog.load(log_path)
+    rows = report(platforms, skipped, a.out, load_allowed(a.allowed), yours, date.today().isoformat(), hist, log)
+    # №98 everything shown is now "researched": next time it reads SEEN, not NEW (park / reject decisions kept)
+    shown = [r for r in rows if r["status"] in ("live", "blocked", "unverified")]
+    if shown and not a.no_research_log:
+        rlog.mark_many(log_path, [r["platform"] for r in shown], source="platform-finder",
+                       product_of={r["platform"]: r["product"] for r in shown})
+        print(f"Research log updated ({os.path.basename(log_path)}): {len(shown)} platforms marked as researched. "
+              "Say \"park <domain>\" or \"reject <domain>\" to decide on any of them.")
+    if a.from_raw and not a.keep_temp:
+        cleanup_temp([a.from_raw, base_out + ".examples.txt", a.allowed or ""])
 
 
 if __name__ == "__main__":
