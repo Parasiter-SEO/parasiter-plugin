@@ -2,6 +2,20 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.84.0 — 2026-12-08
+
+**New: 🔝 Top base. Your pages in the top must sell.** Rumer's rule: old articles don't work just because they rank. A page in the top that doesn't sell isn't acceptable, and it's the cheapest money you have, because it's already in Google. With indexing as slow as it is now, getting new pages into the top is hard, while your old ones may already sit there earning nothing. So PARASITER now keeps them apart and works on them all the time.
+
+- **Mark them or let positions do it.** Say *"add this page to my Top base"* or *"these 5 are my most valuable"*. After every position check, pages at #1–3 join by themselves, and pages at #4–10 are offered as candidates.
+- **A status for every page:** 🔴 **in the top, no sales** (14+ days in the top 10, no sale in 30 days) · 🟡 falling · ⚪ new in the top · 🟢 sells. 🔴 pages now come first in your queue (*make it sell*) and in the daily plan, ahead of new pages.
+- **New ideas, then a new format.** Say *"ideas for my top pages"*. Each page gets 2–3 ideas: improvements inside the article (first screen, deals box, CTA, buyer doubts, comparison block) or a complete format change (review → A vs B, complaints, pricing, personal experience) on the same URL and query. Formats you already tried aren't offered again.
+- **Every change is a test.** Your current text is saved first. PARASITER checks the position 7 days later and sales 14 days later against the 14 days before, then says **keep**, **try the next idea** or **roll back**.
+- **See it as a table.** Say **Б6** (B6) or *"my Top base"*. The Top base also has its own tab on your base page and its own sheet in the Excel file, with position, days in the top, views, clicks, sales, formats tried and the next idea for each page.
+
+Pro and Insider; on a Free key, for the 10 pages of your journal.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.83.0 — 2026-12-08
 
 From an Insider's real-world report on 0.82.0 — thank you, Daniel.

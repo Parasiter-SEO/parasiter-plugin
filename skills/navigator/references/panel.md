@@ -24,7 +24,7 @@ One line on every plan: "📚 Rumer's strategies (8) — say **S** · 🔁 Saw a
 
 ## Bases and data — first on the panel (№32)
 
-The user's working data opens in one step, **above the skills**, with short codes so they never clash with skill numbers: **Б1…Б5** in Russian / Ukrainian, **B1…B5** in other languages (both always accepted, as are "base", "база", "журнал", "journal", "my platforms"). A code opens the table at once, no questions; then the user filters in words ("only forums", "in Spanish", "new this week", "★ only"). Shown as a table in the chat and on the panel page; never inside a code block. Bases don't count in "Explored".
+The user's working data opens in one step, **above the skills**, with short codes so they never clash with skill numbers: **Б1…Б6** in Russian / Ukrainian, **B1…B6** in other languages (both always accepted, as are "base", "база", "журнал", "journal", "my platforms"). A code opens the table at once, no questions; then the user filters in words ("only forums", "in Spanish", "new this week", "★ only"). Shown as a table in the chat and on the panel page; never inside a code block. Bases don't count in "Explored".
 
 | Code | Base | Opens with | Plan |
 |---|---|---|---|
@@ -33,6 +33,7 @@ The user's working data opens in one step, **above the skills**, with short code
 | Б3 / B3 | **Journal** — pages, sales, traffic, the check queue; today / week / month | `work-log` Mode 4 (report), Mode 5 (queue), Mode 6b (base page to open / download) | Free key: 10 pages (list + checks) · Pro |
 | Б4 / B4 | **My offers and links** — the affiliate links library; plus **Rumer's starter programs** by niche (`starter_offers`, every plan, №73) | `work-log` Mode 10; starter programs: `first-post.md` Step 2 | Links library: Pro · starter programs: all |
 | Б5 / B5 | **Feed** — new platforms, news, weekly analysis | `platform-feed` | Pro |
+| Б6 / B6 | **Top base** — the user's pages in the top that must sell (№99): 🔴 in the top, no sales · 🟡 falling · 🟢 sells, the next content idea or the running format test for each; candidates from the last position check | `work-log` Mode 13 (`top --sync`, then `top`); the Top base tab of the base page | Free key: its 10 pages · Pro |
 
 A base above the user's plan stays listed, marked "🔒 Pro" with what it would hold for them; choosing it gives the locked card (`upgrade-showcase.md` §2) and what works on their plan (Free key → the 50 snapshot).
 
@@ -68,10 +69,10 @@ Agents: platform-scout → 5 · affiliate-scout → 3 · product-researcher → 
 "All functions" / "все функции" shows the same 16 skills and 7 agents — the affiliate panel is the whole of PARASITER (№78). Hidden skills (`roles.md`) are never listed.
 
 ### Cost marks on Claude Pro (№76)
-On Claude Pro (`claude_plan: pro`) every skill row and base gets a mark after the plan: 🟢 ready / light, 🟡 cheap check, 🔴 heavy (`agents-and-plan.md` §7). Bases Б1–Б5 are 🟢. Skills: 🟢 navigator, goals, platform-feed, content-type-selector (Lite), sales-review-writer, post-illustrations, page-audit (self-check), work-log, client-reports, help; 🟡 platform-monitor, indexing (script check; index / positions on the user's SEO account); 🔴 affiliate-finder, niche-analysis, platform-analyzer, platform-finder is 🟢 from Rumer's base and 🔴 for a live search — show "🟢 base · 🔴 live". Legend under the panel (one line), on the visual page as `"cost"` per tile. Max / Team: no marks.
+On Claude Pro (`claude_plan: pro`) every skill row and base gets a mark after the plan: 🟢 ready / light, 🟡 cheap check, 🔴 heavy (`agents-and-plan.md` §7). Bases Б1–Б6 are 🟢. Skills: 🟢 navigator, goals, platform-feed, content-type-selector (Lite), sales-review-writer, post-illustrations, page-audit (self-check), work-log, client-reports, help; 🟡 platform-monitor, indexing (script check; index / positions on the user's SEO account); 🔴 affiliate-finder, niche-analysis, platform-analyzer, platform-finder is 🟢 from Rumer's base and 🔴 for a live search — show "🟢 base · 🔴 live". Legend under the panel (one line), on the visual page as `"cost"` per tile. Max / Team: no marks.
 
 ### How each row is shown
-`N · name — what it does · plan · [🟢/🟡/🔴 on Claude Pro] · ✓ tried DD.MM / ○ not yet` — under the 🏆 Top-10 line and the "Bases and data" row (Б1…Б5), which always come first.
+`N · name — what it does · plan · [🟢/🟡/🔴 on Claude Pro] · ✓ tried DD.MM / ○ not yet` — under the 🏆 Top-10 line and the "Bases and data" row (Б1…Б6), which always come first.
 - The plan is marked against the user's plan (`account_info`): above their plan → "🔒 Pro" / "🔒 Insider", still listed, never hidden, in its usual place. Choosing it gives the locked card (`upgrade-showcase.md` §2) and the alternative on their plan.
 - Above the panel, one line of progress counted on the panel: **"Explored: 9 of 16 skills · 5 of 7 agents"**; under it, the last 3 tried ("last: page-audit 03.11 · goals 02.11 · platform-finder 02.11").
 - Under the panel: "Reply with a number. **0** — this menu any time." Below Insider, then the unlock line (№56): "🔒 N of M functions are locked on your plan. **Insider opens all 16 + 7 agents** (<Insider price>) · Pro opens 13 (<Pro price>) — prices from `account_info.prices` — <upgrade link>" (Pro user: the 3 Insider functions + /upgrade). N counts the locked rows of the panel.
