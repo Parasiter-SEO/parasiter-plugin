@@ -2,6 +2,24 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.83.0 — 2026-12-08
+
+From an Insider's real-world report on 0.82.0 — thank you, Daniel.
+
+**"Where should I publish reviews?" — a real answer for each product.** Ask about several products and each one gets its own block, built from that product's niche: at least 3 platforms per product, with example posts from that niche only. If one platform really is best for all of them, PARASITER says why, and every product still gets its own alternatives. No more identical generic lists with examples from unrelated niches.
+
+**No dead example links.** The server now rechecks every example post in Rumer's base every few days. A page that returns 404 twice is dropped. A page behind bot protection (403) or with a TLS / certificate error is still shown, with a clear warning next to the link. Under every result you see how many examples are live, blocked or removed.
+
+**Database searches explain themselves.** A search that finds nothing now says which filter emptied it ("0 with type podcast and language German · 41 without the language filter") and offers to drop it. Every database result shows the date and size of the base it came from, so a different result on another day is explained. "Forums", "English" and similar words now match.
+
+**Already researched ≠ NEW.** PARASITER now keeps your research log (`parasite-seo-research-log.csv`, next to your journal, never sent anywhere). Every platform it shows you is remembered, so next time it reads **SEEN <date>**, not NEW. Say **"park <domain> <reason>"** to put one aside, **"reject <domain>"** to never see it again, **"used <domain>"** when you published there, and *"what did I park?"* for the list.
+
+**GIR: a clear status.** When no Global Indexing Rate has been published yet, PARASITER now gives the exact date of the next calculation instead of "comes out on Monday" on any day of the week. An older rate is shown with its date.
+
+**No leftover files.** Two-step and headless platform scans delete their working files (raw scan, example list, filter answer) once the report is written. Scratch files now live in `.parasiter-tmp/`, which is cleared at the start of each session.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.82.0 — 2026-12-06
 
 **New: 📡 Global Indexing Rate (GIR) — how fast Google indexes right now.** Every Monday PARASITER checks every live platform in Rumer's base and the Top-10 of the week: how many days ago the newest post on each one appeared in Google. That becomes one number from 1 to 100: posts from today give the most, a day old 90, three days 70, a week about 40, a month 10–20. **80+** — indexing is fast and indexing services cope; a page still out after 2–3 days has its own problem. **50–79** — normal pace, give pages 3–5 days. **Under 50** — Google is slow for everyone this week: don't delete or rewrite pages, recheck later. The rate sits on the panel under the Top-10, and the indexing skill uses it before telling you a page "failed". Say **"GIR"** or *"what's the indexing rate?"*. Every plan, Free too; Insider also sees which platforms index fastest this week.
