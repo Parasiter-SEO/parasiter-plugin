@@ -9,7 +9,7 @@
 When `parasite-seo-goals.md` exists, build the day in this order:
 
 1. **Today's time** — the user's hours for today (from the goals file, or ask "how much time today?" if they say the day is different). Never plan past it. Size tasks with the user's own pace from the baseline (hours per page), not generic estimates.
-2. **Fixed tasks first** — anything from priorities 1–2 below (money being lost now, winners to feed). These protect income already earned and come before new pages.
+2. **Fixed tasks first** — anything from priorities 1–3 below (money being lost now, Top-base pages that rank without selling, winners to feed). These protect income already earned and come before new pages.
 3. **Today's quota** — the daily quota from the goals file, plus a share of anything the week is behind (spread the backlog over the remaining working days, never all on one day).
 4. **Match the targets to tasks**:
 
@@ -31,10 +31,11 @@ If the goals and today's time don't fit, keep the quota smaller and say what mov
 Order tasks by how directly they protect or create sales.
 
 1. **Fix what is losing money now** — pages on a platform that died, got noindexed or removed; pages that dropped out of the top. Move or republish from saved copies.
-2. **Feed and scale winners** — pages that already get clicks/sales: refresh the deal box, prices, date; add a comparison block; improve the CTA (run page-audit). Products that took off get more pages: the queue's Fix & push and Scale items (and the scale plan from `client-reports`) go into the plan before untested products.
-3. **Use fresh platforms early** — a new platform from the feed works best in its first days/weeks, before it is spammed and cleaned up. Test 1–3 posts, not 30.
-4. **New content** — when the user has pages, take the topic and platform from the publication queue (`work-log` Mode 12, `pubqueue.py today`): proven topics missing on strong platforms, untried products and content types, new offers — in the user's mix, default 70 / 20 / 10 (scale / expand / explore). Without the queue: `coverage` (proven topic missing on a strong platform), otherwise choose with content-type-selector; write with sales-review-writer, check with page-audit. Priority platforms and topics first.
-5. **Review and learn** — weekly: the goals review and client-reports on what earns; drop or reduce work on platforms that lost visibility.
+2. **Make the Top base sell (№99)** — pages in the top with no sales (🔴 in `top`) and falling ones (🟡): one or two a day, each with a content idea or a format change from `work-log` Mode 13, before new pages. While indexing is slow (GIR under 50) this is the main work of the day: an old page already in the top is worth more than a new page that may not get indexed. A page with a test running is left alone until its verdict.
+3. **Feed and scale winners** — pages that already get clicks/sales: refresh the deal box, prices, date; add a comparison block; improve the CTA (run page-audit). Products that took off get more pages: the queue's Fix & push and Scale items (and the scale plan from `client-reports`) go into the plan before untested products.
+4. **Use fresh platforms early** — a new platform from the feed works best in its first days/weeks, before it is spammed and cleaned up. Test 1–3 posts, not 30.
+5. **New content** — when the user has pages, take the topic and platform from the publication queue (`work-log` Mode 12, `pubqueue.py today`): proven topics missing on strong platforms, untried products and content types, new offers — in the user's mix, default 70 / 20 / 10 (scale / expand / explore). Without the queue: `coverage` (proven topic missing on a strong platform), otherwise choose with content-type-selector; write with sales-review-writer, check with page-audit. Priority platforms and topics first.
+6. **Review and learn** — weekly: the goals review and client-reports on what earns; drop or reduce work on platforms that lost visibility.
 
 ## Rhythm the author uses (adapt to the user's time)
 

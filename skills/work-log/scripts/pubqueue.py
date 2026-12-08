@@ -2,7 +2,8 @@
 """PARASITER — publication queue: what to publish next, where, and why, ranked by what earns.
 
 Built from the user's own base (journal, sales, platforms, links). Four buckets:
-  fix      money pages to push or rescue: positions 4–20 → refresh; traffic but no sales → audit
+  fix      money pages to push or rescue: Top base pages in the top with no sales → make them sell (№99);
+           positions 4–20 → refresh; traffic but no sales → audit
   scale    a proven topic (top 10, earning, indexed, ★) missing on a strong platform (coverage gaps)
   expand   what the user sells but hasn't tried: products from the links library with no pages,
            earning offers written in only one or two content types
@@ -58,10 +59,11 @@ TYPE_ALIASES = {"review": "single-review", "product-review": "single-review", "v
 MIN_WRITE = {"book": 150, "document": 90, "article": 90, "blog": 75, "newsletter": 75, "page": 60,
              "site-builder": 60, "forum": 45, "community": 30, "q&a": 30, "podcast": 90,
              "presentation": 60, "video": 120, "social": 20, "own-site": 90}
-MIN_ACTION = {"refresh": 30, "audit": 20, "republish": 45, "find-offers": 30, "find-platforms": 40}
+MIN_ACTION = {"make-sell": 40, "refresh": 30, "audit": 20, "republish": 45, "find-offers": 30, "find-platforms": 40}
 SAY = {  # ready phrase for the user, in English; the assistant translates it into the working language
     "write": "write “{topic}” for {platform} — {ctype}",
     "republish": "republish {topic} on {platform}",
+    "make-sell": "make it sell: {url} — ideas or a new format (Top base)",
     "refresh": "refresh {url}",
     "audit": "audit {url}",
     "find-offers": "find products like {offer} in {program}",
@@ -226,10 +228,28 @@ def candidates(journal, today):
 
     live = [p for p in pages.values() if not p["moved"] and W.health(p) not in W.GONE and p["platform"]]
 
+    # ---- fix (№99 Top base): pages in the top with no sales come before everything — they are already in Google
+    tb = W.top_model(rows, pages, sales, today_)
+    red = set()
+    for m in tb["members"]:
+        if m["status"] not in ("no-sales", "falling"):
+            continue
+        red.add(m["url"])
+        run = m["running"]
+        if run and not m["verdict"].startswith(("keep", "no sales", "fewer", "position fell")):
+            continue  # a test is running: let it finish before changing the page again
+        add(bucket="fix", action="make-sell", raw=12 + (3 if m["status"] == "no-sales" else 1) + min(3, m["clicks30"] / 10),
+            topic=m["topic"], platform=m["platform"], offer=m["offer"], program=pages[m["url"]]["program"],
+            content_type=norm_type(m["type"]), from_url=m["url"],
+            why=(f"Top base: #{m['position']:.0f}, {m['days_top']} days in the top 10, no sales"
+                 if m["status"] == "no-sales" and m["position"] is not None else f"Top base: {m['status_label'][2:]}")
+                + (f"; tried: {', '.join(m['tried'])}" if m["tried"] else "")
+                + (f"; next idea E{m['next_id']}" if m["next_idea"] else "; ask for content ideas or a format change"))
+
     # ---- fix: positions 4–20 → push into the top 3 / top 10
     for p in live:
         pos = p["position"]
-        if pos is None or pos < 4 or pos > 20:
+        if pos is None or pos < 4 or pos > 20 or p["url"] in red:
             continue
         gain = 6 if pos <= 10 else 3
         earn = comm_page.get(p["url"], 0)
@@ -248,7 +268,7 @@ def candidates(journal, today):
     sold60 = {r["_page"] for r in sales if r["_page"] and r["_d"] >= s60 and W.counted(r) and r["_c"] > 0}
     for p in live:
         u = p["url"]
-        if u in sold60 or p["age"] < 30 or not (clicks[u] >= 5 or views[u] >= 100):
+        if u in sold60 or u in red or p["age"] < 30 or not (clicks[u] >= 5 or views[u] >= 100):
             continue
         add(bucket="fix", action="audit", raw=4 + min(4, clicks[u] / 10) + min(2, views[u] / 500),
             topic=p["topic_key"], platform=p["platform"], offer=p["offer"], program=p["program"],

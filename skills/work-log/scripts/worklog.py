@@ -34,6 +34,10 @@ Commands:
   site-roi       JOURNAL [--period P] [--by platform|page] visits, conversions, revenue on the site vs spend
   backlinks      JOURNAL [--period P] [--target URL]   links our pages give to the own / client site: dofollow, live, anchors, cost
   coverage       JOURNAL [--topic T] [--platform P] [--gaps N]   topics x platforms, what to write where
+  top            JOURNAL [--sync] [--add|--remove --url U ... [--value sells|ranks|strategic|other]] [--status S]
+                 the Top base (№99): pages in the top that must sell — status, ideas, running tests
+  experiment     JOURNAL --url U --kind improve|format [--to-type T] --idea "…" [--status planned|applied]
+                 JOURNAL --id E3 --status applied|kept|rolled-back|dropped   ·   JOURNAL [--open]  (list)
 
 Publication queue (next pages ranked by what earns): scripts/pubqueue.py, built on coverage_model().
 
@@ -57,7 +61,7 @@ COLUMNS = ["date", "time", "event", "page_url", "platform", "offer", "program", 
 SALE_COLUMNS = ["date", "program", "network", "offer", "sub_id", "page_url", "order_id",
                 "amount", "commission", "currency", "status", "source", "note", "referer"]
 EVENTS = ["baseline", "published", "submitted", "check", "audit", "refreshed", "moved",
-          "platform", "traffic", "stats", "import", "task", "note", "tag", "source"]
+          "platform", "traffic", "stats", "import", "task", "note", "tag", "source", "top", "experiment"]
 PRIORITIES = ["high", "normal", "low"]
 TOP = 10
 ALIVE = {"live", "indexed", "not-indexed", "dropped"}
@@ -70,12 +74,23 @@ RECHECK_AFTER_SUBMIT = 4
 AUDIT_POINTS = [14, 30, 60]
 AUDIT_MIN = 70
 SALES_EVERY = 7
+# №99 Top base: pages that rank (or matter most) and must be made to sell
+TOP_AUTO_IN = 3          # a check at #1–3 puts the page into the Top base by itself
+TOP_EXIT = 20            # two readings in a row below the top 20 (or "not in top") take it out
+TOP_NO_SALE_DAYS = 14    # in the top 10 this long with no sale → 🔴 ranks, no sales
+TOP_SALES_WINDOW = 30    # "sells" = a sale tied to the page in the last 30 days
+EXP_POS_DAYS = 7         # an experiment's position is judged 7 days after it was applied
+EXP_SALES_DAYS = 14      # …and its sales after 14 days, against the 14 days before
+TOP_VALUES = ["sells", "ranks", "strategic", "other"]
+EXP_KINDS = ["improve", "format"]
+EXP_STATUSES = ["planned", "applied", "kept", "rolled-back", "dropped"]
 RECONCILE_EVERY = 30
 LABELS = {"published": "published", "submitted": "sent to indexing", "check": "checks",
           "audit": "audits", "refreshed": "refreshed", "moved": "moved",
           "platform": "platforms tested", "traffic": "traffic entries",
           "stats": "stats entries", "import": "imports", "task": "other tasks",
-          "note": "notes", "baseline": "baseline", "tag": "tags", "source": "sources saved"}
+          "note": "notes", "baseline": "baseline", "tag": "tags", "source": "sources saved",
+          "top": "Top base changes", "experiment": "content experiments"}
 
 # column aliases for exports (compared after normalising: lowercase, letters/digits only)
 SALE_ALIASES = {
@@ -433,6 +448,10 @@ def page_states(rows, today):
             p["last_audit"], p["score"] = r["_d"], num(r.get("score"))
         elif ev == "refreshed":
             p["last_refresh"] = r["_d"]
+        elif ev == "experiment" and st in ("applied", "rolled-back"):
+            p["last_refresh"] = r["_d"]
+            if r.get("content_type"):
+                p["content_type"] = r["content_type"]
         elif ev == "moved":
             p["moved"] = r["_d"]
     for p in pages.values():
@@ -1886,6 +1905,378 @@ def cmd_import_pages(a):
         print("- Next: check which pages are alive and indexed (platform-monitor / page-checker), then audit the ones that matter.")
 
 
+# ---------- №99 Top base: pages in the top must sell ----------
+# Rumer: a page that ranks and doesn't sell is the cheapest money there is — it is already in Google.
+# While new pages are hard to index, work on these first: new content ideas, and when that is not enough,
+# a different content format. Every change is logged as an experiment and judged by position and sales.
+
+EXP_NOTE = re.compile(r"^E(\d+) · (improve|format)(?: · ([^·]*?) → ([^·]*?))? · (.*)$")
+
+
+def position_history(rows, today):
+    """{url: [(date, position or None)]} — every position reading; None = checked, not in the top."""
+    hist = defaultdict(list)
+    for r in rows:
+        u = r.get("page_url")
+        if not u or r["_d"] > today:
+            continue
+        ev, note = r["event"], r.get("note") or ""
+        pos = num(r.get("position"))
+        if pos is not None and ev in ("check", "traffic", "note", "tag", "published"):
+            hist[u].append((r["_d"], pos))
+        elif ev == "check" and "· not in top" in note:
+            hist[u].append((r["_d"], None))
+    return hist
+
+
+def experiments(rows, today=None):
+    """Experiments by id: {id: {...latest state...}} built from `experiment` rows."""
+    out = {}
+    for r in rows:
+        if r["event"] != "experiment" or (today and r["_d"] > today):
+            continue
+        m = EXP_NOTE.match(r.get("note") or "")
+        if not m:
+            continue
+        eid = int(m.group(1))
+        e = out.setdefault(eid, {"id": eid, "url": r.get("page_url", ""), "kind": m.group(2),
+                                 "from": (m.group(3) or "").strip(), "to": (m.group(4) or "").strip(),
+                                 "idea": m.group(5).strip(), "status": "planned", "added": r["_d"],
+                                 "applied": None, "closed": None})
+        st = r["status"] or "planned"
+        rank = {"planned": 0, "applied": 1}
+        if rank.get(st, 2) >= rank.get(e["status"], 2) or st == "applied":  # a status never goes back to planned
+            e["status"] = st
+        if st == "applied" and not e["applied"]:
+            e["applied"] = r["_d"]
+        if st in ("kept", "rolled-back", "dropped"):
+            e["closed"] = r["_d"]
+    return out
+
+
+def top_members(rows, today):
+    """Latest Top base decision per page: {url: {"in": bool, "how": manual|auto, "value", "since", "note"}}."""
+    mem = {}
+    for r in rows:
+        if r["event"] != "top" or not r.get("page_url") or r["_d"] > today:
+            continue
+        note = r.get("note") or ""
+        how = "auto" if note.startswith("auto") else "manual"
+        m = re.search(r"value: (\w+)", note)
+        prev = mem.get(r["page_url"])
+        inside = r["status"] == "in"
+        mem[r["page_url"]] = {"in": inside, "how": how, "value": (m.group(1) if m else (prev or {}).get("value", "")),
+                              "since": r["_d"] if inside and not (prev and prev["in"]) else (prev or {}).get("since", r["_d"]),
+                              "note": note}
+    return mem
+
+
+def page_sales(sales, url, s, e):
+    n, c = 0, 0.0
+    for r in sales:
+        if r["_page"] == url and s <= r["_d"] <= e and counted(r):
+            n += 1 if r["_c"] > 0 else -1 if r["_c"] < 0 else 0
+            c += r["_c"]
+    return n, c
+
+
+def judge_experiment(e, hist, sales, today):
+    """Verdict on an applied experiment: wait / keep / no effect / roll back."""
+    if e["status"] != "applied" or not e["applied"]:
+        return ""
+    d0 = e["applied"]
+    before = [p for d, p in hist if d <= d0]
+    after = [(d, p) for d, p in hist if d >= d0 + timedelta(days=EXP_POS_DAYS)]
+    pos0 = before[-1] if before else None
+    pos1 = after[-1][1] if after else None
+    if today < d0 + timedelta(days=EXP_POS_DAYS):
+        return f"wait — position check from {d0 + timedelta(days=EXP_POS_DAYS)}"
+    if pos0 is not None and (pos1 is None or pos1 > TOP_EXIT or pos1 - pos0 > 3) and after:
+        return f"position fell #{pos0:.0f} → {('#%.0f' % pos1) if pos1 is not None else 'out'} — roll back to the saved version?"
+    if not after:
+        pos_txt = "no position check after the change yet"
+    else:
+        pos_txt = f"position #{pos0:.0f} → #{pos1:.0f}" if pos0 is not None and pos1 is not None else "position kept"
+    if today < d0 + timedelta(days=EXP_SALES_DAYS):
+        return f"{pos_txt}; sales judged from {d0 + timedelta(days=EXP_SALES_DAYS)}"
+    nb, cb = page_sales(sales, e["url"], d0 - timedelta(days=EXP_SALES_DAYS), d0 - timedelta(days=1))
+    na, ca = page_sales(sales, e["url"], d0, d0 + timedelta(days=EXP_SALES_DAYS - 1))
+    if na > nb or ca > cb:
+        return f"keep ✓ — {nb} → {na} sales in 14 days; {pos_txt}"
+    if na == nb == 0:
+        return f"no sales either way — try the next idea or another format; {pos_txt}"
+    return f"fewer sales ({nb} → {na}) — roll back?; {pos_txt}"
+
+
+def top_model(rows, pages, sales, today):
+    """The Top base: members with their status, plus candidates the user may add."""
+    hist = position_history(rows, today)
+    mem = top_members(rows, today)
+    exps = experiments(rows, today)
+    s30 = today - timedelta(days=TOP_SALES_WINDOW)
+    est, est_n, _, _ = estimate_shares(rows, sales, pages, s30, today)
+    traffic = defaultdict(lambda: [0.0, 0.0])
+    for r in rows:
+        if r["event"] in ("traffic", "stats") and r.get("page_url") and r["_d"] >= s30:
+            traffic[r["page_url"]][0] += num(r.get("views")) or 0
+            traffic[r["page_url"]][1] += num(r.get("aff_clicks")) or 0
+    by_page = defaultdict(list)
+    for e in exps.values():
+        by_page[e["url"]].append(e)
+    members, candidates = [], []
+    for url, p in pages.items():
+        h = hist.get(url, [])
+        pos = h[-1][1] if h else None
+        prev = h[-2][1] if len(h) > 1 else None
+        run_start = None
+        for d, ps in reversed(h):
+            if ps is not None and ps <= TOP:
+                run_start = d
+            else:
+                break
+        days_top = (today - run_start).days if run_start else 0
+        gone = p["moved"] or health(p) in GONE
+        m = mem.get(url)
+        n30, c30 = page_sales(sales, url, s30, today)
+        n_all, c_all = page_sales(sales, url, date.min, today)
+        es = est_n.get(url, 0.0)
+        ex = sorted(by_page.get(url, []), key=lambda e: e["id"])
+        tried = []
+        for t in [p.get("content_type") or ""] + [e["to"] for e in ex if e["kind"] == "format" and e["applied"]] + \
+                 [e["from"] for e in ex if e["kind"] == "format" and e["from"]]:
+            t = (t or "").strip()
+            if t and t not in tried:
+                tried.append(t)
+        planned = [e for e in ex if e["status"] == "planned"]
+        live_exp = [e for e in ex if e["status"] == "applied"]
+        item = {"url": url, "platform": p["platform"], "topic": p["topic_key"], "query": p["query"],
+                "offer": p["offer"], "type": p["content_type"], "priority": p["priority"],
+                "position": pos, "prev_pos": prev, "best_pos": p["best_pos"],
+                "pos_date": h[-1][0] if h else None, "days_top": days_top,
+                "views30": traffic[url][0], "clicks30": traffic[url][1], "sales30": n30, "comm30": c30,
+                "sales_all": n_all, "comm_all": c_all, "est30": es,
+                "tried": tried, "experiments": ex, "next_idea": planned[0]["idea"] if planned else "",
+                "next_id": planned[0]["id"] if planned else None,
+                "running": live_exp[-1] if live_exp else None,
+                "verdict": judge_experiment(live_exp[-1], h, sales, today) if live_exp else "",
+                "value": (m or {}).get("value", ""), "how": (m or {}).get("how", ""),
+                "since": (m or {}).get("since"), "gone": bool(gone), "ai": p.get("ai") or {}}
+        if gone:
+            item["status"], item["status_label"] = "gone", "⚫ page gone"
+        elif n30 > 0:
+            item["status"], item["status_label"] = "sells", "🟢 sells"
+        elif es >= 0.5:
+            item["status"], item["status_label"] = "sells-est", "🟢 sells (estimated share)"
+        elif pos is not None and prev is not None and (pos > TOP or pos - prev >= 3) and (prev <= TOP):
+            item["status"], item["status_label"] = "falling", "🟡 falling"
+        elif pos is not None and pos <= TOP and days_top >= TOP_NO_SALE_DAYS:
+            item["status"], item["status_label"] = "no-sales", "🔴 in the top, no sales"
+        elif pos is not None and pos <= TOP:
+            item["status"], item["status_label"] = "new", f"⚪ new in the top ({days_top} d) — watch"
+        elif pos is not None and pos <= TOP_EXIT:
+            item["status"], item["status_label"] = "near", "🟡 below the top 10"
+        else:
+            item["status"], item["status_label"] = "no-position", "⚪ no position in the top yet"
+        if m and m["in"]:
+            members.append(item)
+        elif not gone and pos is not None and pos <= TOP and not (m and not m["in"] and m["how"] == "manual"):
+            candidates.append(item)
+    order = {"no-sales": 0, "falling": 1, "near": 2, "new": 3, "no-position": 4, "sells-est": 5, "sells": 6, "gone": 7}
+    members.sort(key=lambda x: (order[x["status"]], x["position"] if x["position"] is not None else 99))
+    candidates.sort(key=lambda x: (x["position"], -x["clicks30"]))
+    return {"members": members, "candidates": candidates, "hist": hist, "mem": mem, "exps": exps}
+
+
+def top_sync(rows, pages, sales, today):
+    """Rows to append: auto-in for #1–3, auto-out after two readings below the top 20 or when the page is gone."""
+    model = top_model(rows, pages, sales, today)
+    mem, hist = model["mem"], model["hist"]
+    out, changes = [], []
+    for c in model["candidates"]:
+        if c["position"] is not None and c["position"] <= TOP_AUTO_IN and c["url"] not in mem:
+            out.append(journal_row(date=today.isoformat(), event="top", page_url=c["url"], platform=c["platform"],
+                                   status="in", position=c["position"],
+                                   note=f"auto · value: ranks · #{c['position']:.0f}" + (f" for {c['query']}" if c["query"] else "")))
+            changes.append(f"+ in: {short(c['url'])} (#{c['position']:.0f})")
+    for it in model["members"]:
+        u = it["url"]
+        if it["gone"]:
+            out.append(journal_row(date=today.isoformat(), event="top", page_url=u, platform=it["platform"],
+                                   status="out", note="auto · page gone (removed, noindex or moved) — republish from the saved source"))
+            changes.append(f"− out: {short(u)} (page gone)")
+            continue
+        since = it["since"] or date.min
+        after = [p for d, p in hist.get(u, []) if d >= since]
+        if len(after) >= 2 and all(p is None or p > TOP_EXIT for p in after[-2:]):
+            out.append(journal_row(date=today.isoformat(), event="top", page_url=u, platform=it["platform"],
+                                   status="out", note=f"auto · 2 checks below the top {TOP_EXIT} — back to Fix & push"))
+            changes.append(f"− out: {short(u)} (2 checks below the top {TOP_EXIT})")
+    return out, changes, model
+
+
+def fmt_pos(it):
+    if it["position"] is None:
+        return "—"
+    s = f"#{it['position']:.0f}"
+    if it["prev_pos"] is not None and it["prev_pos"] != it["position"]:
+        d = it["prev_pos"] - it["position"]
+        s += f" ({'↑' if d > 0 else '↓'}{abs(d):.0f})"
+    return s
+
+
+def cmd_top(a):
+    today, rows, pages, sales = load(a)
+    by_norm = {norm_url(u): u for u in pages}
+    urls = list(a.url or [])
+    if a.urls_file:
+        urls += urls_from_text(a.urls_file)[1]
+    if a.add or a.remove:
+        if not urls and not a.match:
+            sys.exit("Give the pages: --url (repeatable), --urls-file or --match TEXT.")
+        targets = []
+        for u in urls:
+            if norm_url(u) in by_norm:
+                targets.append(by_norm[norm_url(u)])
+            else:
+                print(f"- not in the journal (log it first): {short(u)}")
+        if a.match:
+            targets += [u for u, p in pages.items() if a.match.lower() in (u + " " + p["topic_key"]).lower()]
+        mem = top_members(rows, today)
+        out = []
+        for u in dict.fromkeys(targets):
+            p = pages[u]
+            if a.add and mem.get(u, {}).get("in"):
+                print(f"- already in the Top base: {short(u)}")
+                continue
+            if a.add and (p["moved"] or health(p) in GONE):
+                print(f"- page is gone ({health(p)}), not added — republish it first: {short(u)}")
+                continue
+            note = "manual" + (f" · value: {a.value}" if a.value and a.add else "") + (f" · {a.note}" if a.note else "")
+            out.append(journal_row(date=today.isoformat(), event="top", page_url=u, platform=p["platform"],
+                                   status="in" if a.add else "out", note=note))
+        if out:
+            append(a.journal, COLUMNS, out)
+        print(f"Top base: {'added' if a.add else 'removed'} {len(out)} page(s).")
+        rows = read_rows(a.journal)
+        pages = page_states(rows, today)
+        if a.add:
+            return
+    if a.sync:
+        out, changes, _ = top_sync(rows, pages, sales, today)
+        if out:
+            append(a.journal, COLUMNS, out)
+            rows = read_rows(a.journal)
+            pages = page_states(rows, today)
+        print("Top base sync: " + ("; ".join(changes) if changes else "no changes") + "\n")
+    model = top_model(rows, pages, sales, today)
+    mem_ = model["members"]
+    if a.status:
+        mem_ = [m for m in mem_ if m["status"] == a.status or (a.status == "sells" and m["status"] == "sells-est")]
+    cnt = Counter(m["status"] for m in model["members"])
+    print(f"# Top base · {today} · {len(model['members'])} pages\n")
+    if model["members"]:
+        print(f"🔴 in the top, no sales {cnt['no-sales']} · 🟡 falling {cnt['falling'] + cnt['near']} · "
+              f"⚪ new / no position {cnt['new'] + cnt['no-position']} · 🟢 sells {cnt['sells'] + cnt['sells-est']}"
+              + (f" · ⚫ gone {cnt['gone']}" if cnt["gone"] else "") + "\n")
+    if mem_:
+        print("| Status | Page | Platform | Query / topic | Pos | Days in top | Views 30d | Aff. clicks 30d | Sales 30d | All-time | Formats tried | Next idea / running test |")
+        print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for m in mem_:
+            run = m["running"]
+            nxt = (f"E{run['id']} running: {run['idea'][:50]} — {m['verdict']}" if run else
+                   (f"E{m['next_id']}: {m['next_idea'][:60]}" if m["next_idea"] else "— ask for ideas"))
+            allt = f"{m['sales_all']} · {money(m['comm_all'])}" if m["sales_all"] else "—"
+            s30 = f"{m['sales30']}" if m["sales30"] else ("~%.1f est." % m["est30"] if m["est30"] >= 0.05 else "0")
+            print(f"| {m['status_label']} | {short(m['url'], 45)} | {m['platform']} | {short(m['query'] or m['topic'], 30)} | "
+                  f"{fmt_pos(m)} | {m['days_top'] or '—'} | {fmt(m['views30']) if m['views30'] else '—'} | "
+                  f"{fmt(m['clicks30']) if m['clicks30'] else '—'} | {s30} | {allt} | "
+                  f"{', '.join(m['tried']) or '—'} | {nxt} |")
+    elif not model["members"]:
+        print("The Top base is empty. Mark your best pages (`top --add --url …`) or run a position check: "
+              f"pages at #1–{TOP_AUTO_IN} join by themselves, #{TOP_AUTO_IN + 1}–{TOP} are offered below.")
+    if model["candidates"] and not a.status:
+        print(f"\n**Candidates** (in the top {TOP}, not in the Top base yet):")
+        for c in model["candidates"][:15]:
+            ai = [k for k, (v, _) in c["ai"].items() if v == "cited"]
+            print(f"- {fmt_pos(c)} {short(c['url'], 60)} · {c['platform']} · {short(c['query'] or c['topic'], 40)}"
+                  + (" · cited in AI" if ai else "") + (" · ★" if c["priority"] == "high" else ""))
+    red = [m for m in model["members"] if m["status"] == "no-sales"]
+    if red:
+        print(f"\nFirst: {len(red)} page(s) rank without sales — ask for content ideas or a format change for each "
+              f"(`experiment --url … --kind improve|format --idea …`).")
+
+
+def next_exp_id(rows):
+    ids = [int(m.group(1)) for r in rows if r["event"] == "experiment" for m in [EXP_NOTE.match(r.get("note") or "")] if m]
+    return max(ids, default=0) + 1
+
+
+def cmd_experiment(a):
+    today = pdate(a.date) if a.date else date.today()
+    rows = read_rows(a.journal)
+    pages = page_states(rows, date.max)
+    exps = experiments(rows)
+    if a.id:
+        eid = int(str(a.id).lstrip("Ee"))
+        e = exps.get(eid)
+        if not e:
+            sys.exit(f"No experiment E{eid} in the journal.")
+        if not a.status:
+            sys.exit("Give --status applied|kept|rolled-back|dropped.")
+        ctype = ""
+        if e["kind"] == "format" and a.status == "applied":
+            ctype = e["to"]
+        elif e["kind"] == "format" and a.status == "rolled-back":
+            ctype = e["from"]
+        note = f"E{eid} · {e['kind']}" + (f" · {e['from']} → {e['to']}" if e["kind"] == "format" else "") + f" · {e['idea']}"
+        append(a.journal, COLUMNS, [journal_row(date=today.isoformat(), event="experiment", page_url=e["url"],
+                                                platform=pages.get(e["url"], {}).get("platform", ""),
+                                                status=a.status, content_type=ctype, note=note)])
+        print(f"E{eid} → {a.status}: {short(e['url'])}"
+              + (f" · content type now {ctype}" if ctype else "")
+              + (f" · position judged from {today + timedelta(days=EXP_POS_DAYS)}, sales from {today + timedelta(days=EXP_SALES_DAYS)}"
+                 if a.status == "applied" else ""))
+        return
+    if a.url:
+        u = {norm_url(x): x for x in pages}.get(norm_url(a.url))
+        if not u:
+            sys.exit(f"Not in the journal: {a.url} — log the page first.")
+        if not a.idea:
+            sys.exit("Give --idea \"what to change\".")
+        kind = a.kind or ("format" if a.to_type else "improve")
+        frm = pages[u]["content_type"] or "unknown"
+        if kind == "format" and not a.to_type:
+            sys.exit("A format change needs --to-type (e.g. ab-comparison, complaints, pricing, experience).")
+        eid = next_exp_id(rows)
+        st = a.status or "planned"
+        rows_out = []
+        note = f"E{eid} · {kind}" + (f" · {frm} → {a.to_type}" if kind == "format" else "") + f" · {a.idea}"
+        rows_out.append(journal_row(date=today.isoformat(), event="experiment", page_url=u, platform=pages[u]["platform"],
+                                    status="planned", note=note))
+        if st == "applied":
+            rows_out.append(journal_row(date=today.isoformat(), event="experiment", page_url=u, platform=pages[u]["platform"],
+                                        status="applied", content_type=a.to_type if kind == "format" else "", note=note))
+        append(a.journal, COLUMNS, rows_out)
+        print(f"E{eid} {st}: {kind} · {short(u)} · {a.idea}")
+        return
+    # list
+    items = sorted(exps.values(), key=lambda e: -e["id"])
+    if a.open:
+        items = [e for e in items if e["status"] in ("planned", "applied")]
+    hist = position_history(rows, date.today())
+    sales = read_sales(sales_path(a.journal, a.sales_path_override), pages)
+    print(f"# Content experiments · {len(items)}\n")
+    if not items:
+        print("No experiments yet. Log one: experiment --url URL --kind improve|format [--to-type T] --idea \"…\"")
+        return
+    print("| ID | Page | Kind | Change | Status | Applied | Verdict |")
+    print("|---|---|---|---|---|---|---|")
+    for e in items:
+        ch = (f"{e['from']} → {e['to']}: " if e["kind"] == "format" else "") + e["idea"]
+        print(f"| E{e['id']} | {short(e['url'], 40)} | {e['kind']} | {short(ch, 60)} | {e['status']} | "
+              f"{e['applied'] or '—'} | {judge_experiment(e, hist.get(e['url'], []), sales, date.today()) or '—'} |")
+
+
 def platform_stats(rows, sales, pages, today):
     st = defaultdict(lambda: {"pages": 0, "alive": 0, "indexed": 0, "gone": 0, "unchecked": 0,
                               "first": None, "last": None, "sales": 0, "comm": 0.0, "views": 0.0,
@@ -2682,6 +3073,25 @@ def main():
     ps.add_argument("--class", dest="cls", choices=PLATFORM_CLASSES,
                     help="Rumer's class: proven · web2 (your private find) · web3 (route not obvious)")
     ps.set_defaults(fn=cmd_platform_set)
+
+    tp = sub.add_parser("top"); common(tp)
+    tp.add_argument("--add", action="store_true", help="put pages into the Top base")
+    tp.add_argument("--remove", action="store_true", help="take pages out of the Top base")
+    tp.add_argument("--sync", action="store_true", help="auto rules: #1–3 in, 2 checks below the top 20 out")
+    tp.add_argument("--url", action="append"); tp.add_argument("--urls-file"); tp.add_argument("--match")
+    tp.add_argument("--value", choices=TOP_VALUES, help="why it matters: sells · ranks · strategic · other")
+    tp.add_argument("--note")
+    tp.add_argument("--status", choices=["no-sales", "falling", "near", "new", "no-position", "sells", "gone"])
+    tp.set_defaults(fn=cmd_top)
+
+    xp = sub.add_parser("experiment"); common(xp, today=False)
+    xp.add_argument("--url"); xp.add_argument("--id", help="E3 or 3: change the status of an experiment")
+    xp.add_argument("--kind", choices=EXP_KINDS)
+    xp.add_argument("--to-type", help="new content type for a format change")
+    xp.add_argument("--idea"); xp.add_argument("--date")
+    xp.add_argument("--status", choices=EXP_STATUSES)
+    xp.add_argument("--open", action="store_true", help="list only planned and running experiments")
+    xp.set_defaults(fn=cmd_experiment)
 
     a = ap.parse_args()
     a.sales_path_override = getattr(a, "sales_file", None)

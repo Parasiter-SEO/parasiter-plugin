@@ -46,7 +46,7 @@ Older journals with fewer columns are read as they are; the first write upgrades
 
 ### Events
 
-`baseline` · `published` · `submitted` · `check` · `audit` · `refreshed` · `moved` · `platform` · `traffic` · `stats` · `import` · `task` · `note` · `tag` (sets topic, priority, position, offer, program, campaign, query or type on a page)
+`baseline` · `published` · `submitted` · `check` · `audit` · `refreshed` · `moved` · `platform` · `traffic` · `stats` · `import` · `task` · `note` · `tag` (sets topic, priority, position, offer, program, campaign, query or type on a page) · `top` (Top base, №99: `status` in / out; `note` "manual · value: sells|ranks|strategic|other · …" or "auto · …"; latest row per page wins) · `experiment` (a content test on a page: `note` "E<n> · improve · <idea>" or "E<n> · format · <from type> → <to type> · <idea>"; `status` planned → applied → kept / rolled-back / dropped; `applied` and `rolled-back` rows carry the page's new `content_type` and count as a refresh)
 
 ### Statuses
 

@@ -6,7 +6,7 @@ Usage:
                     [--platform P] [--priority high] [--topic T] [--today YYYY-MM-DD]
 
 Without --xlsx / --html both are written:
-  <out>.xlsx  sheets: Summary · Posts (one row per page, its state today) · Platforms · Sales · Links ·
+  <out>.xlsx  sheets: Summary · Top base (№99, when it has pages) · Posts (one row per page, its state today) · Platforms · Sales · Links ·
               Journal (every event as logged). Header row frozen, filters on, links clickable,
               dates and numbers as real Excel values. Opens in Excel, Google Sheets, Numbers, LibreOffice.
   <out>.html  self-contained dashboard (no external files): totals, status of the base by platform,
@@ -203,6 +203,10 @@ L = {
     },
 }
 
+TOP_L = {'en': {'sheet_top': 'Top base', 'k_top_base': 'Top base', 'k_top_red': 'in the top, no sales', 'top_status': 'Top status', 'days_top': 'Days in top', 'views30': 'Views 30d', 'clicks30': 'Aff. clicks 30d', 'sales30': 'Sales 30d', 'all_time': 'All-time', 'tried': 'Formats tried', 'next_idea': 'Next idea / test', 'value': 'Why it matters', 'top_empty': 'The Top base is empty. Mark your best pages or run a position check: pages at #1–3 join by themselves.', 'top_hint': 'Pages in the top must sell. 🔴 first: new content ideas, then a new format. Every change is a test judged by position (7 days) and sales (14 days).', 'ts': {'no-sales': '🔴 in the top, no sales', 'falling': '🟡 falling', 'near': '🟡 below the top 10', 'new': '⚪ new in the top', 'no-position': '⚪ no position yet', 'sells': '🟢 sells', 'sells-est': '🟢 sells (est.)', 'gone': '⚫ gone'}, 'tv': {'sells': 'sells', 'ranks': 'ranks', 'strategic': 'strategic', 'other': 'other'}}, 'ru': {'sheet_top': 'Топ-база', 'k_top_base': 'Топ-база', 'k_top_red': 'в топе без продаж', 'top_status': 'Статус в топе', 'days_top': 'Дней в топе', 'views30': 'Просмотры 30 дн', 'clicks30': 'Клики 30 дн', 'sales30': 'Продажи 30 дн', 'all_time': 'За всё время', 'tried': 'Форматы', 'next_idea': 'Следующая идея / тест', 'value': 'Почему ценная', 'top_empty': 'Топ-база пуста. Отметьте лучшие страницы или проверьте позиции: страницы на #1–3 попадают сюда сами.', 'top_hint': 'Страницы в топе должны продавать. Сначала 🔴: новые идеи контента, потом новый формат. Каждое изменение — тест: позиция через 7 дней, продажи через 14.', 'ts': {'no-sales': '🔴 в топе, нет продаж', 'falling': '🟡 падает', 'near': '🟡 ниже топ-10', 'new': '⚪ новая в топе', 'no-position': '⚪ позиции ещё нет', 'sells': '🟢 продаёт', 'sells-est': '🟢 продаёт (оценка)', 'gone': '⚫ удалена'}, 'tv': {'sells': 'продаёт', 'ranks': 'ранжируется', 'strategic': 'стратегическая', 'other': 'другое'}}, 'uk': {'sheet_top': 'Топ-база', 'k_top_base': 'Топ-база', 'k_top_red': 'у топі без продажів', 'top_status': 'Статус у топі', 'days_top': 'Днів у топі', 'views30': 'Перегляди 30 дн', 'clicks30': 'Кліки 30 дн', 'sales30': 'Продажі 30 дн', 'all_time': 'За весь час', 'tried': 'Формати', 'next_idea': 'Наступна ідея / тест', 'value': 'Чому цінна', 'top_empty': 'Топ-база порожня. Позначте найкращі сторінки або перевірте позиції: сторінки на #1–3 потрапляють сюди самі.', 'top_hint': 'Сторінки в топі мають продавати. Спершу 🔴: нові ідеї контенту, потім новий формат. Кожна зміна — тест: позиція через 7 днів, продажі через 14.', 'ts': {'no-sales': '🔴 у топі, без продажів', 'falling': '🟡 падає', 'near': '🟡 нижче топ-10', 'new': '⚪ нова в топі', 'no-position': '⚪ позиції ще немає', 'sells': '🟢 продає', 'sells-est': '🟢 продає (оцінка)', 'gone': '⚫ видалена'}, 'tv': {'sells': 'продає', 'ranks': 'ранжується', 'strategic': 'стратегічна', 'other': 'інше'}}, 'es': {'sheet_top': 'Base top', 'k_top_base': 'Base top', 'k_top_red': 'en el top, sin ventas', 'top_status': 'Estado top', 'days_top': 'Días en el top', 'views30': 'Vistas 30 d', 'clicks30': 'Clics 30 d', 'sales30': 'Ventas 30 d', 'all_time': 'Total', 'tried': 'Formatos probados', 'next_idea': 'Siguiente idea / prueba', 'value': 'Por qué importa', 'top_empty': 'La base top está vacía. Marca tus mejores páginas o revisa posiciones: las páginas en #1–3 entran solas.', 'top_hint': 'Las páginas en el top deben vender. Primero 🔴: nuevas ideas de contenido, luego un formato nuevo. Cada cambio es una prueba: posición a los 7 días, ventas a los 14.', 'ts': {'no-sales': '🔴 en el top, sin ventas', 'falling': '🟡 bajando', 'near': '🟡 fuera del top 10', 'new': '⚪ nueva en el top', 'no-position': '⚪ sin posición', 'sells': '🟢 vende', 'sells-est': '🟢 vende (est.)', 'gone': '⚫ eliminada'}, 'tv': {'sells': 'vende', 'ranks': 'posiciona', 'strategic': 'estratégica', 'other': 'otra'}}, 'pt': {'sheet_top': 'Base top', 'k_top_base': 'Base top', 'k_top_red': 'no top, sem vendas', 'top_status': 'Status top', 'days_top': 'Dias no top', 'views30': 'Visualizações 30 d', 'clicks30': 'Cliques 30 d', 'sales30': 'Vendas 30 d', 'all_time': 'Total', 'tried': 'Formatos testados', 'next_idea': 'Próxima ideia / teste', 'value': 'Por que importa', 'top_empty': 'A base top está vazia. Marque suas melhores páginas ou verifique posições: páginas em #1–3 entram sozinhas.', 'top_hint': 'Páginas no top precisam vender. Primeiro 🔴: novas ideias de conteúdo, depois um novo formato. Cada mudança é um teste: posição em 7 dias, vendas em 14.', 'ts': {'no-sales': '🔴 no top, sem vendas', 'falling': '🟡 caindo', 'near': '🟡 abaixo do top 10', 'new': '⚪ nova no top', 'no-position': '⚪ sem posição', 'sells': '🟢 vende', 'sells-est': '🟢 vende (est.)', 'gone': '⚫ removida'}, 'tv': {'sells': 'vende', 'ranks': 'ranqueia', 'strategic': 'estratégica', 'other': 'outra'}}}
+for _k, _v in TOP_L.items():
+    L[_k].update(_v)
+
 GOOD, INFO, WARN, BAD, MUTED = "good", "info", "warn", "bad", "muted"
 STATUS_TONE = {"indexed": GOOD, "live": INFO, "not-indexed": WARN, "dropped": WARN, "noindex": BAD,
                "removed": BAD, "dead": BAD, "moved": MUTED, "not checked yet": MUTED}
@@ -298,6 +302,24 @@ def collect(journal, today, sales_override=None, platform=None, priority=None, t
 
     links = [{k: r.get(k, "") for k in wl.LINK_COLUMNS} for r in wl.read_csv(wl.links_path(journal))]
 
+    # №99 Top base
+    tm = wl.top_model(rows, pages, sales, today)
+    out_top = []
+    for m in tm["members"]:
+        if platform and (m["platform"] or "").lower() != platform.lower():
+            continue
+        run = m["running"]
+        nxt = (f"E{run['id']} ▶ {run['idea']} — {m['verdict']}" if run else
+               (f"E{m['next_id']}: {m['next_idea']}" if m["next_idea"] else ""))
+        out_top.append({"url": m["url"], "platform": m["platform"], "topic": re.sub(r"^~ ", "", m["topic"]),
+                        "query": m["query"], "offer": m["offer"], "status": m["status"],
+                        "position": m["position"], "prev_pos": m["prev_pos"], "days_top": m["days_top"] or None,
+                        "views30": m["views30"] or None, "clicks30": m["clicks30"] or None,
+                        "sales30": m["sales30"] or None, "est30": round(m["est30"], 2) if m["est30"] else None,
+                        "sales_all": m["sales_all"] or None, "comm_all": round(m["comm_all"], 2) if m["comm_all"] else None,
+                        "tried": ", ".join(m["tried"]), "next": nxt, "value": m["value"], "how": m["how"],
+                        "since": m["since"].isoformat() if m["since"] else None})
+
     journal_cols = list(wl.COLUMNS)
     raw = wl.read_csv(journal)
     for r in raw:
@@ -320,8 +342,9 @@ def collect(journal, today, sales_override=None, platform=None, priority=None, t
         "gone": sum(1 for p in out_pages if p["status"] in wl.GONE),
         "unchecked": sum(1 for p in out_pages if p["status"] == "not checked yet"),
         "sales": n_sales, "commission": {k: round(v, 2) for k, v in tot.items() if v},
+        "top_base": len(out_top), "top_red": sum(1 for x in out_top if x["status"] == "no-sales"),
     }
-    return {"today": today.isoformat(), "currency": cur, "pages": out_pages, "platforms": out_plat,
+    return {"today": today.isoformat(), "currency": cur, "pages": out_pages, "platforms": out_plat, "top": out_top,
             "sales": out_sales, "links": links, "journal": raw, "journal_cols": journal_cols, "kpi": kpi,
             "filters": {k: v for k, v in (("platform", platform), ("priority", priority), ("topic", topic)) if v},
             "has_links_to_site": any(p["link_target"] for p in out_pages)}
@@ -540,6 +563,7 @@ def build_workbook(d, t, path):
         [(t["k_alive"], "text", None), (k["alive"], "int", S_INT)],
         [(t["k_indexed"], "text", None), (k["indexed"], "int", S_INT)],
         [(t["k_top10"], "text", S_BOLD), (k["top10"], "int", S_TOP)],
+        [(t["k_top_base"], "text", S_BOLD), (k["top_base"], "int", S_INT), (f'{k["top_red"]} {t["k_top_red"]}', "text", S_MUTED)],
         [(t["gone"], "text", None), (k["gone"], "int", S_INT)],
         [(t["unchecked"], "text", None), (k["unchecked"], "int", S_INT)],
         [(t["k_sales"], "text", None), (k["sales"], "int", S_INT)],
@@ -578,6 +602,23 @@ def build_workbook(d, t, path):
             row += [p["link_target"], p["link_rel"]]
         posts.rows.append(row)
 
+    top_sheet = None
+    if d["top"]:
+        ts, tv = t["ts"], t["tv"]
+        top_sheet = Sheet(sheet_name(t["sheet_top"], used),
+                          [t["top_status"], t["page"], t["platform"], t["query"], t["position"], t["days_top"], t["views30"],
+                           t["clicks30"], t["sales30"], t["all_time"], f'{t["commission"]}, {cur}', t["tried"], t["next_idea"],
+                           t["value"], t["added"]],
+                          ["text", "url", "text", "text", "int", "int", "int", "int", "int", "int", "money", "text", "text",
+                           "text", "date"],
+                          [22, 50, 14, 30, 9, 10, 11, 12, 10, 10, 12, 26, 60, 14, 12])
+        for m in d["top"]:
+            pos = m["position"]
+            top_sheet.rows.append([ts.get(m["status"], m["status"]), m["url"], m["platform"], m["query"] or m["topic"],
+                                   (pos, S_TOP) if pos is not None and pos <= wl.TOP else pos, m["days_top"], m["views30"],
+                                   m["clicks30"], m["sales30"], m["sales_all"], m["comm_all"], m["tried"], m["next"],
+                                   tv.get(m["value"], m["value"]), m["since"]])
+
     plats = Sheet(sheet_name(t["sheet_platforms"], used),
                   [t["platform"], t["domain"], t["ptype"], t["state"], t["prio"], t["pages"], t["alive"], t["indexed"],
                    t["top10"], t["gone"], t["unchecked"], t["last_page"], t["sales"], f'{t["commission"]}, {cur}',
@@ -591,7 +632,7 @@ def build_workbook(d, t, path):
                            (p["top10"], S_TOP) if p["top10"] else p["top10"], p["gone"], p["unchecked"],
                            p["last_page"], p["sales"], p["commission"], p["score"], p["language"], p["links"],
                            p["account"], p["note"]])
-    sheets = [summary, posts, plats]
+    sheets = [summary] + ([top_sheet] if top_sheet else []) + [posts, plats]
 
     if d["sales"]:
         sales = Sheet(sheet_name(t["sheet_sales"], used),
@@ -627,7 +668,7 @@ def build_workbook(d, t, path):
 # ---------- html dashboard ----------
 
 def build_html(d, t, lang, xlsx_name, path, xlsx_b64=""):
-    data = {k: d[k] for k in ("today", "currency", "pages", "platforms", "sales", "links", "kpi", "filters",
+    data = {k: d[k] for k in ("today", "currency", "pages", "platforms", "top", "sales", "links", "kpi", "filters",
                               "has_links_to_site")}
     payload = json.dumps({"d": data, "t": t, "lang": lang, "xlsx": xlsx_name or "", "xlsx_b64": xlsx_b64,
                           "tones": STATUS_TONE, "top": wl.TOP}, ensure_ascii=False, default=str)
@@ -819,6 +860,7 @@ const tiles=[
   ['',T.k_alive,num(K.alive),K.posts?Math.round(K.alive/K.posts*100)+'%':''],
   ['',T.k_indexed,num(K.indexed),''],
   ['top',T.k_top10,num(K.top10),''],
+  ['att'+(K.top_red?'':' zero'),T.k_top_base,num(K.top_base),K.top_base?(K.top_red+' '+T.k_top_red):''],
   ['att'+(K.attention?'':' zero'),T.k_attention,num(K.attention),T.k_attention_note],
   ['',T.k_sales,num(K.sales),com]];
 $('#kpis').innerHTML=tiles.map(t=>'<div class="kpi '+t[0]+'"><div class="l">'+esc(t[1])+'</div><div class="v">'+esc(t[2])+'</div>'+(t[3]?'<div class="n">'+esc(t[3])+'</div>':'')+'</div>').join('');
@@ -927,6 +969,27 @@ views.platforms=table({rows:D.platforms,cols:[
   {k:'score',label:T.score,cls:'num',cell:p=>num(p.score)},
   {k:'links',label:T.links,cell:p=>esc(p.links||'—')}]});
 
+// №99 Top base
+const TS=T.ts||{},TV=T.tv||{};
+const toneTop={'no-sales':'bad',falling:'warn',near:'warn','new':'muted','no-position':'muted',sells:'good','sells-est':'good',gone:'muted'};
+const orderTop={'no-sales':0,falling:1,near:2,'new':3,'no-position':4,'sells-est':5,sells:6,gone:7};
+views.top=table({rows:D.top,emptyText:T.top_empty,
+  tools:'<div class="tools"><span class="foot" style="flex:1 1 320px">'+esc(T.top_hint)+'</span><span class="count"></span></div>',
+  sortK:'status',dir:1,cols:[
+  {k:'status',label:T.top_status,asc:true,cell:m=>'<span class="pill '+(toneTop[m.status]||'muted')+'">'+esc(TS[m.status]||m.status)+'</span>',sort:m=>orderTop[m.status],csv:m=>TS[m.status]||m.status},
+  {k:'url',label:T.page,cls:'pg',cell:m=>'<a href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">'+esc(host(m.url))+'</a><small title="'+esc(m.url)+'">'+esc(path(m.url))+'</small>',sort:m=>m.url},
+  {k:'platform',label:T.platform,cell:m=>esc(m.platform||'—')},
+  {k:'query',label:T.query,cls:'tw',cell:m=>esc(m.query||m.topic||'—'),csv:m=>m.query||m.topic},
+  {k:'position',label:T.position,cls:'num',asc:true,cell:posCell},
+  {k:'next',label:T.next_idea,cls:'tw',cell:m=>m.next?esc(m.next):'<span class="guess">—</span>'},
+  {k:'tried',label:T.tried,cell:m=>esc(m.tried||'—')},
+  {k:'days_top',label:T.days_top,cls:'num',cell:m=>num(m.days_top)},
+  {k:'views30',label:T.views30,cls:'num',cell:m=>num(m.views30)},
+  {k:'clicks30',label:T.clicks30,cls:'num',cell:m=>num(m.clicks30)},
+  {k:'sales30',label:T.sales30,cls:'num',cell:m=>m.sales30?num(m.sales30):(m.est30?'<span class="guess">~'+m.est30+'</span>':'0')},
+  {k:'comm_all',label:T.all_time,cls:'num',cell:m=>m.sales_all?num(m.sales_all)+' · '+money(m.comm_all,D.currency):'—'},
+  {k:'value',label:T.value,cell:m=>esc(TV[m.value]||m.value||'—')}]});
+
 if(D.sales.length){
   views.sales=table({rows:D.sales,cols:[
     {k:'date',label:T.date,cell:r=>esc(r.date)},
@@ -951,7 +1014,7 @@ if(D.links.length){
     {k:'added',label:T.added,cell:r=>esc(r.added||'—')}]});
 }
 
-const tabDefs=[['posts',T.sheet_posts,D.pages.length],['platforms',T.sheet_platforms,D.platforms.length]];
+const tabDefs=[['posts',T.sheet_posts,D.pages.length],['top',T.sheet_top,D.top.length],['platforms',T.sheet_platforms,D.platforms.length]];
 if(views.sales)tabDefs.push(['sales',T.sheet_sales,D.sales.length]);
 if(views.links)tabDefs.push(['links',T.sheet_links,D.links.length]);
 let cur='posts';
