@@ -2,6 +2,12 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.84.0 — 2026-12-10
+
+**New strategy: Personal brand & affiliate verification.** In parasite SEO you work incognito, but affiliate networks no longer accept incognito workers: they let in only real people with real experience. Rumer's rule: do parasite SEO only while you build your own profile. The strategy walks you through it step by step: a personal brand site on your real name, a portfolio of your own work, real photos, social profiles, bio profiles that link to your site, indexing, a blog, and how to introduce yourself to networks like FanFuel. PARASITER builds most of it with you from your own story and logs every profile in your journal. Say *"Rumer's strategies"* (or **S** on the panel) and pick **9**. Every plan; Rumer keeps adding to it.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay. The full strategy text comes from the server, so it already works before you update.
+
 ## 0.83.0 — 2026-12-08
 
 From an Insider's real-world report on 0.82.0 — thank you, Daniel.

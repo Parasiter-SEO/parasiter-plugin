@@ -21,7 +21,7 @@ New to parasite SEO? Say *"I'm new, guide me"* (or answer "I'm new" on the Free 
 Then post 2 on the next platform. Free: 10 guided posts (the Free journal); the rest of the base and new platforms every week are in Pro.
 
 ## Rumer's strategies (the course, alive)
-Say *"Rumer's strategies"* (or **S** on the panel): 8 of Rumer's methods — $100 a day (the 30-day plan: 3 products, ~145 posts on ~45 platforms), systematic parasite SEO (10 platforms, 100 posts, scale the winners), content that sells, the forum strategy, hidden platforms (Web 2.0), Web 3.0 platforms, documents/PDF & press, Creative SEO. Pick one: PARASITER checks it fits your product and time, puts the plan on one screen and walks you through it with its skills.
+Say *"Rumer's strategies"* (or **S** on the panel): 9 of Rumer's methods — $100 a day (the 30-day plan: 3 products, ~145 posts on ~45 platforms), systematic parasite SEO (10 platforms, 100 posts, scale the winners), content that sells, the forum strategy, hidden platforms (Web 2.0), Web 3.0 platforms, documents/PDF & press, Creative SEO, personal brand & affiliate verification (your own site and profiles, so networks approve you). Pick one: PARASITER checks it fits your product and time, puts the plan on one screen and walks you through it with its skills.
 
 ## Repeat this result
 Saw a page in the top and want the same? Paste its link and say *"repeat this result"*. PARASITER shows how it was done (platform and its rules, query and position, format, title, structure, links, age, indexing, why it works) and plans the same for your product — the pattern, never the text. Free: once a week; Pro and Insider: any time.

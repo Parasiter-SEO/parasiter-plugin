@@ -20,7 +20,7 @@ Rumer's weekly pulse of indexing, 1–100, from `indexing_rate` (Free, Pro, Insi
 
 ## 📚 Rumer's strategies and 🔁 Repeat this result — right under the Top-10 (№75)
 
-One line on every plan: "📚 Rumer's strategies (8) — say **S** · 🔁 Saw a page in the top? Paste the link and say **repeat this result**". **S / С / "strategies"** opens the library (`strategies.md`); a pasted link with "repeat" runs `repeat-result.md`. On Free both are open (repeat: 1 a week, `repeat_result` counts it).
+One line on every plan: "📚 Rumer's strategies (9) — say **S** · 🔁 Saw a page in the top? Paste the link and say **repeat this result**". **S / С / "strategies"** opens the library (`strategies.md`); a pasted link with "repeat" runs `repeat-result.md`. On Free both are open (repeat: 1 a week, `repeat_result` counts it).
 
 ## Bases and data — first on the panel (№32)
 
