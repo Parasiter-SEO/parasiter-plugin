@@ -2,6 +2,20 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.86.0 — 2026-12-12
+
+**Rumer's starter base of affiliate programs grows from 12 to 17 niches.** We read the big affiliate forums (BlackHatWorld, AffiliateFix, AffLift, Affiliate World Forum, Warrior Forum, Partnerkin), mapped the niches they discuss and added the legal ones that work with parasite SEO — no adult, no scams:
+- **Crypto exchanges** — Bybit, OKX (referral and affiliate codes; not financial advice, check the reader's country)
+- **Prop trading firms** — FTMO, FundedNext (challenge discount codes and reviews; say honestly that most traders fail)
+- **Antivirus & identity protection** — Bitdefender, Norton
+- **Physical products** — Amazon Associates
+- **Coupon & referral codes** — Temu Affiliate, with Rumer's note: Temu coupon spam is the best radar for fresh forums; as an offer it is a volume game, and the program bans spam
+- **AI tools** — Synthesia added next to ElevenLabs
+
+Each program comes with what it sells, commission, cookie, approval, a Join link, the niche rules and ready topics — terms as published on 12 Dec 2026. Say *"which affiliate programs for crypto exchanges?"* or *"starter offers for prop firms"*.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.85.0 — 2026-12-12
 
 **PARASITER is now for everyone who does parasite SEO — not only affiliates.** Most of you are new to parasite SEO, and many of you don't do affiliate marketing at all: you want Google traffic to your own startup, shop, service or channel. So the first start now asks one question: *how do you want to use parasite SEO?*
