@@ -15,8 +15,8 @@ Everything is in the working language. Nothing from the story or the uploads goe
 | 3 Your story → verdict (`your-story.md`) | yes | yes |
 | 4 Upload base and reports | pages: the first 10 go into the Free journal, the rest are counted; sales and traffic exports: **read once for the First look** (§2) | read once for the First look; nothing is journaled — the Free key opens the journal |
 | 5 Goals | yes (`goals` is Free) | yes |
-| 6 Offers | from the story; new offers = 🔒 Insider `affiliate-finder` | same |
-| 7 Affiliate links | the links on the journal pages; the full links library = 🔒 Pro | the user keeps them for now |
+| 6 What we promote | affiliate: offers from the story, new offers = 🔒 Insider `affiliate-finder`; project / business / creator: the user's product, service or profile and its page (`roles.md`) | same |
+| 7 Links | affiliate links, or the user's own page URLs with UTM (other roles); the full links library = 🔒 Pro | the user keeps them for now |
 | 8 Indexing | **SpeedyIndex start** (`indexing` Free mode, №79): blocker check, clean list, send via @SpeedyIndexBot, logged and rechecked in the Free journal; Rumer's full indexer comparison, mixes and stats = 🔒 Pro | SpeedyIndex start without logging (the Free key opens the journal) |
 | 9 Telegram | the free bot: "connect Telegram" links the Free key — the free channel, Rumer's notes and **the free course** (/course) | not needed |
 | 10 First topic | yes (`content-type-selector`) | yes |

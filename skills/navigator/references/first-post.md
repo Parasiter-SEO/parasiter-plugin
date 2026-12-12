@@ -22,7 +22,7 @@ Work label stays `▸ PARASITER · navigator`; when a step hands off to a skill,
 
 **Never skipped (Rumer):** even when the user opens with a product or a program ("I want to promote VigRX Plus from SellHealth"), keep it for Step 2 and still do Step 1 first, in ONE message: the Claude plan (Pro / Max / Team, if `account_info` doesn't know it — "not a purchase, it picks the work mode"), then the short story. The step bar shows "now: About you". Step 2 starts only after the story is saved and the user was told where it is (`your-story.md` §2).
 
-Run `your-story.md` in its short form: what you want from parasite SEO, how much time a week, which language and country you want to write for, what you already have (nothing is fine). Then straight to what we promote (№82, №78: affiliates only, no role question). If the user wants to promote their own business, say in one line that PARASITER is built for affiliate offers and offer branch A or B.
+Run `your-story.md` in its short form: what you want from parasite SEO, how much time a week, which language and country you want to write for, what you already have (nothing is fine). Then the role, if the profile has none: "How do you want to use parasite SEO?" — affiliate offers · my project or startup · my business · my personal profile (`roles.md`, №100). Then straight to what we promote, by role.
 
 ## Step 2 — What we promote
 
@@ -36,7 +36,9 @@ Run `your-story.md` in its short form: what you want from parasite SEO, how much
 - Show the niche's **rules** line before going on (e.g. casino: 18+, licensed operators, only where legal, platform rules). Health: no cure claims. Terms are "as published on <checked date>, confirm on the program page".
 - 🔒 Insider line (one, once): "Insider finds programs for any niche and checks what Google's top already sells (`affiliate-finder`)."
 
-**C. Keywords and the best chance (both branches, before the product is final — №80).** Take 2–3 candidate products (the user's own, or 2–3 from the chosen program) and run `niche-analysis` in its **Free mode**: 3 buyer keywords per product with a free check of who ranks, the chance (high / medium / low), and the product with the best chance. The user confirms the product and its 3 keywords; they go into the profile (`keywords:`). A product with only "low" chances → say so plainly and suggest the next candidate. This stays inside the `promote` step (no new `path_step` name).
+**D. Own project, business or profile (role `project`, `business`, `creator`; №100)** → no affiliate programs and no `starter_offers`. Ask in ONE message: what it is (product, shop, service, channel) and its page URL · who it's for (the buyer or audience) · 1–3 competitors or alternatives people compare it with · what counts as a result (sign-up, order, lead, booking, subscriber). Save to the profile as `promote:` with the URL; every page gets that URL with UTM per platform (`utm_source=<platform>&utm_medium=parasite&utm_campaign=<topic>`). Pages say who is behind them (`roles.md`, honesty for own products). Creators: the profile or channel is what we promote, the topics come from what they teach or show.
+
+**C. Keywords and the best chance (every branch, before the product is final — №80).** Take 2–3 candidate products (the user's own, or 2–3 from the chosen program; branch D: the user's product, service or topic — with the role's queries from `roles.md`: problem, category, alternative, local or how-to queries instead of affiliate review queries) and run `niche-analysis` in its **Free mode**: 3 buyer keywords per product with a free check of who ranks, the chance (high / medium / low), and the product with the best chance. The user confirms the product and its 3 keywords; they go into the profile (`keywords:`). A product with only "low" chances → say so plainly and suggest the next candidate. This stays inside the `promote` step (no new `path_step` name).
 
 
 ## Step 3 — "I made a strategy for you" (the key moment)

@@ -80,6 +80,10 @@ If a CONTENT BRIEF from `content-type-selector` exists, use it and ask only for 
 
 A brief from the forum cluster (`forum_clusters:` in the profile), or "write a forum post from my experience", "write the cluster", "thread like a real one" → follow `references/forum-experience-post.md` instead of Steps 1b–6: the short experience interview first (saved under `experience:` in the writer profile, asked once per product), then native first-person threads, each with its own angle, downsides in every one, the user's link only where the forum allows, the author's own follow-up replies. No real use → the research angle, never invented results. Step 8 ("I published") and the work log stay the same; each thread is logged with content type `forum-experience`.
 
+## Own product, business or profile (roles `project`, `business`, `creator`; №100)
+
+For a non-affiliate `role` (`navigator/references/roles.md`): the link is the user's own page with UTM per platform (`utm_source=<platform>&utm_medium=parasite&utm_campaign=<topic>`), never an affiliate link. The author block says who is behind the page in the first lines ("I'm the founder of X", "our shop", "my channel"). Comparisons with competitors are labelled as written by the maker, stay factual and link the sources; no invented results, no fake customer quotes — real cases only with the customer's permission. Calls to action match the role's result: sign up / try free, order / book, subscribe / follow. Everything else in this skill (structure, quick facts, AI-ready writing, platform format) applies as is.
+
 ## Step 1b — Pick a visual reference
 
 Open `references/examples/INDEX.md`, pick 1–2 screenshots that match the content type and platform, look at them, and tell the user in one line which reference you follow. Take the structure and visual approach, not the text or claims. If nothing matches, follow `references/article-structure.md`.

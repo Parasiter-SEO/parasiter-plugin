@@ -1,7 +1,7 @@
 # FAQ
 
 ## Who is it for?
-**Affiliate marketers doing parasite SEO, at any stage** — from your first page to a portfolio that earns every day. PARASITER is built and tuned for them: Rumer's method, the checked platform base, review pages, the journal of pages and sales. The navigator doesn't ask a role: you start on the affiliate route at once.
+**Anyone who wants to do parasite SEO — most of all beginners.** Affiliates earning commissions, founders bringing users to a project or startup, businesses selling their products, shop or services, and creators growing a blog, channel or name. At the start PARASITER asks how you want to use parasite SEO and builds your route: you need platforms, texts, images and a journal in every case; affiliate offers only if you do affiliate marketing.
 
 ## What do I need to work with PARASITER?
 - **Claude**: Pro (~$20/month) is the minimum; Max (from ~$100/month) recommended for daily work with the full system — many articles, rollouts, agents and reports without hitting limits.
@@ -11,8 +11,8 @@
 - **Indexing**: no free tricks — links and social posts don't get parasite pages indexed; the only free way is your own site in Google Search Console. Otherwise a paid indexer: regular services from about $0.05 per URL, results in days (Rumer's top in the `indexing` skill). There are also instant indexing services — Googlebot comes within minutes; they are paid, and their speed claims are the vendors' own (a fast crawl is not yet indexing). Rumer's list with prices and what is really tested is in the `indexing` skill (Pro). You send the pages yourself.
 Without an SEO service most things still work (journal, articles, audits, images, reports from your exports, free page checks); positions, keyword volumes and platform scans get limited, so many reports are thinner. Details: navigator `references/work-environment.md`. Prices change — check the vendors' sites.
 
-## Not an affiliate (agency, own site, creator)?
-PARASITER is built only for affiliates doing parasite SEO: every tool, base and example is tuned for review pages on platforms and affiliate offers. There are no agency, client or creator modes.
+## Not an affiliate (own project, business, creator)?
+That's fine — choose your route at the start (or say "change my role"): **my project or startup**, **my business** or **my personal profile**. You get the same platforms, topics, texts, images, audit, indexing and journal, with your own page as the link and your own result as the goal (sign-ups, orders, leads, subscribers). Pages about your own product say who is behind them — never a disguised "independent review". Agency and client work is not a separate mode right now.
 
 ## Are press-release links dofollow?
 Usually not: EIN Presswire states nofollow only, and Google asks that links in releases and paid links be nofollow or sponsored. A wire buys a page on news sites that ranks fast and credibility. Dofollow comes from chosen sites on marketplaces (prnews.io, Collaborator, Adsy) — a paid dofollow link is a link-building decision with risk that you make knowingly. PARASITER checks the real rel of links on published pieces.

@@ -2,7 +2,7 @@
 
 <!-- Maintainer: update this file, how-to.md and faq.md whenever a skill, agent, server tool, plan or file changes. The help skill answers only from these files. They are also the public Help page (parasiter.affiliatecredo.com/help.html), rebuilt automatically: keep "## " headings as sections, and update the Ukrainian copy in skills/help/uk/ (run tools/help_uk.py status / stamp). -->
 
-PARASITER by Rumer — parasite SEO inside the user's AI assistant, built for **affiliate marketers at any stage** (review pages on trusted platforms → affiliate link → commission): Rumer's method, the checked platform base, the journal of pages and sales, the daily plan. Built for affiliates only: no roles, no agency or client modes. Skills hold the method; agents do research and checks in their own context and hand back facts with sources. The user never calls agents; skills send them — at once on Claude Max / Team, on Claude Pro as the full version when the user says "full" (otherwise the skill's Lite version: same method, smaller scope; see `navigator/references/agents-and-plan.md`).
+PARASITER by Rumer — parasite SEO inside the user's AI assistant, built for **anyone doing parasite SEO, mostly beginners** — affiliates, own projects and startups, businesses, creators (pages on trusted platforms → Google traffic → commission, sign-ups, orders or subscribers): Rumer's method, the checked platform base, the journal of pages and results, the daily plan. The navigator asks how you want to use parasite SEO and builds the route; no agency or client modes. Skills hold the method; agents do research and checks in their own context and hand back facts with sources. The user never calls agents; skills send them — at once on Claude Max / Team, on Claude Pro as the full version when the user says "full" (otherwise the skill's Lite version: same method, smaller scope; see `navigator/references/agents-and-plan.md`).
 
 ## The workflow in 5 steps
 
@@ -49,7 +49,7 @@ Rumer's own terms, not the usual meanings ("Web 2.0" elsewhere means any user-pu
 ## Roles
 
 
-PARASITER is built for affiliates doing parasite SEO — one route for everyone: goals, the daily plan, the journal with sales and the skills by plan. There are no agency, site-owner or creator modes; the navigator never asks a role.
+At the start the navigator asks how you want to use parasite SEO: **affiliate offers**, **my project or startup**, **my business** (shop, products, service, services) or **my personal profile** (blog, channel, name). The tools are the same for all four — platforms, topics, texts, images, audit, indexing, journal, monitoring. What changes: what you promote (an affiliate offer or your own page), the queries and content types, and the result you track (sales and commission · sign-ups · leads and orders · subscribers). `affiliate-finder` and Rumer's starter programs are for the affiliate route only. Pages about your own product say who is behind them. No agency mode. Change it any time: "change my role".
 
 ## Agents
 

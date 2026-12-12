@@ -54,6 +54,10 @@ All live in the user's project folder, next to `parasite-seo-profile.md`:
 
 If the files exist, read them first and go to the mode the user needs. If there is no baseline, start with **Mode 1**, even when the user asks straight for goals.
 
+## Role decides the result metric (№100)
+
+Read `role` from `parasite-seo-profile.md` (`navigator/references/roles.md`). **affiliate** → sales, commission, income, as below. **project** → visits → sign-ups / users; **business** → visits → leads, orders or bookings; **creator** → visits → subscribers, followers or views. For these three, ask for and track the role's result instead of commission (income stays optional, only if the user wants it), word every question, baseline row and goal with it ("sign-ups per month", not "income"), and never ask about affiliate programs or networks. Pages, platforms, hours and Rumer's rule (10 platforms / 100 live posts) stay the same for everyone.
+
 ## Mode 1 — Baseline journal
 
 Open with this explanation, in the working language, before any question:

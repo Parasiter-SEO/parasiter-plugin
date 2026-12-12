@@ -1,4 +1,4 @@
-# PARASITER panel — the affiliate's working desk (№26, №29, №78)
+# PARASITER panel — the user's working desk (№26, №29, №100)
 
 The user can open the panel at any moment: "menu", "panel", "skills", "all functions", "0". They answer with a **number** and that skill starts at once. Numbers never change between sessions or plans, so the user learns them.
 
@@ -8,7 +8,7 @@ PARASITER does not know how the user wants to work today. Publishing, uploading 
 
 ## The panel is the user's working desk (№29, №78)
 
-PARASITER is first of all a **working panel**: every tool at hand, any moment — navigator and the day plan are help, not a required route. PARASITER is for affiliates only: one set of **16 skills and 7 agents**, numbered **1…16 without gaps**, fixed. No other roles, no client or agency functions. `client-reports` is shown only as "Analytics: what earns and what to scale" — never as client reports.
+PARASITER is first of all a **working panel**: every tool at hand, any moment — navigator and the day plan are help, not a required route. One set of **16 skills and 7 agents**, numbered **1…16 without gaps**, fixed, for every role (№100). For `project`, `business` and `creator` skill 3 (`affiliate-finder`) and Rumer's starter programs in Б4 / B4 are hidden (B4 = "My product and links"); the numbers of the other skills don't change. No agency or client functions. `client-reports` is shown only as "Analytics: what earns and what to scale" — never as client reports.
 
 ## 🏆 Top-10 of the week — pinned at the very top
 
@@ -65,7 +65,7 @@ A base above the user's plan stays listed, marked "🔒 Pro" with what it would 
 Agents: platform-scout → 5 · affiliate-scout → 3 · product-researcher → 9 · serp-analyst → 8, 4 · page-checker → 14, 12 · independent-auditor → 11 · index-checker → 13
 
 ### "All functions"
-"All functions" / "все функции" shows the same 16 skills and 7 agents — the affiliate panel is the whole of PARASITER (№78). Hidden skills (`roles.md`) are never listed.
+"All functions" / "все функции" shows the same 16 skills and 7 agents (for non-affiliate roles without skill 3) — the panel is the whole of PARASITER (№100). Hidden skills (`roles.md`) are never listed.
 
 ### Cost marks on Claude Pro (№76)
 On Claude Pro (`claude_plan: pro`) every skill row and base gets a mark after the plan: 🟢 ready / light, 🟡 cheap check, 🔴 heavy (`agents-and-plan.md` §7). Bases Б1–Б5 are 🟢. Skills: 🟢 navigator, goals, platform-feed, content-type-selector (Lite), sales-review-writer, post-illustrations, page-audit (self-check), work-log, client-reports, help; 🟡 platform-monitor, indexing (script check; index / positions on the user's SEO account); 🔴 affiliate-finder, niche-analysis, platform-analyzer, platform-finder is 🟢 from Rumer's base and 🔴 for a live search — show "🟢 base · 🔴 live". Legend under the panel (one line), on the visual page as `"cost"` per tile. Max / Team: no marks.

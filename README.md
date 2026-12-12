@@ -19,7 +19,7 @@ Free works without a key. Pro and Insider: paste the key from your welcome email
 
 ## What it does
 
-For **affiliate marketers doing parasite SEO**, at any stage: you publish review pages on platforms Google already trusts and earn the commission. Skills and agents find platforms where reviews rank right now, pick the content type that sells, write and audit the page, track every page and sale, and tell you what to do next.
+For **anyone doing parasite SEO — mostly beginners**: affiliates, own projects and startups, businesses and creators. You publish pages on platforms Google already trusts and get traffic to an affiliate offer or to your own product, shop, service or profile. Skills and agents find platforms where reviews rank right now, pick the content type that sells, write and audit the page, track every page and sale, and tell you what to do next.
 
 - **Your own mentor:** tell your parasite SEO story in your own words (typed or dictated) — PARASITER builds your profile from it, tells you what it will do for each of your problems and plans every day around them
 - **Plan:** goals from your own baseline and a daily plan that fits the time you have
@@ -30,9 +30,9 @@ For **affiliate marketers doing parasite SEO**, at any stage: you publish review
 - **Beyond Google:** Bing positions and whether Google AI Mode, ChatGPT and Gemini cite your pages; every page written and audited to be AI-ready
 - **Updates:** new platforms, Rumer's weekly market analysis and news in Claude and Telegram
 
-**Who it's for:** affiliate marketers who earn with parasite SEO, at any stage — from the first page to a portfolio that earns every day. PARASITER is built and tuned for them: the navigator doesn't ask a role, you start on the affiliate route at once.
+**Who it's for:** anyone who wants to do parasite SEO, from the first page on. At the start the navigator asks how you want to use it — affiliate offers, your project or startup, your business, or your personal profile — and builds your route: the same platforms, texts, images and journal; affiliate offers only for affiliates.
 
-PARASITER is for affiliates only: 16 skills and 7 agents, no agency, client or creator modes.
+16 skills and 7 agents for four routes (affiliate, project / startup, business, creator); no agency or client modes.
 
 Author: Rumer (Affiliate Credo) — 20 years in SEO, parasite SEO for the last 5.
 

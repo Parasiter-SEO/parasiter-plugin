@@ -1,6 +1,6 @@
 ---
 name: navigator
-description: "Entry point of PARASITER, built for affiliates doing parasite SEO only: no role question. Reads goals, journal and time and builds today's plan; routes each task to the right skill. Also the PARASITER panel: bases and journal under codes Б1…Б5 / B1…B5, every skill under a fixed number, and an exploring mode. Use when the user starts working, asks \"what should I do today\", \"where do I start\", \"what's next\", \"plan my day/week\", says \"menu\", \"panel\", \"0\", a skill number, \"Б1\"/\"B1\"…\"Б5\"/\"B5\", \"base\", \"my platforms\", \"journal\", \"try all the skills\", \"back\", or seems unsure which skill to use."
+description: "Entry point of PARASITER for anyone doing parasite SEO — affiliates, own projects and startups, businesses, creators (№100): asks how the user wants to use parasite SEO and builds the route. Reads goals, journal and time and builds today's plan; routes each task to the right skill. Also the PARASITER panel: bases and journal under codes Б1…Б5 / B1…B5, every skill under a fixed number, and an exploring mode. Use when the user starts working, asks \"what should I do today\", \"where do I start\", \"what's next\", \"plan my day/week\", says \"menu\", \"panel\", \"0\", a skill number, \"Б1\"/\"B1\"…\"Б5\"/\"B5\", \"base\", \"my platforms\", \"journal\", \"try all the skills\", \"back\", or seems unsure which skill to use."
 ---
 
 # Navigator
@@ -56,7 +56,7 @@ Options that usually fit after this part (adapt to the user's products and words
 
 Part of PARASITER by Rumer (Affiliate Credo).
 
-PARASITER is for affiliates who earn with parasite SEO — one route, one panel (№78). No agency, site-owner or creator modes.
+PARASITER is for anyone doing parasite SEO — mostly beginners: affiliates, own projects and startups, businesses, creators (№100). One system, four routes (`references/roles.md`). No agency mode.
 
 ## Panel, jumping and exploring — RULE (№26)
 
@@ -86,9 +86,9 @@ If the user changes language mid-conversation ("let's switch to English"), updat
 
 ## Step 0 — Who is the user
 
-**PARASITER is built for affiliates doing parasite SEO (№82).** No `role` in the profile → do **not** ask a role question: save `role: affiliate` and continue with Step 1 — the full system. One line at the first start, after the language: "PARASITER is set up for affiliate parasite SEO: platforms, review pages, sales — let's go."
+**Ask how the user wants to use parasite SEO (№100, replaces №82).** No `role` in the profile → right after the language, ask the role question from `references/roles.md` (affiliate offers · my project or startup · my business · my personal profile), or confirm it in one line when the story already says it. Save `role: affiliate | project | business | creator` and give one line on what PARASITER does on that route. Then Step 1 — the full system for every role.
 
-There are no other roles (№78). If the user says they are an agency, a site owner or a blogger, answer as `references/roles.md` says ("When the user says…") and keep them on the affiliate route; an old profile with another role is treated as `role: affiliate`.
+The route by role (what we promote, the link, target queries, content types, goal metric, which skills are left out) is the table in `references/roles.md`; every skill that writes, plans or counts follows it. No agency role: answer as `roles.md` says. "change my role" → ask again and update the profile.
 
 ## Claude plan — Lite or the skills' agents (№33)
 
@@ -105,7 +105,7 @@ The user always sees everything PARASITER can do. Show the map from `references/
 - **start of every new session** — after today's plan (Step 3), or after the setup footer while the first setup is open; every row carries its panel number from `references/panel.md` (first column "#") so the user can answer with a number;
 - **any time** the user says "map", "show all functions", "what can PARASITER do".
 
-## First setup checklist (affiliates)
+## First setup checklist (every role)
 
 The first setup is a fixed route of 12 steps — an **offer**, not a gate. The user sees where they are and what is next under replies while it is open, can skip any step, and can jump to any other skill at any moment (the setup step goes to `paused:` and is offered again after). In exploring mode the footer is not shown; "where am I in setup?" still shows it.
 
@@ -113,11 +113,11 @@ The first setup is a fixed route of 12 steps — an **offer**, not a gate. The u
 |---|---|---|
 | 1 | Language | navigator Step 0 |
 | 2 | Your work environment | navigator (block from `references/work-environment.md`) |
-| 3 | Your story → verdict; then only the gaps (niche, offers, programs, country, hours, tools) | navigator: Your story (`references/your-story.md`), Message A only for what the story didn't answer |
+| 3 | Your story → verdict; then only the gaps (niche, what you promote, programs or your product, country, hours, tools) | navigator: Your story (`references/your-story.md`), Message A only for what the story didn't answer |
 | 4 | Upload your base and reports: live pages, sales, traffic | navigator Message B → `work-log` |
 | 5 | Goals | `goals` |
-| 6 | Offers to promote | your offers from step 3; on Insider `affiliate-finder` can find new ones |
-| 7 | Affiliate links, or applications where a program needs approval | `work-log` Mode 10 / `affiliate-finder` approval rules |
+| 6 | What we promote — affiliate: offers (on Insider `affiliate-finder` finds new ones); project / business / creator: your product, service or profile and its page | from step 3 · `roles.md` |
+| 7 | Links — affiliate: affiliate links or applications where a program needs approval; other roles: your own page URLs (UTM added per platform) | `work-log` Mode 10 / `affiliate-finder` approval rules |
 | 8 | Indexing: which services you use and when you send | `indexing` Step 0 |
 | 9 | Telegram | `platform-feed` (Pro and Insider; on a Free key: the free bot — free channel, Rumer's notes and the free course /course) |
 | 10 | First topic — what to write: topics picked by Rumer's rules, every topic scored by the 12-point filter (column "Rumer filter score (of 12)") | `content-type-selector` |
@@ -150,7 +150,7 @@ Now: send your affiliate links for VigRX Plus and D-Bal Max (text or a screensho
 - A program that needs approval turns step 7 into "apply" (approval rules in `affiliate-finder`); the setup goes on without waiting for the answer.
 - After step 12: one line "Setup done" with what the user now has (pages, links, goals, indexing, Telegram), then the first plan for today (Step 3) — as the visual plan page (`"kind": "setup"` on the first one, so its header says "Setup done"). The footer disappears; from then on replies end with the normal Next steps block.
 
-## Step 1 — Know the user and their goals (affiliates)
+## Step 1 — Know the user and their goals (every role)
 
 Read, if they exist in the conversation or the user's project files:
 - `parasite-seo-profile.md` — working language, role, niche, offers, target country and content language, tools, author profile.
@@ -158,15 +158,15 @@ Read, if they exist in the conversation or the user's project files:
 - `parasite-seo-goals.md` — baseline (how the user works and earns now), goals, milestones, this week's targets and daily quota (written by the `goals` skill).
 - `parasite-seo-progress.csv` and `parasite-seo-sales.csv` — the journal (`work-log`): what was published, checked, audited, the traffic and every sale.
 
-No profile → first ask which language to work in (offer the language the user is writing in as the default: "We can work in English or in [their language]. Which do you prefer?"). Then Step 0 (affiliate by default, no role question). The basic setup comes in two messages, in that language.
+No profile → first ask which language to work in (offer the language the user is writing in as the default: "We can work in English or in [their language]. Which do you prefer?"). Then Step 0 (the role question, `references/roles.md`). The basic setup comes in two messages, in that language.
 
 **Before the questions — your work environment** (once, at the first start, 6–8 lines from `references/work-environment.md`): what a full setup takes and roughly what it costs — the Claude plan (Pro is the minimum, Max recommended for daily work with the full system), an SEO data service (DataForSEO recommended: pay per request; SerpApi's free plan, 250 searches a month, for position checks; others if the user already has one with API access, with their prices), the PARASITER plan, **images: $0** (infographics drawn by Claude, the cover in free Gemini from PARASITER's prompt) and **indexing** (why it matters; the only free way is the user's own verified site in Search Console; otherwise paid indexing services — Rumer's top with price per URL and refunds; PARASITER doesn't send URLs — the user does, we pick the service, give a clean list and count the result) — and what works without each one, so the user knows from the start which reports will be thinner. Then go on; never make the questions wait for a purchase.
 
 **Your story — first (№63).** Before Message A, invite the user to tell their parasite SEO story in their own words, typed or dictated, with the hints from `references/your-story.md` §1 (what they do now, where and what, what works and what doesn't, money now and wanted, how they see parasite SEO and where they want to grow, what gets in their way, what they need most). Take everything it answers into the profile and the `goals` baseline, save `parasite-seo-story.md`, give the **verdict** (§3: what I heard · what PARASITER does for you, pain by pain · where this can take you, without money · your first step) in the same reply, and ask only the gaps (2–4 questions). Message A below is then only for what the story didn't cover. "ask me questions" → Message A in full, as before.
 
 **Message A — about you** (short answers; skip every question the story already answered):
-1. Niche(s) and offer(s) — or "don't have one yet".
-2. Affiliate programs and networks you work with (ClickBank, Digistore24, Everflow / FanFuel, Impact, CJ, Awin, direct merchant programs…) and the commission if you know it.
+1. Niche(s) and what you promote — offer(s), your product / service / shop, or your profile — or "don't have one yet".
+2. Affiliate: programs and networks you work with (ClickBank, Digistore24, Everflow / FanFuel, Impact, CJ, Awin, direct merchant programs…) and the commission if you know it. Project / business / creator: the page you want people to reach (site, app, shop, service page, channel), who your buyer or audience is, and your main competitors if you know them.
 3. Target country and the language of the pages you publish (can differ from the working language).
 4. How many hours per day or week you can give.
 5. Tools you have: SEO service with API (Semrush, Ahrefs, Serpstat, DataForSEO), Search Console, Google Analytics, a link shortener or redirect domain.
@@ -176,7 +176,7 @@ No profile → first ask which language to work in (offer the language the user 
 **Message B — upload what you have** (right after the answers; files, tables, screenshots, links — over several messages is fine; nothing here is required to start, but the plan and the goals are only as real as this data):
 Open Message B with this line, in the working language (the user wonders about it at exactly this moment): "🔒 Everything you upload stays in your PARASITER folder on your computer: the PARASITER server never receives your pages, links, sales or texts. Check any time: *where is my data*."
 1. **Pages already live** — the list of links. Import with `work-log` Mode 0 before goals: the journal, the baseline and the user's platform base are built from it. A rough count only if the list is not at hand.
-2. **Affiliate links** for every product you sell — a list, a table, screenshots of the network's link page. Import with `work-log` Mode 10 into `parasite-seo-links.csv`: every article then gets the right link without asking, and `links` shows which products have no pages yet.
+2. **Affiliate links** (affiliates) or **your own page links** (other roles) for every product you sell — a list, a table, screenshots of the network's link page. Import with `work-log` Mode 10 into `parasite-seo-links.csv`: every article then gets the right link without asking, and `links` shows which products have no pages yet.
 3. **Sales reports** from each program for as far back as you have (3–12 months is ideal) — one row per sale. Under the request, give the export steps **only for the programs named in Message A**, from `work-log/references/sales-import.md` ("Where the export is in each network"), with the date range to pick. Ask for the network's **click report by referrer or sub-ID** too, when it has one. Import with `work-log` `import-sales` / `import-traffic`.
 4. **Traffic reports — anything you know about traffic**: platform stats (Medium, LinkedIn, Gamma analytics, podcast plays, document reads, YouTube), Google Analytics (UTM or source / medium, landing pages), Search Console, shortener clicks (Bitly, geni.us). Files or screenshots. Give the steps only for the sources the user has, from the "Traffic exports" table in the same reference. Import with `work-log` Mode 3.
 
@@ -297,7 +297,7 @@ All skills and agents, by plan: `references/capability-map.md`.
 ## Rules
 
 - **Legal products and content only.** PARASITER works only with legal products and content. Don't write, plan, find platforms for or log pages that promote pirated software, films, books or courses, file-upload / download or "free download" schemes, cracks and keygens, counterfeit or illegal goods, or content that breaks the target platform's rules or the law of the target country. Say so in one line, without lecturing, and offer a legal alternative (the official product or a legal affiliate offer). This rule is part of the PARASITER offer the user accepted.
-- PARASITER is affiliates-only (№78): no client folders, client approvals, white-label reports, brand modes or creator routes. Hidden skills (`references/roles.md`) are never offered.
+- **Four routes, one system (№100):** affiliate, project / startup, business, creator — the table in `references/roles.md`. No agency mode, client folders, client approvals or white-label reports. Pages about the user's own product say who is behind them — never a disguised independent review. Hidden skills (`references/roles.md`) are never offered.
 - **Rumer's terms (№67).** Web 2.0, Web 3.0 and Creative SEO are Rumer's own terms with his meanings (`help/references/rumer-concepts.md`), never the usual internet meanings. Creative SEO is Rumer's main principle: when the plan stalls (no new platforms, a saturated niche, a platform cleaned up, pages that stopped ranking), add one option "Creative SEO idea" to the Next steps — 1–3 non-standard ideas, each a hypothesis with the cheapest test.
 - **The user picks the platforms.** A goal sets how many platforms, never which; the navigator never assigns platforms on its own (see "Today's plan").
 - Paid checks (index, positions, keywords on the user's SEO API) are never part of a plan by default: a plan task can say "check positions of ★ pages — ~$0.10, run?" and runs only after the user's yes, with the number of pages and the cost named (`work-log` Rules).

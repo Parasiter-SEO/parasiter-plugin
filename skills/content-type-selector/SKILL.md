@@ -64,6 +64,14 @@ When the user wants to rank on forums, beat competitors' forum threads, get into
 
 Also offer it on its own when a SERP check (Step 3) shows the "Discussions and forums" block for an approved topic, or the user's base has strong forums: one line — "Google shows 'Discussions and forums' here: Rumer's forum cluster can take several places. Say **forum cluster**."
 
+## Own product, business or profile (roles `project`, `business`, `creator`; №100)
+
+When the profile's `role` is not `affiliate`, the topic is for the user's own product, service, shop or profile (`navigator/references/roles.md`):
+- **Queries:** problem and category queries ("best [category] for [audience]", "how to [job] without [pain]"), "[competitor] alternative", "[competitor] vs [the user's product]", local and service queries ("[service] in [city]"), and the user's own brand + "review / pricing / legit" (people check new products too). Creators: the questions their audience types about the topic they teach or show.
+- **Types that fit:** comparison written from the maker's side (labelled), alternatives page, use case / how-to with the product, problem → solution, founder or maker story, customer case, buyer guide; creators: guide, list, "my experience", resource page linking the profile.
+- **Honesty:** never an "independent review" of the user's own product, never fake customer voices; the page says who is behind it in the first lines.
+The 12-point filter still applies; "commercial intent" means the query leads to the role's result (sign-up, order, lead, booking, subscriber).
+
 ## Step 1 — Get the inputs
 
 If the user doesn't know what or where to write, start from their own base: `work-log` `coverage` lists proven topics (top 10, earning, priority) missing on their strong platforms. Offer the top 3 gaps ("glp1 patch review → Medium: #7 and earning on the forum, Medium is your priority platform"); the chosen gap gives the product, the platform and the page to learn from. The new page takes a different angle or content type from the existing one.
