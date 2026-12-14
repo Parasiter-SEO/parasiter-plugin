@@ -114,7 +114,8 @@ Always for a page with a URL; for pasted text ask for the platform and run what 
 3. **Other posts on the platform** — 3–10 recent affiliate posts, same niche first, links with dates.
 4. **Top 10** — 2–3 buyer queries for the page's product and 1–2 for neighbour products: does the platform rank, and who ranks instead.
 5. **Rules** — the platform's policy on spam, affiliate links, auto-generated content and the niche, with the link.
-6. **Platform score 0–100 → verdict** (post now · test 1–3 posts · only if nothing better · skip) with the labels line.
+6. **The gate (№115) before the verdict:** "post now" or "test" only when the platform was really opened — other example posts live and indexable, the site safe, sign-up open to new users, a real newest-post date; what could not be opened reads "check by hand", never a pass.
+7. **Platform score 0–100 → verdict** (post now · test 1–3 posts · only if nothing better · skip) with the labels line.
 
 Free web search first; the user's own SerpApi / DataForSEO only for the top-10 queries, cost shown first when it is more than ~5 searches. `platform_get` first — a platform already in Rumer's base gets its note and examples from there.
 

@@ -2,6 +2,18 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.88.0 — 2026-12-14
+
+**Every platform is really checked before you see it.** Search results and AI summaries often show forums that are already gone. From now on PARASITER opens each platform for real before it shows it to you, in every mode — base, live scan, new-platform search, Lite and full:
+- the example post opens and is indexable (no 404, no redirect to the forum's front page or login, no "removed", no noindex);
+- the site is safe — no certificate errors, no jump to another domain;
+- sign-up is open to new users — not disabled, not invite-only, not "existing members only";
+- the date of the newest post is read from the page itself, not from a search snippet.
+
+A platform that fails any of these is not shown at all — you get one line with how many were checked and why the rest were dropped. If fewer platforms pass than you asked for, PARASITER says so instead of filling the list. The same check now runs before the platform analyzer, the page audit and the forum cluster say "post here".
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.87.0 — 2026-12-14
 
 From an Insider's real-world report on 0.86.0 — thank you, Daniel — plus new niches for platform search.
