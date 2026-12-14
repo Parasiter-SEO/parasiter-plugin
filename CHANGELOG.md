@@ -2,6 +2,22 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.87.0 — 2026-12-14
+
+From an Insider's real-world report on 0.86.0 — thank you, Daniel — plus new niches for platform search.
+
+**No sales report = UNKNOWN, never $0.00.** Until a program has an imported sales report — or you say there were no sales — your reports no longer show "0 sales, $0.00" for it. Platforms, pages, offers, months and the work report show **UNKNOWN**: no data is not the same as no sales. A number marked **†** is only partly supported (some programs never imported, or sales logged by hand only). To turn UNKNOWN into a real number, upload the network's export, or say *"no sales from ClickBank last week"* — it's logged as a real zero. Same logic as the Monday check-in and the check queue.
+
+**Platform search covers the new niches.** Every niche of Rumer's starter offers is now a search niche: crypto exchanges, prop trading firms, antivirus and identity protection, coupon apps like Temu, AI tools, hosting, VPN, SaaS, courses, languages, Amazon products, gold IRA, licensed casino, mattresses and travel. The scan uses each niche's own products and words — *referral code*, *discount code*, *coupon code*, *legit*, *vs* — not only "review", because these niches live on other platforms than supplements: code-sharing and deal sites, trading forums, app-review hubs. Say *"find platforms for prop firms"* or *"where do people post Bybit referral codes?"*. Asking for "new platforms" with no niche now also rotates through these niches, so your base grows beyond nutra.
+
+**Platform rules in three fields.** Every platform shows its own rules separately for **affiliate links**, **reviews** and **restricted content** (finance and crypto, gambling, health claims…) — allowed, limited, forbidden or UNKNOWN — with the official rules link and the date they were read. Rules read more than 60 days ago are marked **recheck**.
+
+**Trend claims come with evidence.** Any general statement about platforms or the market ("Google indexes slower this week", "forums are back") now carries its source, date and a sample — the GIR week, a SERP check, example pages, an official announcement — or is clearly labelled as Rumer's observation, never stated as a measured fact.
+
+**See every call PARASITER makes.** Say *"what does PARASITER send?"* (or *"where is my data"*): a table of every call the plugin makes to the PARASITER server — when it happens, exactly what it sends, and how to switch each one off. Never your pages, URLs, journal, sales, links or texts. "Turn off usage stats" now also stops the beginner-path step and Free milestone signals.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.86.0 — 2026-12-12
 
 **Rumer's starter base of affiliate programs grows from 12 to 17 niches.** We read the big affiliate forums (BlackHatWorld, AffiliateFix, AffLift, Affiliate World Forum, Warrior Forum, Partnerkin), mapped the niches they discuss and added the legal ones that work with parasite SEO — no adult, no scams:
