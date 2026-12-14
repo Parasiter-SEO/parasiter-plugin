@@ -42,14 +42,27 @@ Genius Wave
 Wealth DNA Code
 Dentitox Pro
 
-## Software / VPN / tools
-NordVPN
-Surfshark
-ExpressVPN
-Hostinger
-Jasper AI
+## Niches from Rumer's starter offers (№114, from 0.86.0)
 
-## Crypto / trading
-Bybit
-Ledger Nano
-FTMO
+Every niche of Rumer's starter base (`starter_offers`) is also a scan niche: its products show which platforms carry reviews, codes and comparisons **for that niche** — finance and coupon niches live on other platforms than nutra (code-sharing sites, trading forums, deal communities, app-review hubs). Scan each niche with its own words, not only "review": run `platformscan.py` once per suffix (`--suffix "referral code"`, `--suffix "discount code"`…) or pass ready lines with `--suffix ""`.
+
+| Niche | Products to probe | Suffixes besides "review" |
+|---|---|---|
+| VPN & privacy | NordVPN, Surfshark, ExpressVPN, Proton VPN, CyberGhost | coupon, vs, deal |
+| Web hosting & builders | Hostinger, Bluehost, SiteGround, Wix, Namecheap | coupon code, vs, renewal price |
+| Marketing / business SaaS | Systeme.io, Semrush, GetResponse, ClickFunnels, Kajabi | free plan, vs, discount |
+| AI tools | ElevenLabs, Synthesia, Jasper AI, HeyGen, Murf AI | pricing, vs, alternative |
+| Online courses | Coursera Plus, Google Data Analytics Certificate, Udemy, Skillshare | worth it, vs |
+| Language learning | Preply, italki, Babbel, Busuu | vs, price, worth it |
+| Crypto exchanges | Bybit, OKX, Binance, KuCoin, Bitget | referral code, legit, fees, vs |
+| Crypto wallets | Ledger Nano X, Ledger Nano S Plus, Trezor Model T | vs, safe, setup |
+| Prop trading firms | FTMO, FundedNext, The5ers, FundingPips, Topstep | discount code, review, payout, vs |
+| Antivirus & identity | Bitdefender, Norton 360, Aura, McAfee, Surfshark One | vs, coupon, worth it |
+| Coupon & referral apps | Temu, Shein, AliExpress, Rakuten, Honey | coupon code, code for existing users, legit |
+| Amazon physical products | <best-sellers of the user's category> | review after, vs, best for |
+| Gold IRA & metals | Augusta Precious Metals, Goldco, Birch Gold Group, American Hartford Gold | complaints, fees, vs |
+| Licensed casino & betting | 888casino, LeoVegas, bet365 | bonus code, withdrawal time, legit |
+| Sleep & mattresses | Puffy Lux, Nectar, Purple, Emma | vs, review after |
+| Travel | GetYourGuide, Viator, Klook | tickets, worth it, vs |
+
+Rules: casino and betting only for the user's licensed GEOs and 18+; finance niches (exchanges, prop firms, gold IRA) — the platform's rules on financial content must allow it, and pages say "not financial advice"; Temu and coupon niches are a radar for fresh forums and deal communities (Rumer's note), as offers they are a volume game and the programs ban spam.

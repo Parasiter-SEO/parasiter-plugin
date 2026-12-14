@@ -113,6 +113,10 @@ Any wording works, in any language: "ищем сейчас платформы co
 ## Platforms for my niche
 Every platform in Rumer's base has niche tags: **finance · health / supplements · beauty / skin · tech · gaming · general** (general = works for any niche). Say your niche in your own words — "platforms for joint supplements", "площадки для крипты", or just the product — and PARASITER shows the platforms tagged for it first, with example posts only from your niche. Nothing tagged for it yet? It says so plainly — "No platforms tagged for this niche yet" — and only then shows the general list, labelled as general. Say "show general platforms" to see the general list next to your niche ones. Common words (best, review, pro, 2026) never count as a match. Free and Pro.
 
+**Niches of Rumer's starter offers are search niches too.** Crypto exchanges, prop trading firms, antivirus, coupon apps like Temu, AI tools, hosting, VPN, SaaS, courses, languages, Amazon products, gold IRA, licensed casino, mattresses, travel: say "find platforms for prop firms" or "where do people post Bybit referral codes" and the scan uses that niche's products and its own words — referral code, discount code, coupon code, legit, vs — not only "review". These niches live on other platforms than supplements: code-sharing and deal sites, trading forums, app-review hubs.
+
+**Platform rules, three fields.** Every platform shows its own rules for **affiliate links**, **reviews** and **restricted content** (finance, gambling, health claims…) — allowed, limited, forbidden or UNKNOWN — with the official rules link and the date they were read. Rules read more than 60 days ago are marked "recheck".
+
 ## Verify the best finds in Google (cheap)
 A free search finds pages in web search, but that is not proof they are in Google. After a free discovery say **"verify the top 5 in Google"** (or "verify 3"): PARASITER ranks what it found, picks only the most promising few and checks just those on your own SerpApi or DataForSEO — is the page indexed (site: check) and where it ranks for its target query. You see the cost first ("≈ 8 searches"); nothing runs without your yes. The result has two lists that never mix: **Verified in Google** and **Found in web search — not verified in Google**. Much cheaper than a full paid scan; the full scan stays for many products at once.
 
@@ -151,6 +155,8 @@ The article comes as a finished product for posting: formatted in the chat (copy
 ## Log a sale
 Say "made a sale, $42, ClickBank" (add the page if you know it). → `work-log` records it. If the same sale later arrives in an export, it is counted once.
 
+**No sales?** Say it with the program and the period — "no sales from ClickBank last week" — and it is logged as a real zero. Until a program has an imported report or this confirmation, reports show its sales as **UNKNOWN**, never $0.00: no data is not the same as no sales.
+
 ## Upload sales from an affiliate network
 1. In the network, export the transactions / conversions report as CSV for the dates the check queue shows. Ask "how do I export from [network]?" for the steps (ClickBank, Digistore24, Everflow, Post Affiliate Pro, Impact, CJ, Awin, Amazon…).
 2. Upload it and say "import my ClickBank sales". → `work-log` finds the columns, skips duplicates, applies refunds and status changes, shows new sales and commission.
@@ -164,6 +170,7 @@ Export per-post stats from the platform (Medium, LinkedIn, Search Console) or a 
 - "What did I do today / yesterday / this week / in September?" → work report: work done, sales, traffic, pages and their status, what needs attention.
 - "What earns?" / "which platforms work?" / "how is my keto pack doing?" → effectiveness table by page, platform, offer, program, campaign, content type or month.
 - "Is the system paying off?" → by month since the start, against the baseline.
+- **UNKNOWN, not $0.00.** A platform, page or offer whose program has no imported sales report (and no "no sales" from you) shows sales and commission as UNKNOWN. A number marked † is only partly supported (some programs never imported, or sales logged by hand only) — the real total may be higher. Upload the export or say "no sales from [program]" to turn it into a real number.
 
 ## Sale with no known page
 Normal. It counts exactly in program, month and pack totals; page tables show an estimated share. Say "which pages probably sold?" for the estimate.

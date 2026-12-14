@@ -99,7 +99,7 @@ The offer is the pair, in 2–3 lines: "You've outgrown the start. Insider gives
 
 ## 6. Event cards — the moment of value (№57)
 
-Free users are offered Pro at the moment PARASITER helps them, not on a schedule. On a **Free key**, whenever one of these happens in the user's own work, call `free_event` with the event name only (never a URL, product or text) and, if the result has `first_time: true`, show the event card **after** the result and before Next steps. It replaces the §3 block in that reply. `first_time: false` → no card, no repeat.
+Free users are offered Pro at the moment PARASITER helps them, not on a schedule. On a **Free key**, whenever one of these happens in the user's own work, call `free_event` with the event name only (never a URL, product or text; skip it when the profile says `usage_stats: off` — №114) and, if the result has `first_time: true`, show the event card **after** the result and before Next steps. It replaces the §3 block in that reply. `first_time: false` → no card, no repeat.
 
 | Event (`free_event`) | When | What the card says (make it concrete with the user's page and platform) |
 |---|---|---|

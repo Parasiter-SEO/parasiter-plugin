@@ -558,6 +558,74 @@ def counted(r):
     return r["status"] != "reversed" or r["_c"] < 0
 
 
+# ---------- sales coverage (fix №114) ----------
+# A zero is a claim. Sales and commission are shown as numbers only when an imported report, a logged
+# sale or the user's explicit "no sales" confirmation supports them; otherwise the value is UNKNOWN.
+UNKNOWN = "UNKNOWN"
+NO_SALES_NOTE = "sales confirmed none by the user"
+
+
+def sales_coverage(rows, sales):
+    """Return (reported, manual_only, any_report).
+    reported   — programs (lower case) with an imported sales report or a "no sales" confirmation;
+    manual_only — programs with sales logged by hand but no report imported;
+    any_report — any report or confirmation exists at all (covers pages with no program set)."""
+    reported, logged = set(), set()
+    any_report = False
+    for r in rows:
+        if r["event"] == "import" and "sales" in (r.get("note") or ""):
+            any_report = True
+            if r.get("program"):
+                reported.add(r["program"].lower())
+    for r in sales:
+        k = (r.get("program") or r.get("network") or "").lower()
+        if r.get("source", "").startswith("import"):
+            any_report = True
+            if k:
+                reported.add(k)
+        elif k:
+            logged.add(k)
+    return reported, logged - reported, any_report
+
+
+def page_coverage(p, cov):
+    """'known' | 'manual' | 'unknown' for one page."""
+    reported, manual_only, any_report = cov
+    k = (p.get("program") or p.get("offer") or "").lower()
+    if not k:
+        return "known" if any_report else "unknown"
+    if k in reported:
+        return "known"
+    return "manual" if k in manual_only else "unknown"
+
+
+def group_coverage(page_urls, pages, cov):
+    """Coverage of a group of pages: 'known' (all reported), 'unknown' (none), else 'partial'."""
+    states = {page_coverage(pages[u], cov) for u in page_urls if u in pages}
+    if not states or states == {"known"}:
+        return "known"
+    if states == {"unknown"}:
+        return "unknown"
+    return "partial"
+
+
+def sales_cells(n, comm_text, state, has_money):
+    """Sales / commission cells: UNKNOWN when nothing supports a zero, a mark when partly supported."""
+    if state == "unknown" and not has_money:
+        return UNKNOWN, UNKNOWN
+    mark = "" if state == "known" else " †"
+    return f"{n}{mark}", f"{comm_text}{mark}"
+
+
+def coverage_note(state_counts):
+    if state_counts.get("unknown") or state_counts.get("partial") or state_counts.get("manual"):
+        return ("\n**Sales data:** UNKNOWN = no sales report imported for that program and no \"no sales\" "
+                "confirmation, so the journal cannot say it earned nothing. † = only partly supported "
+                "(some programs never imported, or sales logged by hand only). Upload the network's export "
+                "(`import-sales`) or say \"no sales for <program>\" (`no-sales`) to turn it into a real number.")
+    return ""
+
+
 # ---------- periods ----------
 
 def month_bounds(y, m):
@@ -740,6 +808,9 @@ def effect_table(rows, sales, pages, s, e, by):
         if nk in groups:
             groups[nk]["est"] = defaultdict(float, unalloc)
             groups[nk]["est_mark"] = True
+    cov = sales_coverage(rows, sales)
+    for g in groups.values():
+        g["cov"] = group_coverage(g["pages"], pages, cov) if g["pages"] else "known"
     return groups
 
 
@@ -775,6 +846,9 @@ def print_effect(groups, by, cur, limit=None):
             unalloc_row = g.get("est_mark")
             add = g["est"].get(cur, 0.0)
             total = com if unalloc_row else com + add
+            state = g.get("cov", "known")
+            unknown = state == "unknown" and not (com or n or add or g["reversed"])
+            mark = "" if state == "known" else " †"
             pages_n = len(g["pages"])
             epc = total / g["aff_clicks"] if g["aff_clicks"] else None
             per_page = total / pages_n if pages_n else None
@@ -784,13 +858,20 @@ def print_effect(groups, by, cur, limit=None):
             share = (f"{money(add, cur)} not shared" if unalloc_row and add
                      else "spread over pages ↑" if unalloc_row
                      else (f"+{money(add, cur)} (~{g['est_n']:.1f} sales)" if add else "—"))
+            if unknown:
+                print(f"| {name} | {pages_n or '—'} | {fmt(g['views']) if g['views'] else '—'} | "
+                      f"{fmt(g['aff_clicks']) if g['aff_clicks'] else '—'} | {UNKNOWN} | {UNKNOWN} | — | {UNKNOWN} | — | — | — | — |")
+                continue
             print(f"| {name} | {pages_n or '—'} | {fmt(g['views']) if g['views'] else '—'} | "
-                  f"{fmt(g['aff_clicks']) if g['aff_clicks'] else '—'} | {fmt(n)}{rev} | "
-                  f"{money(com, cur)} | {share} | {'—' if unalloc_row else money(total, cur)} | "
+                  f"{fmt(g['aff_clicks']) if g['aff_clicks'] else '—'} | {fmt(n)}{rev}{mark} | "
+                  f"{money(com, cur)}{mark} | {share} | {'—' if unalloc_row else money(total, cur) + mark} | "
                   f"{money(g['pending'].get(cur), cur) if g['pending'].get(cur) else '—'} | "
                   f"{money(epc, cur) if epc is not None and not unalloc_row else '—'} | "
                   f"{money(per_page, cur) if per_page is not None else '—'} | "
                   f"{money(rpm, cur) if rpm is not None and not unalloc_row else '—'} |")
+        note = coverage_note(Counter(g.get("cov", "known") for g in groups.values()))
+        if note:
+            print(note)
         print("\n\\* with the estimated share. The estimate spreads sales that have no page over the "
               "pages of the same program (by affiliate clicks, else views, else equally; pages with no traffic data get the average). "
               "It shows where money probably comes from, not a fact.")
@@ -813,9 +894,15 @@ def print_effect(groups, by, cur, limit=None):
         rpm = com / g["views"] * 1000 if g["views"] else None
         name = short(k, 45) if by == "page" else k
         rev = f" ({g['reversed']} reversed)" if g["reversed"] else ""
+        state = g.get("cov", "known")
+        if state == "unknown" and not (com or n or g["reversed"]):
+            print(f"| {name} | {pages_n or '—'} | {fmt(g['views']) if g['views'] else '—'} | "
+                  f"{fmt(g['aff_clicks']) if g['aff_clicks'] else '—'} | {UNKNOWN} | {UNKNOWN} | — | — | — | — | — |")
+            continue
+        mark = "" if state == "known" else " †"
         print(f"| {name} | {pages_n or '—'} | {fmt(g['views']) if g['views'] else '—'} | "
-              f"{fmt(g['aff_clicks']) if g['aff_clicks'] else '—'} | {fmt(n)}{rev} | "
-              f"{money(com, cur)} | {money(g['pending'].get(cur), cur) if g['pending'].get(cur) else '—'} | "
+              f"{fmt(g['aff_clicks']) if g['aff_clicks'] else '—'} | {fmt(n)}{rev}{mark} | "
+              f"{money(com, cur)}{mark} | {money(g['pending'].get(cur), cur) if g['pending'].get(cur) else '—'} | "
               f"{money(epc, cur) if epc is not None else '—'} | {pct(cr)} | "
               f"{money(per_page, cur) if per_page is not None else '—'} | "
               f"{money(rpm, cur) if rpm is not None else '—'} |")
@@ -827,6 +914,9 @@ def print_effect(groups, by, cur, limit=None):
     if others:
         print("\nOther currencies, not in the table: " +
               " · ".join(money(v, c2) for c2, v in others.items()))
+    note = coverage_note(Counter(g.get("cov", "known") for g in groups.values()))
+    if note:
+        print(note)
 
 
 # ---------- due ----------
@@ -988,7 +1078,15 @@ def cmd_summary(a):
     views = sum(num(r.get("views")) or 0 for r in sel if r["event"] in ("traffic", "stats"))
     aclk = sum(num(r.get("aff_clicks")) or 0 for r in sel if r["event"] in ("traffic", "stats"))
     legacy = sum(num(r.get("revenue")) or 0 for r in sel if r["event"] == "stats")
-    if tot or rev_n or views or aclk or legacy:
+    live_urls = {p["url"] for p in pages.values() if p["published"] <= e and not p["moved"]}
+    all_state = group_coverage(live_urls, pages, sales_coverage(rows, sales))
+    if not (tot or rev_n or legacy) and live_urls and all_state == "unknown":
+        print(f"\n**Sales:** {UNKNOWN} — no sales report imported yet, so a zero here would not be a fact. "
+              "Upload a network export or say \"no sales for <program>\".")
+        if views or aclk:
+            print("**Traffic:** " + " · ".join(x for x in (
+                      f"{fmt(views)} views" if views else "", f"{fmt(aclk)} affiliate clicks" if aclk else "") if x))
+    elif tot or rev_n or views or aclk or legacy:
         money_s = " + ".join(money(v, k) for k, v in tot.items()) or money(0)
         line = f"**Sales:** {n} sales · {money_s} commission"
         if any(pend.values()):
@@ -1000,6 +1098,8 @@ def cmd_summary(a):
         if legacy:
             line += f" · {money(legacy)} from stats rows"
         print(f"\n{line}")
+        if all_state != "known":
+            print("† not every program with pages has an imported sales report — the real total may be higher.")
         if views or aclk:
             print("**Traffic:** " + " · ".join(x for x in (
                       f"{fmt(views)} views" if views else "", f"{fmt(aclk)} affiliate clicks" if aclk else "") if x)
@@ -1099,8 +1199,14 @@ def cmd_effect(a):
     tot, pend, n, rev_n, unattr = money_totals(sales, s, e)
     live = sum(1 for p in pages.values() if p["published"] <= e and not p["moved"]
                and p["status"] not in GONE)
-    print(f"\n**Total:** {n} sales · " + " + ".join(money(tot.get(c_, 0), c_) for c_ in curs) + " commission"
-          f" · {live} pages alive or unchecked at period end")
+    all_state = group_coverage({u for g in groups.values() for u in g["pages"]}, pages, sales_coverage(rows, sales))
+    if all_state == "unknown" and not (n or any(tot.values()) or rev_n):
+        print(f"\n**Total:** sales {UNKNOWN} · commission {UNKNOWN} — no sales report imported yet"
+              f" · {live} pages alive or unchecked at period end")
+    else:
+        print(f"\n**Total:** {n} sales · " + " + ".join(money(tot.get(c_, 0), c_) for c_ in curs) + " commission"
+              + ("" if all_state == "known" else " †")
+              + f" · {live} pages alive or unchecked at period end")
     if n:
         unattr = min(unattr, n)  # refunds lower the net count; never show a negative tied share
         exact = n - unattr
@@ -1237,6 +1343,8 @@ def cmd_pages(a):
     if not items:
         print("No pages in the journal yet.")
         return
+    cov = sales_coverage(rows, sales)
+    cov_counts = Counter()
     print("| Published | Page | Platform | Topic | Prio | Offer | Age | Status | Pos | Audit | Views | Aff. clicks | Sales | Commission |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     hc = Counter()
@@ -1254,11 +1362,17 @@ def cmd_pages(a):
         if p.get("ai"):
             hits = [{"ai_mode": "AI Mode", "chatgpt": "ChatGPT", "gemini": "Gemini"}[e] for e, (v, _) in sorted(p["ai"].items()) if v == "cited"]
             pos += " · AI ✓ " + ", ".join(hits) if hits else " · AI —"
+        pstate = {"known": "known", "manual": "partial", "unknown": "unknown"}[page_coverage(p, cov)]
+        cov_counts[pstate] += 1
+        sales_c, comm_c = sales_cells(n, money(c), pstate, bool(n or c))
         print(f"| {p['published']} | {short(p['url'], 45)} | {p['platform']} | {short(p['topic_key'], 30)} | "
               f"{'★' if p['priority'] == 'high' else ('low' if p['priority'] == 'low' else '')} | {p['offer']} | "
               f"{p['age']} d | {h} | {pos} | {fmt(p['score'])} | "
-              f"{fmt(v) if v else '—'} | {fmt(ac) if ac else '—'} | {n} | {money(c)} |")
+              f"{fmt(v) if v else '—'} | {fmt(ac) if ac else '—'} | {sales_c} | {comm_c} |")
     print("\n**Status:** " + " · ".join(f"{k} {v}" for k, v in hc.most_common()))
+    note = coverage_note(cov_counts)
+    if note:
+        print(note)
     if any(p.get("bing_date") for p in items):
         print("Pos: Google position · B = Bing position (last Bing check).")
     if any(p.get("ai") for p in items):
@@ -1496,6 +1610,18 @@ def parse_map(items):
         k, v = it.split("=", 1)
         m[k.strip()] = v.strip()
     return m
+
+
+def cmd_no_sales(a):
+    """The user confirms a program had no sales: from now on a zero for it is a fact, not a guess."""
+    d = a.date or date.today().isoformat()
+    if not pdate(d):
+        sys.exit("--date must be YYYY-MM-DD")
+    span = f" for {a.period}" if a.period else ""
+    note = f"{NO_SALES_NOTE}{span}" + (f"; {a.note}" if a.note else "")
+    append(a.journal, COLUMNS, [journal_row(date=d, event="import", program=a.program, note=note)])
+    print(f"Logged: no sales for {a.program}{span} ({d}). Reports now show a real 0 for it instead of {UNKNOWN}. "
+          "Upload the network's export later anyway — it catches sales and refunds you may have missed.")
 
 
 def cmd_import_sales(a):
@@ -1939,6 +2065,12 @@ def cmd_platforms(a):
         register_platforms(a.journal, found, "journal")
         reg = read_platforms(platforms_path(a.journal))
     st = platform_stats(rows, sales, pages, today)
+    cov = sales_coverage(rows, sales)
+    urls_by_pl = defaultdict(list)
+    for p in pages.values():
+        if p["platform"]:
+            urls_by_pl[p["platform"].lower()].append(p["url"])
+    cov_counts = Counter()
     print(f"# My platforms · {today} · {len(reg)} in the base\n")
     if not reg:
         print("No platforms yet. Import your pages (import-pages) or log one: add --event platform --platform <slug>.")
@@ -1955,9 +2087,15 @@ def cmd_platforms(a):
         score = r.get("score") or (fmt(s["score"]) if s["score"] is not None else "")
         prio = {"high": "★", "low": "low"}.get(r.get("priority") or "", "")
         cls = CLASS_LABEL.get((r.get("class") or "").lower(), "")
+        if s["pages"]:
+            state = group_coverage(urls_by_pl[r["platform"].lower()], pages, cov)
+            cov_counts[state] += 1
+            sales_c, comm_c = sales_cells(s["sales"], money(s["comm"]), state, bool(s["sales"] or s["comm"]))
+        else:
+            sales_c, comm_c = "—", "—"
         print(f"| {r['platform']} | {r.get('domain') or '—'} | {r.get('type') or '?'} | {cls or '—'} | {r.get('state') or 'active'} | {prio} | "
               f"{s['pages']} | {s['alive']} | {s['indexed']} | {tops[r['platform'].lower()]} | {s['gone']} | {s['unchecked']} | "
-              f"{s['last'] or '—'} | {s['sales']} | {money(s['comm'])} | {score or '—'} |")
+              f"{s['last'] or '—'} | {sales_c} | {comm_c} | {score or '—'} |")
         checked = s["pages"] - s["unchecked"]
         if checked >= 3 and s["gone"] / checked >= 0.5 and (r.get("state") or "active") == "active":
             attention.append(f"{r['platform']}: {s['gone']} of {checked} checked pages gone — mark dropped or move pages")
@@ -1969,6 +2107,9 @@ def cmd_platforms(a):
     unchecked = sum(s["unchecked"] for s in st.values())
     print(f"\n**Total:** {tot} pages on {sum(1 for r in reg.values() if st[r['platform'].lower()]['pages'])} platforms"
           + (f" · {unchecked} not checked yet" if unchecked else ""))
+    note = coverage_note(cov_counts)
+    if note:
+        print(note)
     web2 = [r["platform"] for r in order if (r.get("class") or "").lower() == "web2"]
     if web2:
         print(f"\n**Web 2.0 🔒 — your private platforms ({len(web2)}):** " + ", ".join(web2)
@@ -2594,6 +2735,12 @@ def main():
                 "network", "date", "note"):
         sa.add_argument(f"--{opt}")
     sa.set_defaults(fn=cmd_sale)
+
+    ns = sub.add_parser("no-sales"); common(ns, today=False)
+    ns.add_argument("--program", required=True)
+    for opt in ("date", "period", "note"):
+        ns.add_argument(f"--{opt}")
+    ns.set_defaults(fn=cmd_no_sales)
 
     im = sub.add_parser("import-sales"); common(im, today=False)
     im.add_argument("export")

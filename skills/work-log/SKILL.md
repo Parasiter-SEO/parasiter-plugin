@@ -1,6 +1,6 @@
 ---
 name: work-log
-description: The user's parasite SEO journal of work, traffic and sales, and their personal inventory of pages and platforms; keeps the publication queue — next pages ranked by what earns (fix, scale, expand, explore). Imports pages they already published and builds their own platform base; records every action, sale (by hand or from affiliate network exports) and traffic; ties sales to pages by sub-ID; gives reports for any day, week or month, effectiveness by page, platform, offer, program and content type, and a queue of pages due for checks. Use when the user uploads or pastes their pages, asks for "my platforms", marks priority pages or platforms, asks which pages are in the top, wants to see or download their base of posts ("open my base", "my posts in Excel"), asks where their data is or who can see it ("where is my data", "does the server see my sales"), "what should I write and where", "which topics are missing on X", reports work or a sale, uploads a sales or traffic export, asks "what did I do / earn this week", wants a report, asks what needs checking, or asks about Bing or AI-answer visibility.
+description: The user's parasite SEO journal of work, traffic and sales, and their personal inventory of pages and platforms; keeps the publication queue — next pages ranked by what earns (fix, scale, expand, explore). Imports pages they already published and builds their own platform base; records every action, sale (by hand or from affiliate network exports) and traffic; ties sales to pages by sub-ID; gives reports for any day, week or month, effectiveness by page, platform, offer, program and content type, and a queue of pages due for checks. Use when the user uploads or pastes their pages, asks for "my platforms", marks priority pages or platforms, asks which pages are in the top, wants to see or download their base of posts ("open my base", "my posts in Excel"), asks where their data is or who can see it ("where is my data", "does the server see my sales", "what does PARASITER send"), "what should I write and where", "which topics are missing on X", reports work or a sale, uploads a sales or traffic export, asks "what did I do / earn this week", wants a report, asks what needs checking, or asks about Bing or AI-answer visibility.
 ---
 
 # Work Log
@@ -167,7 +167,7 @@ Every Monday at 10:00 (Kyiv) the PARASITER bot asks Pro and Insider users with T
    - **Traffic** — platform stats (views, plays, clicks) and the network click report → `import-traffic` with `--from/--to` = the period (Mode 3).
    - **UTM / analytics** — GA4 "Session source / medium", utm_source reports, Search Console pages → `import-traffic` the same way.
    Take whatever comes; never block the check-in on a missing file — name what is missing in one line and go on.
-   **Missing is UNKNOWN, never zero.** A program, platform or traffic source with no export and no word from the user is recorded for the period as `unknown` (a `task` row with note `checkin: <source> unknown <period>`), and reports show it as "unknown", never as $0 or 0 clicks. Zero is written only when the user says so ("no sales from ClickBank last week"). Example figures in PARASITER messages ("2 sales, $84") are formats to copy, never data: nothing is logged from them.
+   **Missing is UNKNOWN, never zero.** A program, platform or traffic source with no export and no word from the user is recorded for the period as `unknown` (a `task` row with note `checkin: <source> unknown <period>`), and reports show it as "unknown", never as $0 or 0 clicks. Zero is written only when the user says so ("no sales from ClickBank last week") → `worklog.py no-sales parasite-seo-progress.csv --program ClickBank --period 2026-W50`. Example figures in PARASITER messages ("2 sales, $84") are formats to copy, never data: nothing is logged from them.
    **Status stays honest:** count as live only pages with status `published` and a URL. `draft`, `staged` (ready, not published yet), `paused` and `skipped` items are listed apart and never counted as live, published or in the top; an experiment is "ranking" only with a position check on record (date and position), "earning" only with sales tied to it.
 3. Report the week (with `unknown` sources named, and live / staged / draft / paused counted apart): `summary --period last-week` and `effect --period last-week --by platform`, 4–6 lines: sales and commission vs the week before, best page and platform, traffic without sales (→ page-audit), pages that dropped or died (from the latest page check). With a goals file, add the pace line from the `goals` weekly review. Charts and PDF as always (client-reports style) when the user wants the full report.
 4. **Offer a position check** to see how keywords and posts moved: "Check positions of ★ / earning / new pages? N pages ≈ $X on your DataForSEO" (or "≈ N searches of your SerpApi, M left this month"). It is paid — ask which pages and show the cost first, run only after a yes (Mode 9, Rules). If they want it every Monday, set it up with `paid_check_schedule` (they choose pages and cost once; the bot warns before each run).
@@ -191,6 +191,17 @@ Ways to tie more sales, where the platform and network allow (offer once, don't 
 - a unique coupon code per platform or pack, when the merchant gives codes;
 - affiliate clicks per page from the network's click report — even without sale attribution, clicks make the estimate much better.
 Redirect links through the user's own domain count clicks per page, but some platforms remove or penalise redirects and shorteners — warn before suggesting them.
+
+### No report = UNKNOWN, never $0.00 (№114)
+
+A zero is a claim. Every report (`summary`, `effect` by any dimension, `platforms`, `pages`) shows sales and commission as **UNKNOWN** for a page, platform or group whose programs have no imported sales report and no "no sales" confirmation — never `0` / `$0.00`. A real zero appears only when an import or the user supports it:
+- **Imported report** (`import-sales`) — the program is covered from then on.
+- **"No sales for <program>"** — the user confirms there were none: `worklog.py no-sales parasite-seo-progress.csv --program ClickBank [--period 2026-12] [--date …]`. Logged as an `import` row, so the check queue stops asking for this program until the next cycle.
+- Sales logged by hand only, or some programs covered and others not → the number is shown with **†** ("only partly supported — the real total may be higher").
+
+A program named with a period ("no sales from ClickBank last week") is this confirmation; a bare "no sales" is the why-no-sales diagnosis (FAQ), not a zero to log — if unsure, ask once.
+
+When you read a report back to the user, say UNKNOWN as UNKNOWN ("ClickBank: no report imported yet, so I can't say it earned nothing") and offer the upload or the confirmation. Same rule as the weekly check-in and the `due` list ("never imported").
 
 ## Mode 3 — Traffic
 
@@ -270,12 +281,12 @@ Reply in 2–3 lines: what the base holds now (posts, platforms, alive, top 10, 
 
 ### Where is my data — show the folder (any plan, no key needed)
 
-"where is my data", "where are my files", "who can see my sales", "does the server / Rumer see my pages", "is my data safe", or any worry that the journal goes somewhere:
+"where is my data", "where are my files", "who can see my sales", "does the server / Rumer see my pages", "is my data safe", "what does PARASITER send", "data sharing", "outbound calls", or any worry that the journal goes somewhere:
 
 ```
 python3 scripts/wheredata.py . --lang ru
 ```
-(agencies: the client's folder, `clients/<slug>`). Read-only: the full path of the folder, every PARASITER file in it with size, rows and last change, what never goes to the server, what the server does know, and how to check it yourself. Show its output as it is, then in 1–2 lines:
+(agencies: the client's folder, `clients/<slug>`). Read-only: the full path of the folder, every PARASITER file in it with size, rows and last change, what never goes to the server, what the server does know, **the data-sharing view (№114): every call the plugin makes to the PARASITER server — when, exactly what it sends, and how to switch each one off** (usage stats, step and milestone names, check summaries, Monday check-in, scheduled checks, Telegram) — and how to check it yourself. Turning one off is done on the spot: `usage_stats: off` in the profile, `telegram_settings`, `paid_check_schedule` cancel, the profile's `share_check_summary`. Show its output as it is, then in 1–2 lines:
 - **Claude Code / Claude desktop with a connected folder:** "This folder is on your computer. Open it — these files are your whole base." Offer to open the folder path or the My base dashboard.
 - **Claude app in a browser without a connected folder** (the path is a cloud workspace such as `/home/…` or `/mnt/…`): say the files are in this Claude workspace, not on the PARASITER server, and that to keep them on their own computer they work from Claude Code or the desktop app with a connected folder — and can say *export my base* any time to download everything.
 
@@ -283,7 +294,7 @@ Never claim more than is true: the files are processed by their AI assistant (Cl
 
 ## Mode 7 — My platform base
 
-"My platforms", "where do I publish", "which platforms work for me": `platforms`. One row per platform the user has used: domain, type, state, pages, alive, indexed, gone, not checked, last page, sales, commission, score. It flags platforms where half or more of the checked pages are gone, and platforms with no type yet (→ `platform-analyzer` once).
+"My platforms", "where do I publish", "which platforms work for me": `platforms`. One row per platform the user has used: domain, type, state, pages, alive, indexed, gone, not checked, last page, sales, commission, score. Sales and commission read **UNKNOWN** for a platform whose programs were never imported or confirmed (see Mode 2, №114). It flags platforms where half or more of the checked pages are gone, and platforms with no type yet (→ `platform-analyzer` once).
 
 The user can also give the list of all domains they publish on first (`platform-set` per domain): platforms with no pages yet are listed as "send their lists" in `platforms`, and the navigator reminds once per session until each list arrives or the platform is marked `paused`/`dropped`.
 

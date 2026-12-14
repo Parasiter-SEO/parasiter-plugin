@@ -53,7 +53,7 @@ The skill shows each platform to the user as soon as it is checked, so it may ca
 - A full run (search + check) only when the skill asks for one.
 Never wait to fill a batch before returning; never return an empty report without saying which queries and products ran and what was dropped and why.
 
-**Products (№52).** Use the product list the skill passes and only those names; when it passes none, take names from `skills/platform-finder/references/products-seed.md` that the skill did not mark as used — never the same first three every time. List the products used in the search source line.
+**Products (№52).** Use the product list the skill passes and only those names; when it passes none, take names from `skills/platform-finder/references/products-seed.md` that the skill did not mark as used — never the same first three every time. For a starter-offer niche (crypto exchanges, prop firms, antivirus, coupon apps, AI tools, hosting…) use that niche's row of the seed table and its own search words ("referral code", "discount code", "coupon code", "legit", "vs") besides "review" (№114), and say which word found each platform. List the products and words used in the search source line.
 
 ## Pattern mode (№42) — new platforms by category
 

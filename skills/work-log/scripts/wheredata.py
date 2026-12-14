@@ -77,6 +77,51 @@ T = {
 }
 
 
+# №114 data-sharing view: every call the plugin makes to the PARASITER server, what it sends, and how to switch it off.
+# (call, when, what it sends, how to switch it off)
+OUTBOUND = {
+    "en": [
+        ("account_info · account_set_plan", "start of a session; when you tell your Claude plan", "your key (to check the plan); your Claude plan (pro / max / team)", "always on — the key is how the plan works; remove the key to stop every call"),
+        ("platforms_search · platform_get · feed_latest · top10_week · indexing_rate · news_latest · news_seen · analysis_latest · starter_offers · patterns_get · method_get · insider_method · free_base · free_scout", "when you ask for platforms, news, Top-10, GIR, offers, a pattern or a method", "the filters you chose (niche, type, language), a platform name or the method's name — never your pages, products or texts", "don't ask for them; work from your own base"),
+        ("exclusions_get · private_hashes", "before a platform search", "nothing of yours — it downloads the stop list", "—"),
+        ("usage_event · path_step · free_event", "first run of a skill; each step of the beginner path; Free milestones", "names only: the skill, the step, the milestone (first page, indexed, top 10) — never a page, link, product or text", "say \"turn off usage stats\" (profile: usage_stats: off) — stops all three; Free milestone cards and the 🏅 code then don't come"),
+        ("repeat_result", "when you run \"repeat this result\"", "only the fact of a run (it counts the Free weekly limit) — never the page URL", "on while you use the feature"),
+        ("pages_report", "after a page check — only if you turned it on (off by default)", "counts only (\"40 checked, 2 removed\") + the bare domain of a platform where pages were lost — never URLs", "off unless you say \"share check summaries\"; say \"stop sharing check summaries\" to turn it off"),
+        ("weekly_checkin", "Monday check-in", "only the fact \"logged\" — never sales or traffic", "turn the Monday check-in off (\"Telegram settings\")"),
+        ("paid_check_schedule · paid_check_pending · paid_check_report", "only if you set up a scheduled paid check", "day, time, which pages in words, estimated and real cost — never URLs", "cancel the schedule"),
+        ("telegram_link · telegram_status · telegram_settings · telegram_unlink", "when you connect or change Telegram", "your choices for alerts, digest, morning message", "unlink Telegram"),
+    ],
+    "uk": [
+        ("account_info · account_set_plan", "початок сесії; коли називаєте свій план Claude", "ваш ключ (перевірка тарифу); ваш план Claude (pro / max / team)", "завжди — ключ і є тариф; видаліть ключ, щоб зупинити всі виклики"),
+        ("platforms_search · platform_get · feed_latest · top10_week · indexing_rate · news_latest · news_seen · analysis_latest · starter_offers · patterns_get · method_get · insider_method · free_base · free_scout", "коли просите площадки, новини, Топ-10, GIR, офери, патерн чи метод", "вибрані фільтри (ніша, тип, мова), назва площадки чи методу — ніколи ваші сторінки, продукти чи тексти", "не просіть їх; працюйте з власною базою"),
+        ("exclusions_get · private_hashes", "перед пошуком площадок", "нічого вашого — завантажується стоп-лист", "—"),
+        ("usage_event · path_step · free_event", "перший запуск скіла; кожен крок шляху новачка; етапи Free", "лише назви: скіл, крок, етап (перша сторінка, індексація, топ-10) — ніколи сторінка, посилання, продукт чи текст", "скажіть \"вимкни статистику використання\" (профіль: usage_stats: off) — зупиняє всі три; картки етапів Free і код 🏅 тоді не приходять"),
+        ("repeat_result", "коли запускаєте \"повтори цей результат\"", "лише факт запуску (рахує тижневий ліміт Free) — ніколи URL сторінки", "працює, поки ви користуєтеся функцією"),
+        ("pages_report", "після перевірки сторінок — лише якщо ви це ввімкнули (за замовчуванням вимкнено)", "лише лічильники (\"40 перевірено, 2 видалено\") + голий домен площадки, де зникли сторінки — ніколи URL", "вимкнено, доки не скажете \"ділитися підсумками перевірок\"; \"не ділитися підсумками\" — вимкнути"),
+        ("weekly_checkin", "понеділковий check-in", "лише факт \"записано\" — ніколи продажі чи трафік", "вимкніть понеділковий check-in (\"налаштування Telegram\")"),
+        ("paid_check_schedule · paid_check_pending · paid_check_report", "лише якщо ви налаштували платну перевірку за розкладом", "день, час, які сторінки словами, оцінена і реальна вартість — ніколи URL", "скасуйте розклад"),
+        ("telegram_link · telegram_status · telegram_settings · telegram_unlink", "коли підключаєте або змінюєте Telegram", "ваш вибір сповіщень, дайджесту, ранкового повідомлення", "відключіть Telegram"),
+    ],
+}
+OUT_T = {
+    "en": ("Every call to the PARASITER server", ("Call", "When", "What it sends", "How to switch it off"),
+           "Nothing else leaves your computer for the PARASITER server. Your own SerpApi / DataForSEO checks go from your Claude straight to those services, on your account."),
+    "uk": ("Кожен виклик до сервера PARASITER", ("Виклик", "Коли", "Що надсилає", "Як вимкнути"),
+           "Більше нічого не йде з вашого комп'ютера на сервер PARASITER. Ваші перевірки SerpApi / DataForSEO йдуть з вашого Claude напряму в ці сервіси, на вашому акаунті."),
+}
+
+
+def print_outbound(lang):
+    lang = lang if lang in OUTBOUND else "en"
+    title, cols, foot = OUT_T[lang]
+    print(f"## {title}\n")
+    print(f"| {' | '.join(cols)} |")
+    print("|" + "---|" * len(cols))
+    for row in OUTBOUND[lang]:
+        print("| " + " | ".join(row) + " |")
+    print(f"\n{foot}\n")
+
+
 def human(n):
     for unit in ("B", "KB", "MB"):
         if n < 1024 or unit == "MB":
@@ -114,7 +159,9 @@ def main():
         sys.exit(f"Not a folder: {folder}")
     files = scan(folder)
     if a.json:
-        print(json.dumps({"folder": folder, "files": files}, ensure_ascii=False, indent=2))
+        print(json.dumps({"folder": folder, "files": files,
+                          "outbound": [dict(zip(("call", "when", "sends", "off"), r))
+                                       for r in OUTBOUND.get(a.lang, OUTBOUND["en"])]}, ensure_ascii=False, indent=2))
         return
     t = T.get(a.lang, T["en"])
     print(f"# {t['title']}\n")
@@ -131,6 +178,7 @@ def main():
         print(f"\n{t['total']}: {len(files)}, {human(sum(f['bytes'] for f in files))}\n")
     print(f"**{t['never_h']}:** {t['never']}\n")
     print(f"**{t['server_h']}:** {t['server']}\n")
+    print_outbound(a.lang)
     print(f"**{t['check_h']}:**")
     for line in t["check"]:
         print(f"- {line}")
