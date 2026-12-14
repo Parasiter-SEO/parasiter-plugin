@@ -117,7 +117,7 @@ Lite already saves inside every skill. Around it, 8 habits (say **limit tips** i
 Third-party "token optimizers" are not recommended with PARASITER: they are made for coding, tests show about 20–40% savings, and they cut the page and search data PARASITER's checks rely on.
 
 ## Which AI does it work with?
-Built for Claude Code; it needs a paid Claude plan that includes Claude Code. Other assistants are not supported yet.
+Claude only; other assistants are not supported yet. To try the Free plan, the free Claude plan is enough: add PARASITER as a connector in claude.ai or the Claude app (Settings → Connectors → Add custom connector, the address from your key email; free Claude allows one custom connector and has a small message limit). The full plugin (journal in a folder, agents) runs in Claude Code, which needs Claude Pro or Max.
 It runs in Claude Code:
 - Open Claude Code and type `/plugin marketplace add Parasiter-SEO/parasiter-plugin`, then `/plugin install parasiter@parasiter`.
 
