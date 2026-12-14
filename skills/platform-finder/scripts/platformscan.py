@@ -782,6 +782,163 @@ def find_signup(example_url, domain=""):
     return None, home
 
 
+# ---------- №115 the gate: nothing is shown as a find before a real check ----------
+# From Rumer's test of 14 Dec 2026: a list built from search results alone held a deleted community, a forum
+# with closed sign-up, a 404 forum, a site Norton flags as unsafe, a board that takes posts from old members
+# only and a "group" that does not exist. Every platform now passes this gate before it is shown — in every
+# mode, Lite included. Only PASS is a find; BY HAND and FAIL are never presented as platforms.
+
+CLOSED_SIGNUP = re.compile(
+    r"(registrations? (is |are |has been |have been )?(currently |temporarily )?(disabled|closed|suspended|paused)"
+    r"|(not|no longer) (accepting|allowing|open to) new (members|users|registrations|accounts)"
+    r"|new (user )?registrations? (is |are )?(currently |temporarily )?(disabled|closed|suspended|not (allowed|available))"
+    r"|registration is (by )?invit|invite[- ]only|invitation[- ]only|by invitation"
+    r"|only (existing|approved|current) members|sign ?ups? (is |are )?(currently |temporarily )?(disabled|closed)"
+    r"|you (cannot|can't|can not) register|registration (is )?not (allowed|available|permitted))", re.I)
+DATE_ATTR = re.compile(r"""(?:datetime|data-date|content|data-time-iso)=["'](\d{4}-\d{2}-\d{2})""", re.I)
+UNIX_ATTR = re.compile(r"""data-(?:time|timestamp|date-string)=["'](1[5-9]\d{8})["']""", re.I)
+JSON_DATE = re.compile(r""""(?:datePublished|dateCreated|dateModified|created_at|last_posted_at|bumped_at|post_date)"\s*:\s*"(\d{4}-\d{2}-\d{2})""")
+TLS_WORDS = re.compile(r"(certificate|ssl|tls|handshake|hostname mismatch)", re.I)
+
+
+def page_dates(html, today=None):
+    """ISO dates of posts on a page: <time datetime>, data-time (unix), schema.org / API JSON dates."""
+    today = today or date.today().isoformat()
+    found = set(DATE_ATTR.findall(html)) | set(JSON_DATE.findall(html))
+    for ts in UNIX_ATTR.findall(html):
+        try:
+            found.add(date.fromtimestamp(int(ts)).isoformat())
+        except (ValueError, OverflowError, OSError):
+            pass
+    return sorted(d for d in found if "2000-01-01" <= d <= today)
+
+
+def newest_post(urls, get, today=None):
+    """(newest date, source URL) over the example page, the section page and their feeds. ('', '') if none."""
+    best, src = "", ""
+    for u in [x for x in urls if x]:
+        try:
+            res = get(u)
+        except Exception:
+            continue
+        if not res[0] or res[0] >= 400:
+            continue
+        html = _body(res)
+        dates = page_dates(html, today)
+        for fu in feed_urls(u, html)[:3]:
+            try:
+                fr = get(fu)
+            except Exception:
+                continue
+            if fr[0] == 200:
+                dates += [_date(m[1]) for m in XML_DATE.findall(_body(fr))]
+        dates = [d for d in dates if re.match(r"\d{4}-\d{2}-\d{2}$", d) and d <= (today or date.today().isoformat())]
+        if dates and max(dates) > best:
+            best, src = max(dates), u
+    return best, src
+
+
+def signup_state(url, get):
+    """('open' | 'closed' | 'not found', why) — the page must show a form AND not say registration is closed."""
+    if not url:
+        return "not found", "no sign-up page found"
+    try:
+        status, final, headers, body = get(url)
+    except Exception as e:
+        return "not found", "could not open: " + str(e)[:60]
+    if status != 200:
+        return "not found", f"HTTP {status}"
+    if host_path(final)[1].rstrip("/") == "" and host_path(url)[1].rstrip("/") != "":
+        return "not found", "bounced to the home page"
+    html = body.decode("utf-8", "replace")
+    m = CLOSED_SIGNUP.search(visible_text(html))
+    if m:
+        return "closed", f'"{m.group(0)}"'
+    if not SIGNUP_PAGE.search(html):
+        return "not found", "no sign-up form on the page"
+    return "open", "form loads"
+
+
+def safety(orig_url, r):
+    """Reasons a browser or antivirus would warn: TLS / certificate errors, a jump to another domain, no HTTPS."""
+    why = r.get("why", "")
+    if TLS_WORDS.search(why):
+        return "certificate / TLS error — browsers warn: " + why[:60]
+    o, f = host_path(orig_url)[0], host_path(r.get("final") or orig_url)[0]
+    base = lambda h: ".".join(h.split(".")[-2:])
+    if f and o and base(f) != base(o):
+        return f"redirects to another domain ({f})"
+    if (r.get("final") or orig_url).startswith("http://"):
+        return "no HTTPS"
+    return ""
+
+
+def gate_one(example, signup="", section="", expect="", get=None, today=None, ex=None):
+    """№115 one platform through the gate. Returns {verdict: PASS | FAIL | BY HAND, reasons, …}."""
+    get = get or fetch
+    today = today or date.today().isoformat()
+    out = {"example": example, "signup": signup, "section": section, "reasons": []}
+    if ex is not None:
+        hit = excluded(example, classify(example)[2], ex)
+        if hit:
+            out.update(verdict="FAIL", reasons=[f"on the PARASITER {hit[0]} list"])
+            return out
+    r = check_url(example, expect, get=get)
+    out["availability"], out["indexing"], out["why"] = r["availability"], r["indexing"], r["why"]
+    unsafe = safety(example, r)
+    if unsafe:
+        out["reasons"].append("unsafe: " + unsafe)
+    if r["availability"] == LIVE and r["indexing"] == NOINDEX:
+        out["reasons"].append("post is live but noindex")
+    elif r["availability"] == GONE:
+        out["reasons"].append("post removed: " + r["why"])
+    elif r["availability"] != LIVE:
+        out["verdict"] = "BY HAND"
+        out["reasons"].append("could not open the post: " + r["why"])
+    if not signup and r["availability"] == LIVE:
+        signup = find_signup(example)[0] if get is fetch else ""
+        out["signup"] = signup or ""
+    state, why = signup_state(signup, get)
+    out["signup_state"] = state
+    if state != "open":
+        out["reasons"].append(f"sign-up {state}: {why}")
+    newest, src = newest_post([example, section], get, today)
+    out["newest_post"], out["newest_src"] = newest, src
+    if not newest:
+        out["reasons"].append("no post date found on the post, section or feed")
+    if "verdict" not in out:
+        out["verdict"] = "PASS" if not out["reasons"] else "FAIL"
+    elif any(x.startswith(("unsafe", "sign-up closed", "post removed")) for x in out["reasons"]):
+        out["verdict"] = "FAIL"
+    return out
+
+
+def gate_cli(path, out, ex_json=None):
+    """--gate: one platform per line: example post URL [TAB sign-up URL [TAB section URL [TAB expected title]]]."""
+    ex = load_exclusions(ex_json) if ex_json else load_exclusions()
+    with open(path, encoding="utf-8") as f:
+        items = [(ln.rstrip("\n").split("\t") + ["", "", ""])[:4] for ln in f if ln.strip() and not ln.startswith("#")]
+    with ThreadPoolExecutor(6) as pool:
+        res = list(pool.map(lambda it: gate_one(it[0].strip(), it[1].strip(), it[2].strip(), it[3].strip(), ex=ex), items))
+    print("| Verdict | Post | Sign-up | Newest post | Why |")
+    print("|---|---|---|---|---|")
+    for r in res:
+        print(f"| {r['verdict']} | {r['example']} | {r.get('signup') or '—'} ({r.get('signup_state', '—')}) | "
+              f"{r.get('newest_post') or '—'} | {'; '.join(r['reasons']) or r.get('why', '')} |")
+    n = {v: sum(r["verdict"] == v for r in res) for v in ("PASS", "FAIL", "BY HAND")}
+    print(f"\nPASS {n['PASS']} · FAIL {n['FAIL']} · BY HAND {n['BY HAND']}")
+    print("№115: only PASS rows may be shown to the user as platforms. FAIL and BY HAND are counted, never presented as finds.")
+    if out:
+        with open(out, "w", newline="", encoding="utf-8") as f:
+            wr = csv.DictWriter(f, fieldnames=["verdict", "example", "signup", "signup_state", "section", "newest_post",
+                                               "availability", "indexing", "reasons", "checked"])
+            wr.writeheader()
+            for r in res:
+                wr.writerow({k: r.get(k, "") for k in wr.fieldnames} | {"reasons": "; ".join(r["reasons"]),
+                                                                       "checked": date.today().isoformat()})
+    return res
+
+
 # ---------- scan ----------
 
 def read_key(fd):
@@ -1550,6 +1707,39 @@ def self_test():
         with open(tsv, "w", encoding="utf-8") as f:
             f.write("# found by web search\nhttps://f.example/t/a-review\tacme review\tAcme\tforum\nhttps://f.example/t/a-review/\tdup\n")
         assert [c["query"] for c in read_candidates(tsv)] == ["acme review"]
+    # №115 the gate: live + indexable post, safe site, open sign-up, a post date — else never shown
+    P = "https://board.example.com/threads/acme-review.7/"
+    S = "https://board.example.com/register/"
+    sec = "https://board.example.com/forums/health.3/"
+    post = ('<html><head><title>Acme review</title></head><body><h1>Acme review</h1>'
+            '<time datetime="2026-12-01T10:00:00+00:00">Dec 1</time>' + "<p>My acme review text. </p>" * 20 + "</body></html>")
+    form = '<html><title>Register</title><form><input type="email"><input type="password"></form></html>'
+    ok = {P: (200, "text/html", post), S: (200, "text/html", form)}
+    g = gate_one(P, S, "", get=fake(ok), today="2026-12-14", ex={"stop": [], "black": [], "dead": {}})
+    assert g["verdict"] == "PASS" and g["newest_post"] == "2026-12-01", g
+    closed = '<html><title>Register</title><body>Sorry, new registrations are currently disabled.</body></html>'
+    g = gate_one(P, S, "", get=fake(ok | {S: (200, "text/html", closed)}), today="2026-12-14")
+    assert g["verdict"] == "FAIL" and any(x.startswith("sign-up closed") for x in g["reasons"]), g
+    old = '<html><body>Only existing members can post. Registration is by invitation.</body><form><input type="password"></form></html>'
+    assert gate_one(P, S, "", get=fake(ok | {S: (200, "text/html", old)}), today="2026-12-14")["verdict"] == "FAIL"
+    g = gate_one(P, S, "", get=fake({S: (200, "text/html", form)}), today="2026-12-14")
+    assert g["verdict"] == "FAIL" and g["reasons"][0].startswith("post removed"), g          # 404 post
+    g = gate_one(P, S, "", get=fake(ok | {P: (403, "text/html", "<title>Just a moment...</title>")}), today="2026-12-14")
+    assert g["verdict"] == "BY HAND", g                                                       # blocked: never a find
+    nodate = post.replace('<time datetime="2026-12-01T10:00:00+00:00">Dec 1</time>', "")
+    g = gate_one(P, S, sec, get=fake({P: (200, "text/html", nodate), S: (200, "text/html", form),
+                                       sec: (200, "text/html", '<li data-time="1796515200">x</li>')}), today="2026-12-14")
+    assert g["verdict"] == "PASS" and g["newest_src"] == sec, g                               # date from the section
+    assert gate_one(P, S, "", get=fake({P: (200, "text/html", nodate), S: (200, "text/html", form)}), today="2026-12-14")["verdict"] == "FAIL"
+
+    def hop(u):
+        if u == P:
+            return 200, "https://bad-casino.example.net/x", {"content-type": "text/html"}, post.encode()
+        return fake(ok)(u)
+    assert any(x.startswith("unsafe") for x in gate_one(P, S, "", get=hop, today="2026-12-14")["reasons"])
+    assert safety(P, {"why": "could not open: [SSL: CERTIFICATE_VERIFY_FAILED]", "final": P}).startswith("certificate")
+    g = gate_one("https://www.fitness.com/forum/threads/x.1/", S, "", get=fake(ok), today="2026-12-14", ex=ex)
+    assert g["verdict"] == "FAIL" and "black" in g["reasons"][0], g                            # blacklist first, nothing opened
     print("self-test ok")
 
 
@@ -1584,6 +1774,9 @@ def main():
     ap.add_argument("--verify", help="№90 targeted verification: a file of hosted results from free discovery "
                                       "(URL<TAB>target query[<TAB>product][<TAB>type], or a CSV with url/post + query/product); "
                                       "the top --top pages get a Google index check (site:) and a position check on the user's account")
+    ap.add_argument("--gate", help="№115 the gate before anything is shown: one platform per line — example post URL "
+                                    "[TAB sign-up URL [TAB section URL [TAB expected title]]]; PASS only when the post is live and "
+                                    "indexable, the site is safe, sign-up is open to new users and a post date is found")
     ap.add_argument("--top", type=int, default=VERIFY_TOP, help="how many pages --verify checks in Google (default 5)")
     a = ap.parse_args()
     if a.self_test:
@@ -1592,6 +1785,9 @@ def main():
         if a.out == "platforms-scan.csv":
             a.out = "platforms-verify.csv"
         return verify_cli(a)
+    if a.gate:
+        gate_cli(a.gate, a.out if a.out != "platforms-scan.csv" else "", a.exclusions)
+        return
     if a.check_urls:
         return check_urls_cli(a.check_urls, a.out if a.out != "platforms-scan.csv" else "")
 
