@@ -2,6 +2,22 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.89.0 — 2026-12-15
+
+**PARASITER is now for everyone who does parasite SEO.** Parasite SEO is everywhere — not only affiliates use it. At the start PARASITER asks who you are: **affiliate · startup / SaaS · company or services (B2B, IT, consulting) · e-commerce · local business · blogger / influencer · course, coaching or info product** — and builds your route. Say *"change my role"* any time. Agency mode is the next stage.
+
+**Your target action, not only "sales".** Goals, journal, reports and the page audit now count what matters for you: sign-ups, leads, orders, calls and bookings, subscribers. Upload GA4 / UTM reports, CRM leads or Shopify orders — they're tied to your pages by UTM.
+
+**New skill: Brand Profiles (17 on the panel).** A brand's first parasite SEO is its official profiles on trusted sites — Instagram, Facebook Page, LinkedIn Company Page, Crunchbase, Reddit and your own subreddit, Quora Space, Medium, YouTube, Google Business Profile, Trustpilot, Product Hunt, G2, Clutch, Pinterest — picked by your business type. You get the brand card (one consistent name, description and links), a fill-in sheet and first posts for each profile, `sameAs` schema for your site, a weekly rhythm, and the brand search before and after. Say *"brand profiles for my company"*.
+
+**My assets — all of your parasite SEO in one place.** Every profile or channel you have on other sites, with its posts, videos, Reels, answers and articles under it. *"add profile: <link>"*, then *"reel: <link>"*, *"reddit post: <link>"*, *"video: <link>"*. Each asset is checked — live, in Google, position for its query and your brand name, quality by Rumer's rules — and you see what to fix. Say *"my assets"*.
+
+**Brand and channels on the panel (17–20)** by role: Brand Profiles, Creator Channels, Video SEO, Paid Placements.
+
+**Quality, not only conversion.** The page audit scores usefulness, first-hand experience, honesty about who is behind the page, freshness and one clear next step — for every role.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.88.0 — 2026-12-14
 
 **Every platform is really checked before you see it.** Search results and AI summaries often show forums that are already gone. From now on PARASITER opens each platform for real before it shows it to you, in every mode — base, live scan, new-platform search, Lite and full:

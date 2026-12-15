@@ -1,7 +1,7 @@
 # FAQ
 
 ## Who is it for?
-**Anyone who wants to do parasite SEO — most of all beginners.** Affiliates earning commissions, founders bringing users to a project or startup, businesses selling their products, shop or services, and creators growing a blog, channel or name. At the start PARASITER asks how you want to use parasite SEO and builds your route: you need platforms, texts, images and a journal in every case; affiliate offers only if you do affiliate marketing.
+**Everyone who does parasite SEO.** Affiliates, startups and SaaS, companies and service providers (IT, B2B, consulting), e-commerce, local businesses, bloggers and influencers, course and coaching authors — from beginners to pros. PARASITER is the one place to run the whole strategy: your official profiles (Instagram, Facebook, LinkedIn, Crunchbase, Reddit, YouTube…), your pages, posts, videos and Reels on other sites — logged, checked for Google and quality by Rumer's rules, and improved. At the start it asks who you are and builds your route; affiliate offers only if you do affiliate marketing.
 
 ## What do I need to work with PARASITER?
 - **Claude**: Pro (~$20/month) is the minimum; Max (from ~$100/month) recommended for daily work with the full system — many articles, rollouts, agents and reports without hitting limits.
@@ -12,7 +12,13 @@
 Without an SEO service most things still work (journal, articles, audits, images, reports from your exports, free page checks); positions, keyword volumes and platform scans get limited, so many reports are thinner. Details: navigator `references/work-environment.md`. Prices change — check the vendors' sites.
 
 ## Not an affiliate (own project, business, creator)?
-That's fine — choose your route at the start (or say "change my role"): **my project or startup**, **my business** or **my personal profile**. You get the same platforms, topics, texts, images, audit, indexing and journal, with your own page as the link and your own result as the goal (sign-ups, orders, leads, subscribers). Pages about your own product say who is behind them — never a disguised "independent review". Agency and client work is not a separate mode right now.
+That's fine — choose your type at the start (or say "change my role"): startup / SaaS, company or services, e-commerce, local business, creator / influencer, or info product. A brand starts with its **official profiles** on trusted sites (say "brand profiles") — free, honest and the first thing people and AI assistants see when they search your name — then pages on the platform base. Your own page is the link, and your target action is the goal (sign-ups, leads, orders, calls, subscribers). Pages about your own product say who is behind them — never a disguised "independent review".
+
+## Is parasite SEO safe for my brand?
+Your own official profiles with your real name and true data are not site reputation abuse — they are how brands are found. What hurts a brand: fake reviews, accounts pretending to be customers, several accounts on one platform, ads in every Reddit or Quora answer, buying followers. PARASITER keeps to each platform's rules and Google's policies, and says so when a step is risky. No positions or income are promised.
+
+## Agencies?
+Agency mode (clients, team, reports) is a separate plan that comes next. For now you can run one client as *Company or services* (or the client's type).
 
 ## Are press-release links dofollow?
 Usually not: EIN Presswire states nofollow only, and Google asks that links in releases and paid links be nofollow or sponsored. A wire buys a page on news sites that ranks fast and credibility. Dofollow comes from chosen sites on marketplaces (prnews.io, Collaborator, Adsy) — a paid dofollow link is a link-building decision with risk that you make knowingly. PARASITER checks the real rel of links on published pieces.

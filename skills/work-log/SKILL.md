@@ -88,6 +88,9 @@ One row per fact. Never edit or delete old rows; corrections and status changes 
 
 The script `scripts/worklog.py` does all reading, writing and counting. Pass `--date` / `--time` in the user's local time when the machine clock may differ (cloud sandboxes run in UTC). Without code execution, append rows by hand and count the same way.
 
+## Target action instead of "sale" — RULE (№115)
+Read `role` / `type` (`navigator/references/roles.md`). For non-affiliates every "sale" in this skill is the **target action** of the type — sign-up, trial, lead, order, call, booking, subscriber — and the journal column `sale` is shown as the action's name ("Leads", "Orders", "Sign-ups"). Mode 2 also accepts their own exports: GA4 / UTM reports, CRM lead exports, Shopify / WooCommerce orders, form or booking lists, channel subscriber stats — tie them to pages by `utm_source` / `utm_campaign` instead of sub-IDs. Commission, EPC and RPM appear only for affiliates; for others show actions per 1000 impressions and actions per page. Brand profiles (`brand-profiles`) are logged with content type `brand-profile`; brand-search checks with page type `brand-serp`.
+
 ## Mode 0 — Import pages you already have (inventory)
 
 Most users start with pages already live. The first job is to put all of them in the journal, so the system knows the user's inventory of posts and platforms and every page gets checked.
@@ -366,6 +369,16 @@ python3 scripts/worklog.py coverage parasite-seo-progress.csv [--topic keto] [--
 ```
 `--by-platform` answers "which of my topics are missing on each of my top platforms": per platform, in the user's own order, the topics they already have elsewhere. The user's order of platforms ("Medium is my #1") goes in with `platform-set --rank 1`; it outweighs every other signal.
 Read it to the user as 3–5 concrete suggestions: topic → platform → why → the content type to use there. A new page on a topic must be rewritten for the platform (new angle or content type, the platform's format), never copied — duplicates get filtered and hurt both pages. Hand the chosen gap to `content-type-selector` and `sales-review-writer`. The navigator uses this list for "new content" in the daily plan.
+
+## Mode 13 — My assets: every profile, channel and post on other sites in one place (№115)
+
+PARASITER is the one working environment for the whole parasite SEO strategy: everything the user owns or publishes on other people's sites is an **asset**, logged, checked and improved here.
+- **Two levels.** A *profile / channel* (Crunchbase company page, Reddit account or own subreddit, YouTube channel, Instagram, TikTok, Facebook Page, LinkedIn, Quora Space, Medium, Google Business Profile, a forum account, a Pressbooks book…) holds its *items* (Reddit posts and comments with a link, YouTube videos and Shorts, Reels, pins, articles, answers, threads). Column `parent` in `parasite-seo-pages.csv` = the profile's URL; profiles have content type `brand-profile` or `channel`.
+- **Add fast.** "add profile: <url>" → a profile; "reel: <url>", "video: <url>", "reddit post: <url>", or just a link under a known profile → an item under it (parent found by domain and handle). A list of links at once is fine.
+- **Per asset:** live / removed, indexed in Google, position for its query and for the brand name (Pro: the user's DataForSEO / SerpApi), last check, quality score by Rumer's rules (`page-audit` for pages; `video-seo` package check for videos — title, first lines, chapters, captions, cover; profile completeness from `brand-profiles` for profiles), target actions from UTM, next fix.
+- **"My assets"** / **"open my assets"** → the table grouped by profile: profile row (items, live, indexed, in top 10, actions) with its items under it; filters by platform, state, "not indexed", "needs fix". Same base page as Mode 6b (open / download).
+- **What it can't see:** in-platform numbers (views, likes, upvotes, followers) come only from the user's own exports or screenshots — PARASITER never logs in to their accounts. Instagram and TikTok items are often not in Google: then the check is "live + in-app search" via `video-seo-checker`, not a Google position.
+- Checks run in the user's Claude (`platform-monitor`, `indexing`); URLs never go to the PARASITER server.
 
 ## Mode 12 — Publication queue: what to publish next, ranked by what earns
 

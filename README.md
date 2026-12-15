@@ -19,7 +19,7 @@ Free works without a key. Pro and Insider: paste the key from your welcome email
 
 ## What it does
 
-For **anyone doing parasite SEO — mostly beginners**: affiliates, own projects and startups, businesses and creators. You publish pages on platforms Google already trusts and get traffic to an affiliate offer or to your own product, shop, service or profile. Skills and agents find platforms where reviews rank right now, pick the content type that sells, write and audit the page, track every page and sale, and tell you what to do next.
+For **everyone who does parasite SEO**: affiliates, startups and SaaS, companies and service providers, e-commerce, local businesses, creators and influencers, info products. Brands start with their official profiles (Instagram, Facebook, LinkedIn, Crunchbase, Reddit, YouTube, Google Business Profile…), and every profile, page, post, video and Reel you have on other sites lives in one journal — checked for Google and quality, and improved. You publish pages on platforms Google already trusts and get traffic to an affiliate offer or to your own product, shop, service or profile. Skills and agents find platforms where reviews rank right now, pick the content type that sells, write and audit the page, track every page and sale, and tell you what to do next.
 
 - **Your own mentor:** tell your parasite SEO story in your own words (typed or dictated) — PARASITER builds your profile from it, tells you what it will do for each of your problems and plans every day around them
 - **Plan:** goals from your own baseline and a daily plan that fits the time you have
