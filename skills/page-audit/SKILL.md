@@ -55,6 +55,10 @@ Part of PARASITER by Rumer (Affiliate Credo).
 
 **Every audit has two parts — RULE (№92):** the page (Steps 1–3) and the platform behind it (Step 4). An audit of a page given by link never ends with the content score alone.
 
+**Target action by role — RULE (№115).** "Conversion" means the action that matters for this user's `role` / `type` (`navigator/references/roles.md`): affiliate sale · sign-up or trial (startup) · course sale or lead (info product) · lead, call or demo (services) · order (e-commerce) · call, booking or route (local) · subscriber or follow (creator) · and for brand profiles — a complete, trustworthy page that someone searching the brand would recognise. Score CTAs, the first screen and the offer against that action, never against an affiliate sale for a non-affiliate.
+
+**Quality, not only conversion.** For every role the audit also scores content quality: real usefulness for the query, first-hand experience and evidence (E-E-A-T), honest "who is behind this page" for own products, freshness of facts and prices, readability on mobile, and one clear next step. A page that would convert but misleads is marked as a risk, not a win.
+
 Ranking is not the problem — conversion is. A page that ranks but does not sell usually fails in the first screen: no reason to trust the author, no clear offer, no decision help. This audit checks the page the way a buyer reads it.
 
 Reply in the user's language; quote page fragments in the page's language.
