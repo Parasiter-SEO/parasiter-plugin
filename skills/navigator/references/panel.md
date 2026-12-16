@@ -83,7 +83,7 @@ On Claude Pro (`claude_plan: pro`) every skill row and base gets a mark after th
 `N · name — what it does · plan · [🟢/🟡/🔴 on Claude Pro] · ✓ tried DD.MM / ○ not yet` — under the 🏆 Top-10 line and the "Bases and data" row (Б1…Б5), which always come first.
 - The plan is marked against the user's plan (`account_info`): above their plan → "🔒 Pro" / "🔒 Insider", still listed, never hidden, in its usual place. Choosing it gives the locked card (`upgrade-showcase.md` §2) and the alternative on their plan.
 - Above the panel, one line of progress counted on the panel: **"Explored: 9 of 16 skills · 5 of 7 agents"**; under it, the last 3 tried ("last: page-audit 03.11 · goals 02.11 · platform-finder 02.11").
-- Under the panel: "Reply with a number. **0** — this menu any time." Below Insider, then the unlock line (№56): "🔒 N of M functions are locked on your plan. **Insider opens all 16 + 7 agents** (<Insider price>) · Pro opens 13 (<Pro price>) — prices from `account_info.prices` — <upgrade link>" (Pro user: the 3 Insider functions + /upgrade). N counts the locked rows of the panel.
+- Under the panel: "Reply with a number. **0** — this menu any time." Below Insider, then the unlock line (№56): "🔒 N of M functions are locked on your plan. **Insider opens all 17 + 7 agents** (<Insider price>) · Pro opens 14 (<Pro price>) — prices from `account_info.prices` — <upgrade link>" (Pro user: the 3 Insider functions + /upgrade). N counts the locked rows of the panel.
 
 ## Starting a skill by number
 - "5" (or "5 VigRX Plus", "12 https://…") starts that skill at once with what was given. Nothing given → the skill asks one short question or offers a quick demo on the user's own data; no data yet → a short example on a sample product, marked as a sample.

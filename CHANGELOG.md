@@ -2,6 +2,22 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.91.0 — 2026-12-16
+
+From a full test of the Free → Pro → Insider path.
+
+**Free in the Claude app works as a real guide.** On claude.ai or the Claude app (PARASITER as a connector, free Claude too) say *"Where do I start?"*: PARASITER leads you through your first post step by step — what to promote, the platform, the topic, the post written right in the chat by Rumer's method, how to publish it and get it indexed — and your 🏅 −20% code comes when the first post is live. It also says plainly what needs the full plugin in Claude Code: the journal in a folder, page checks, agents, the panel.
+
+**One Free path at a time.** New to parasite SEO → the First post path. Already doing it → you choose once: the short First post path or the full 12-step setup. No more two setups in one footer.
+
+**Platform cards tell the truth about proof.** Example posts Rumer writes into a platform's note become real examples and are checked live the next day. An example whose last check was blocked (403 / bot protection) is no longer called "verified live" — it says to open it by hand.
+
+**Top-10 of the week, complete.** Platforms in the Top-10 get their full card (link, type, sign-up, examples) even when they were added to the base after the list was set, and a link Rumer pasted as the reason now shows as the example post.
+
+**Plans, counted right:** Pro 14 skills (with Brand Profiles), Insider all 17 skills and 7 agents.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.90.0 — 2026-12-16
 
 **Your task plan on the panel — Б6 / B6.** Everything you have to do, in one list with priorities: 🔴 urgent, 🟡 normal, 🟢 later, with due dates. Just say it:

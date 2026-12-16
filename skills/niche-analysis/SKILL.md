@@ -13,7 +13,7 @@ If you called agents for this reply, add them after an arrow: `▸ PARASITER · 
 
 ## Show what the next plan opens — RULE (№56)
 
-Insider skill with a **Free start (№80)**: on Free and Pro (key or no key) it runs the **Free mode — 3 keywords and the best chance** below for real. Volumes, trend, entry score, the full keyword list and competitor pages stay Insider: when the user asks for them, show the **locked card** from `navigator/references/upgrade-showcase.md` §2 (what it would do for this user now, Insider = all 16 skills + 7 agents, the upgrade link; a Pro user — "your Pro days carry over, /upgrade in the bot"), then the alternative on their plan.
+Insider skill with a **Free start (№80)**: on Free and Pro (key or no key) it runs the **Free mode — 3 keywords and the best chance** below for real. Volumes, trend, entry score, the full keyword list and competitor pages stay Insider: when the user asks for them, show the **locked card** from `navigator/references/upgrade-showcase.md` §2 (what it would do for this user now, Insider = all 17 skills + 7 agents, the upgrade link; a Pro user — "your Pro days carry over, /upgrade in the bot"), then the alternative on their plan.
 
 ## Plugin basis and Claude plan — RULE (№33)
 

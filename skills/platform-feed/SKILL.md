@@ -13,7 +13,7 @@ If you called agents for this reply, add them after an arrow: `▸ PARASITER · 
 
 ## Show what the next plan opens — RULE (№56)
 
-Pro skill with a **Free part (№81)**: on a Free key the user connects Telegram — the bot links the Free key, sends the free channel @parasiter_plugin (plugin news, how-tos, tips), Rumer's personal announcements and support (`/support`). Rumer's feed of new platforms, news, weekly analysis, the Top-10 and the Pro / Insider channels are Pro: when asked for them, show the **locked card** from `navigator/references/upgrade-showcase.md` §2 (Insider = all 16 skills / Pro = 13, one payment for lifetime access, prices from `account_info.prices`, the upgrade link). Pro user: Insider-only parts of this skill are shown as 🔒 Insider where they come up, one line each.
+Pro skill with a **Free part (№81)**: on a Free key the user connects Telegram — the bot links the Free key, sends the free channel @parasiter_plugin (plugin news, how-tos, tips), Rumer's personal announcements and support (`/support`). Rumer's feed of new platforms, news, weekly analysis, the Top-10 and the Pro / Insider channels are Pro: when asked for them, show the **locked card** from `navigator/references/upgrade-showcase.md` §2 (Insider = all 17 skills / Pro = 13, one payment for lifetime access, prices from `account_info.prices`, the upgrade link). Pro user: Insider-only parts of this skill are shown as 🔒 Insider where they come up, one line each.
 
 ## Plugin basis and Claude plan — RULE (№33)
 
