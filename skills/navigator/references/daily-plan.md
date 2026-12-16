@@ -9,6 +9,7 @@
 When `parasite-seo-goals.md` exists, build the day in this order:
 
 1. **Today's time** — the user's hours for today (from the goals file, or ask "how much time today?" if they say the day is different). Never plan past it. Size tasks with the user's own pace from the baseline (hours per page), not generic estimates.
+1a. **The user's task plan (Б6, №116)** — `tasks.py today`: urgent tasks and those due today / overdue; they go into today right after the fixes of step 2, card note "from your task plan #N"; done in the day → `tasks.py done N`. See `tasks.md`.
 2. **Fixed tasks first** — anything from priorities 1–2 below (money being lost now, winners to feed). These protect income already earned and come before new pages.
 3. **Today's quota** — the daily quota from the goals file, plus a share of anything the week is behind (spread the backlog over the remaining working days, never all on one day).
 4. **Match the targets to tasks**:
