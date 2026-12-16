@@ -2,6 +2,17 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.90.0 — 2026-12-16
+
+**Your task plan on the panel — Б6 / B6.** Everything you have to do, in one list with priorities: 🔴 urgent, 🟡 normal, 🟢 later, with due dates. Just say it:
+- *"add to my plan: register on Reddit"* — add *"urgent"* or *"by Friday"* if it is;
+- **Б6** or *"my tasks"* — see the plan;
+- *"done 3"*, *"delete 5"*, *"3 urgent"*, *"move 4 up"*, *"move 2 to Friday"*, *"clear done"*.
+
+The plan opens as one page that keeps its link — in the Claude app an artifact, in Claude Code `tasks.html` in your PARASITER folder: tiles (open, urgent, due now, done this week), cards by priority, overdue dates in red, done ones at the bottom, and a copy button for each command. **Urgent tasks and those due today go first into your plan for today**; finish one there and it's closed in Б6 too. Your tasks stay in your folder, never on the server. Free: up to 10 open tasks; Pro and Insider: no limit.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.89.0 — 2026-12-15
 
 **PARASITER is now for everyone who does parasite SEO.** Parasite SEO is everywhere — not only affiliates use it. At the start PARASITER asks who you are: **affiliate · startup / SaaS · company or services (B2B, IT, consulting) · e-commerce · local business · blogger / influencer · course, coaching or info product** — and builds your route. Say *"change my role"* any time. Agency mode is the next stage.
