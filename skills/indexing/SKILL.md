@@ -13,7 +13,7 @@ If you called agents for this reply, add them after an arrow: `▸ PARASITER · 
 
 ## Show what the next plan opens — RULE (№56)
 
-Pro skill with a **Free start (№79)**: on Free or with no key this skill runs the **Free mode — SpeedyIndex start** below for real, so a Free user gets their first page into Google. Everything beyond it (Rumer's full comparison of indexers, mixing services, stats by service, batches beyond the Free journal, instant indexing) is Pro: when the user asks for it, show the **locked card** from `navigator/references/upgrade-showcase.md` §2 (Insider = all 16 skills / Pro = 13, one payment for lifetime access, prices from `account_info.prices`, the upgrade link). Pro user: Insider-only parts of this skill are shown as 🔒 Insider where they come up, one line each.
+Pro skill with a **Free start (№79)**: on Free or with no key this skill runs the **Free mode — SpeedyIndex start** below for real, so a Free user gets their first page into Google. Everything beyond it (Rumer's full comparison of indexers, mixing services, stats by service, batches beyond the Free journal, instant indexing) is Pro: when the user asks for it, show the **locked card** from `navigator/references/upgrade-showcase.md` §2 (Insider = all 17 skills / Pro = 13, one payment for lifetime access, prices from `account_info.prices`, the upgrade link). Pro user: Insider-only parts of this skill are shown as 🔒 Insider where they come up, one line each.
 
 ## Plugin basis and Claude plan — RULE (№33)
 

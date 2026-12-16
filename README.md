@@ -32,7 +32,7 @@ For **everyone who does parasite SEO**: affiliates, startups and SaaS, companies
 
 **Who it's for:** anyone who wants to do parasite SEO, from the first page on. At the start the navigator asks how you want to use it — affiliate offers, your project or startup, your business, or your personal profile — and builds your route: the same platforms, texts, images and journal; affiliate offers only for affiliates.
 
-16 skills and 7 agents for four routes (affiliate, project / startup, business, creator); no agency or client modes.
+17 skills and 7 agents for four routes (affiliate, project / startup, business, creator); no agency or client modes.
 
 Author: Rumer (Affiliate Credo) — 20 years in SEO, parasite SEO for the last 5.
 
