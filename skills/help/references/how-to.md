@@ -245,7 +245,7 @@ On parasiter.affiliatecredo.com/free.html enter your email (no card). The Free k
 
 ## Connect your key (Free, Pro, Insider)
 The Pro / Insider key comes in the welcome email after payment, the Free key in the Free email (both start with `psr_`). It links the plugin to the PARASITER server: checked platform database and feed, news, weekly analysis, daily page checks, Telegram. Lost the steps? The bot sends them again: /setup.
-1. Open Claude Code and type `/plugin marketplace add Parasiter-SEO/parasiter-plugin`, then `/plugin install parasiter@parasiter`.
+1. Open Claude Code. Claude Code is **not the normal chat**: in the Claude desktop app on a computer switch from **Chat** to the **Code** tab at the top of the left sidebar (tabs Chat · Cowork · Code; only icons? it's `</>`) and choose a folder, e.g. `parasiter`. Typed `/plugin` in a normal chat and got "isn't available in this environment"? That's the sign you're in Chat — switch to Code. The phone app has no Code tab. There type `/plugin marketplace add Parasiter-SEO/parasiter-plugin`, then `/plugin install parasiter@parasiter`.
 2. During install the plugin asks for "PARASITER key (Free, Pro or Insider)": paste the key. No key yet: leave it empty — the content skills work, platforms need at least the Free key.
 3. Recommended at install, next to the key (not required):
    • **SerpApi API key** — free plan, 250 Google searches a month, no card (serpapi.com → Your Account → API key). Makes Platform Finder, position and index checks use the real Google top 10.

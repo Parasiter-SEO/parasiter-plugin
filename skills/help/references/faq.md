@@ -126,7 +126,8 @@ Third-party "token optimizers" are not recommended with PARASITER: they are made
 ## Which AI does it work with?
 Claude only; other assistants are not supported yet. To try the Free plan, the free Claude plan is enough: add PARASITER as a connector in claude.ai or the Claude app (Settings → Connectors → Add custom connector, the address from your key email; free Claude allows one custom connector and has a small message limit). The full plugin (journal in a folder, agents) runs in Claude Code, which needs Claude Pro or Max.
 It runs in Claude Code:
-- Open Claude Code and type `/plugin marketplace add Parasiter-SEO/parasiter-plugin`, then `/plugin install parasiter@parasiter`.
+- Claude Code is **not the normal chat**: in the Claude desktop app on a computer switch from **Chat** to the **Code** tab at the top of the left sidebar (tabs Chat · Cowork · Code; only icons? it's `</>`) and choose a folder, e.g. `parasiter`. Typed `/plugin` in a normal chat and got "isn't available in this environment"? That's the sign you're in Chat — switch to Code. The phone app has no Code tab.
+- There type `/plugin marketplace add Parasiter-SEO/parasiter-plugin`, then `/plugin install parasiter@parasiter`.
 
 ## Updates
 New versions come through the same marketplace. For a plugin you already have, two steps: 1) refresh the marketplace — `/plugin marketplace update parasiter`; 2) update the plugin — `/plugin update parasiter@parasiter` (or `/plugin` → PARASITER → Update). Installing again alone does not upgrade an installed plugin. Your key, settings and journal stay as they are. The feed and platform database update on the server without reinstalling.
