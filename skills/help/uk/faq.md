@@ -153,10 +153,11 @@ Lite вже економить усередині кожного скіла. Д�
 Сторонні «оптимізатори токенів» з PARASITER не рекомендуємо: вони зроблені для програмування, тести показують близько 20–40% економії, і вони обрізають дані сторінок та пошуку, на які спираються перевірки PARASITER.
 
 ## З яким ШІ це працює? {#which-ai-does-it-work-with}
-<!-- src: f9c77fbb36 -->
+<!-- src: 7a3b371c73 -->
 Лише Claude; інші асистенти поки не підтримуються. Щоб спробувати Free, вистачить безкоштовного плану Claude: додайте PARASITER як конектор у claude.ai чи застосунку Claude (Settings → Connectors → Add custom connector, адреса з листа з ключем; безкоштовний Claude дозволяє один власний конектор і має невеликий ліміт повідомлень). Повний плагін (журнал у папці, агенти) працює в Claude Code, для якого потрібен Claude Pro або Max.
 Працює в Claude Code:
-- Відкрийте Claude Code і введіть `/plugin marketplace add Parasiter-SEO/parasiter-plugin`, потім `/plugin install parasiter@parasiter`.
+- Claude Code — це **не звичайний чат**: у застосунку Claude на комп'ютері перемкніться з **Chat** на вкладку **Code** вгорі лівої панелі (вкладки Chat · Cowork · Code; лише іконки? це `</>`) і оберіть папку, напр. `parasiter`. Ввели `/plugin` у звичайному чаті й отримали "isn't available in this environment"? Це знак, що ви в Chat — перемкніться на Code. У застосунку на телефоні вкладки Code немає.
+- Там введіть `/plugin marketplace add Parasiter-SEO/parasiter-plugin`, потім `/plugin install parasiter@parasiter`.
 
 ## Оновлення {#updates}
 <!-- src: e67e041c02 -->

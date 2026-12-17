@@ -2,6 +2,10 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.91.1 — 2026-12-17
+
+**Where Claude Code is, said plainly.** Many people typed the two install commands into the normal Claude chat and got "isn't available in this environment". The Help, the README and every setup text now say it first: Claude Code is not the normal chat — in the Claude desktop app switch from **Chat** to the **Code** tab at the top of the left sidebar (Chat · Cowork · Code), choose a folder, and type the commands there. The phone app has no Code tab; on a phone PARASITER works as a connector in the normal chat.
+
 ## 0.91.0 — 2026-12-16
 
 From a full test of the Free → Pro → Insider path.

@@ -8,6 +8,8 @@
 
 **Install in Claude Code (two commands):**
 
+> Claude Code is **not the normal Claude chat**. In the Claude desktop app switch from **Chat** to the **Code** tab (top of the left sidebar: Chat · Cowork · Code), choose a folder, and type the commands there. In a normal chat `/plugin` answers "isn't available in this environment".
+
 ```
 /plugin marketplace add Parasiter-SEO/parasiter-plugin
 /plugin install parasiter@parasiter
@@ -117,7 +119,7 @@ PARASITER runs in Claude Code (needs a paid Claude plan that includes Claude Cod
 
 Windows: the DataForSEO and SerpApi checks need the `python3` command — install Python from the Microsoft Store (python.org's installer adds only `python` and `py`). Antivirus with web / HTTPS protection (Norton Safe Web, Avast, Kaspersky, Bitdefender…): add `parasiter.affiliatecredo.com` to its exclusions, or the PARASITER server won't connect.
 
-1. Open Claude Code and type two commands:
+1. Open Claude Code — in the Claude desktop app switch from **Chat** to the **Code** tab and choose a folder (not the normal chat) — and type two commands:
 
 ```
 /plugin marketplace add Parasiter-SEO/parasiter-plugin
