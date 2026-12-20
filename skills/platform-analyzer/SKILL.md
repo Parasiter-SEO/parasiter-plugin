@@ -58,7 +58,7 @@ Platform domain (or a URL of a post on it), the niche/offer, language, and wheth
 
 First check the platform against the exclusions: `exclusions_get` with a key, else `../platform-finder/references/exclusions.md` (match: host equals or ends with the domain; a path in the entry must prefix the URL path). A stop type or blacklisted site: say so with the reason, score nothing, and offer to find other platforms. A domain in `dead`: say it was found dead on [date] and analyze only if the user insists (then check live — it may have come back).
 
-If `platform_get` is available, call it: last status, history (when it ranked, cleanups), the author's notes, indexing speed, `signup_url` and `examples` (live posts, already filtered). Use it as the starting point and say how fresh it is. Without the server, do the checks below live.
+If `platform_get` is available, call it: last status, history (when it ranked, cleanups), the author's notes, indexing speed, `signup_url` and `examples` (live posts, already filtered). Use it as the starting point and say how fresh it is. `weekly_check` (№127) = this week's check of Rumer's base: state (`ranks` / `working` / `unproven` / `check`), date, live posts, position and query, problem — show it as "base check, <date>: …"; `check` means open the platform by hand before any advice to post. Without the server, do the checks below live.
 
 ## Step 3 — Checks
 

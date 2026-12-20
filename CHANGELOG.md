@@ -10,6 +10,8 @@ Each version's section is posted to the news feed and the Telegram channels when
 
 The same two lines are in the platform part of every page audit by link (all plans).
 
+**The whole platform base is re-checked every Sunday.** Every platform now carries the date and result of its weekly check: in the top 10, works, no live proof, or a problem (closed sign-up, dead posts). You see it when you search for platforms, so you don't post on a dead one.
+
 Frequency is free. The exact niches need your own DataForSEO (about $0.03 per platform, the cost is shown first); without it you get a small free sample, marked as such. The score is counted as before.
 
 **Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
