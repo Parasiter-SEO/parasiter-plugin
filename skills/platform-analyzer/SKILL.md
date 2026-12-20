@@ -1,6 +1,6 @@
 ---
 name: platform-analyzer
-description: Break down one parasite SEO platform before investing time in it — affiliate reviews ranking in the top 10 there, registration, indexing of fresh pages, noindex, moderation and keyword filters, account warm-up, content limits, free or paid, stability — and give a 0–100 score with a verdict on what to publish there and Rumer's class (proven, Web 2.0, Web 3.0); for a Web 3.0 platform researches how people publish there. Use when the user asks "should I post on X", "is X still working", "analyze this platform/forum", or before the first post on a new platform, or asks "how do people publish on X?", "is this Web 2.0 / Web 3.0?".
+description: Break down one parasite SEO platform before investing time in it — affiliate reviews ranking in the top 10 there, registration, indexing of fresh pages, noindex, moderation and keyword filters, account warm-up, content limits, free or paid, stability, how often people post there and which niches rank best — and give a 0–100 score with a verdict on what to publish there and Rumer's class (proven, Web 2.0, Web 3.0); for a Web 3.0 platform researches how people publish there. Use when the user asks "should I post on X", "is X still working", "analyze this platform/forum", or before the first post on a new platform, or asks "how do people publish on X?", "is this Web 2.0 / Web 3.0?".
 ---
 
 # Platform Analyzer
@@ -74,6 +74,10 @@ Use web search / fetch where available; otherwise give the user each check as a 
 8. **Content format** — length/character limits, images, tables, editor (BBCode), title uniqueness.
 9. **Stability label** (not a reason to skip) — how long affiliate pages on it have lived: 2+ weeks = stable, less or unknown = new, pages being removed now = unstable.
 10. **Fit** — does the platform's audience and format suit the content type and offer?
+11. **Publication frequency (№126)** — how many new posts a day appear there, and is it growing. Free: thread numbers in the URLs of 2–3 posts with known dates, or the dates of the newest posts in a section: `scripts/platformpulse.py pace --ids 7978@2026-09-16 17551@2026-12-18T19:55 17662@2026-12-19T13:46` (or `--dates …`). Say it is an estimate. Quiet (under 5 a day), active (5–50), crowded (over 50): crowded = easy to post, but a cleanup is more likely.
+12. **Niches that rank best (№126)** — what actually sits in the top 10 from this platform, grouped by niche, next to what people mostly post there: often not the same. With the user's DataForSEO: `dataforseo_run`, script `platformpulse`, args `["niches", "<host>", "--dry-run"]`, show the cost (about $0.03), run after their yes; in the Claude directory edition use the hosted DataForSEO ranked-keywords tool for the same host. Without it: 5–8 buyer queries from different niches in the free search, marked "small sample". Never name a niche as ranking without a page and its position.
+
+Checks 11 and 12 are in **every** breakdown. They explain the verdict and the topic choice; they do not change the score.
 
 ## Step 4 — Score
 
@@ -84,9 +88,11 @@ Score with `references/scoring.md` (0–100) and show:
 Free / Paid · Affiliate reviews in top 10 (live): … | Indexing: … | Stability: stable / new / unstable | Link: …
 Class (by Rumer): proven / Web 2.0 🔒 candidate / Web 3.0 — one line why
 Live example: [<product or title>, <date>](<post URL>) · pos. N   |   Sign-up: [<domain>/register](<sign-up URL>) (or "sign-up link not found" + [home](<home URL>))
+Publication frequency: ~N new posts a day · quiet / active / crowded · growing / steady / falling (estimate)
+Niches that rank best: [niche — example page, position] · … | Posted a lot, not in the top 10: … (source: DataForSEO, <date> / small free sample)
 Rules: [terms](<official rules URL>) — only when the card cites the platform's rules (moderation, links, affiliate posts)
 Verdict: [publish now / test 1–3 posts / skip] — affiliate reviews in the top 10 now = publish now
-Best content type here: …
+Best content type and niche here: … (from what ranks, not from what is posted most)
 How to post: [account, title, link placement, tone]
 ```
 

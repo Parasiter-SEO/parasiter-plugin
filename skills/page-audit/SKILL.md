@@ -115,8 +115,8 @@ Give rewritten fragments for the top 1–3 critical issues (new title, quick fac
 Always for a page with a URL; for pasted text ask for the platform and run what can be run. Method: `references/platform-part.md` (from the server, free), scored with `platform-analyzer/references/scoring.md` and checked with `platform-analyzer/references/checks.md` (full on Pro / Insider, short outline on Free). Covers:
 1. **How the page was added** — page type, automation signs, clones on the same account / subdomain.
 2. **Why it is indexed** — `site:` the subdomain or profile, the exact title in quotes, how fast new posts there get in.
-3. **Other posts on the platform** — 3–10 recent affiliate posts, same niche first, links with dates.
-4. **Top 10** — 2–3 buyer queries for the page's product and 1–2 for neighbour products: does the platform rank, and who ranks instead.
+3. **Other posts on the platform** — 3–10 recent affiliate posts, same niche first, links with dates; plus the **publication frequency**: about how many new posts a day appear there (№126; free, from post numbers or dates: `platform-analyzer/scripts/platformpulse.py pace`).
+4. **Top 10** — 2–3 buyer queries for the page's product and 1–2 for neighbour products: does the platform rank, and who ranks instead; plus the **niches that rank best** there, each with a page and its position (№126; how to check: `platform-analyzer` check 12, "small sample" without an SEO account).
 5. **Rules** — the platform's policy on spam, affiliate links, auto-generated content and the niche, with the link.
 6. **The gate (№115) before the verdict:** "post now" or "test" only when the platform was really opened — other example posts live and indexable, the site safe, sign-up open to new users, a real newest-post date; what could not be opened reads "check by hand", never a pass.
 7. **Platform score 0–100 → verdict** (post now · test 1–3 posts · only if nothing better · skip) with the labels line.

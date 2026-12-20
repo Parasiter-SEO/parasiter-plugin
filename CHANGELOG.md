@@ -2,6 +2,18 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.92.0 — 2026-12-20
+
+**Platform breakdown: two new lines that help you choose where and what to post.** Say *"analyze this platform: [link]"* (Pro, Insider) and, besides the 0–100 score, you now always see:
+- **Publication frequency** — about how many new posts a day appear there and whether it's growing. Quiet, active or crowded: a crowded platform is easy to post on, but a cleanup is more likely.
+- **Niches that rank best** — what really sits in Google's top 10 from this platform, next to what people post there the most. Often these are two different things, so you pick the topic by what ranks.
+
+The same two lines are in the platform part of every page audit by link (all plans).
+
+Frequency is free. The exact niches need your own DataForSEO (about $0.03 per platform, the cost is shown first); without it you get a small free sample, marked as such. The score is counted as before.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.91.1 — 2026-12-17
 
 **Where Claude Code is, said plainly.** Many people typed the two install commands into the normal Claude chat and got "isn't available in this environment". The Help, the README and every setup text now say it first: Claude Code is not the normal chat — in the Claude desktop app switch from **Chat** to the **Code** tab at the top of the left sidebar (Chat · Cowork · Code), choose a folder, and type the commands there. The phone app has no Code tab; on a phone PARASITER works as a connector in the normal chat.
