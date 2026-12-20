@@ -5,5 +5,5 @@
 **No key, an error, or the server can't be reached** → work from the short outline below and say once, in one line: "This is the short version — Rumer's full method opens with a key (Free key by email, no card: https://parasiter.affiliatecredo.com/free.html)."
 
 ## Short outline
-- How the page was added (page type, automation, clones) · why it is indexed (`site:`, exact title, freshness) · 3–10 other affiliate posts there · do they reach the Google top 10 for the product and neighbour products, who ranks instead · the platform's rules.
+- How the page was added (page type, automation, clones) · why it is indexed (`site:`, exact title, freshness) · 3–10 other affiliate posts there · do they reach the Google top 10 for the product and neighbour products, who ranks instead · how many new posts a day appear there · which niches rank best there · the platform's rules.
 - Platform score 0–100 and a verdict: post now · test · only if nothing better · skip.
