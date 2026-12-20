@@ -41,6 +41,7 @@ The user must always know what to type next. End every reply with a short number
 - **During first setup** (a step in the profile's `setup:` is still open — not `done`, `skipped` or `not needed`): option 1 is the current setup step, and the setup footer from `navigator` ("First setup checklist") goes under the options — step N of 12, what is done, now, next.
 - Things that need no decision (logging, monitoring, saving to the base) are done automatically, not offered.
 - **0 — menu (№26):** the last option is always "**0** — menu of all functions". If something is paused (`paused:` in the profile: a day-plan task, a setup step, a draft), option 1 is "**back** to <it>". Never make an option a condition ("first publish…") — every option is an offer.
+- **Journal debts (№129, Pro / Insider):** on the first PARASITER reply of a session run `work-log/scripts/worklog.py debts` once and put its line under the work label — "📓 Journal: … — say *close the journal*" — then do the task; `clean`, no journal, or `journal_line: off` → nothing. Rules: `navigator/references/journal-habit.md`.
 - **Mark tried:** on this skill's first real run in the session, add or update its line under `tried:` in `parasite-seo-profile.md` (`- <skill> · YYYY-MM-DD · <what, 3–6 words>`; agents too, marked `agent`). **Usage stats (№78):** at the same moment call `usage_event` with the skill name (and once more with `agent` when an agent runs; `mode` lite or full) — names only, never a page, product, query or text; skip it when the profile says `usage_stats: off`, the key is missing, or the server tools are unavailable. When the user seems lost or asks what else there is, add: "All PARASITER functions: say **help**."
 
 Options that usually fit after this part (adapt to the user's products and words):
@@ -174,7 +175,7 @@ Every Monday at 10:00 (Kyiv) the PARASITER bot asks Pro and Insider users with T
    **Status stays honest:** count as live only pages with status `published` and a URL. `draft`, `staged` (ready, not published yet), `paused` and `skipped` items are listed apart and never counted as live, published or in the top; an experiment is "ranking" only with a position check on record (date and position), "earning" only with sales tied to it.
 3. Report the week (with `unknown` sources named, and live / staged / draft / paused counted apart): `summary --period last-week` and `effect --period last-week --by platform`, 4–6 lines: sales and commission vs the week before, best page and platform, traffic without sales (→ page-audit), pages that dropped or died (from the latest page check). With a goals file, add the pace line from the `goals` weekly review. Charts and PDF as always (client-reports style) when the user wants the full report.
 4. **Offer a position check** to see how keywords and posts moved: "Check positions of ★ / earning / new pages? N pages ≈ $X on your DataForSEO" (or "≈ N searches of your SerpApi, M left this month"). It is paid — ask which pages and show the cost first, run only after a yes (Mode 9, Rules). If they want it every Monday, set it up with `paid_check_schedule` (they choose pages and cost once; the bot warns before each run).
-5. `weekly_checkin` action `done` — the bot then stops nudging for this week. Only the fact "logged" goes to the server, never sales or traffic.
+5. `weekly_checkin` action `done` — the bot then stops nudging for this week (without it, and without a tap on Done or Skip in the bot, one more reminder comes on Wednesday). Only the fact "logged" goes to the server, never sales or traffic.
 
 "Turn off Monday check-ins" → `telegram_settings` checkin `off` (or `/checkin off` in the bot); "turn them on" → `on`.
 
@@ -405,6 +406,15 @@ File `parasite-seo-queue.csv` next to the journal (one row per item, updated in 
 **The loop.** Run `build` after every import of pages, sales, traffic or positions (and in the Monday check-in). It adds new items, refreshes scores, retires items that are no longer relevant, and marks queue items **published** by itself when a matching page appears in the journal (same platform and topic, logged after the item). `review` shows what the queue brought — earning, top 10, commission per bucket; those pages then weigh content types, offers and platforms in the next `build`. "Skip #N" hides an item for 30 days; it comes back only if still relevant.
 
 **How to show it.** `today` / `list` → 3–8 items, one line each: topic → platform · content type · ~minutes · why — then "Which go into the plan? Reply with numbers." The numbers go to `plan`. The user's platform choice rules (navigator): `today` uses only ★ platforms when the user has marked any; other items stay in the queue. A chosen write item → content-type-selector → sales-review-writer (a new angle for the platform, never a copy), then `add --event published` as usual — the queue links itself. No data yet (a new user) → nothing to rank: say so in one line and go to content-type-selector with the user's offers.
+
+## Mode 14 — Close the journal (№129)
+
+"close the journal", "закрой журнал", "what's missing in my journal?" — everything missing in one pass, 5 minutes:
+1. `debts` (the facts) and `due` (the details). `clean` → "Your journal is complete" and the next useful step; stop.
+2. **One message** asking for what only the user has, only the lines that apply: links of the articles written but not logged (titles named) · pages published elsewhere · sales reports per program with the exact dates to export ("no sales from X" is an answer too) · traffic, if they track it. Files, screenshots and links in any mix, over several messages is fine; "skip" works for each line.
+3. Log everything that comes (Modes 1–3). "Won't publish" → the topic becomes `dropped YYYY-MM-DD` in the profile's `topics:`. What didn't come stays open and is recorded nowhere as zero.
+4. Free alive checks of the pages due: run them (`platform-monitor`). Index and position checks are offered with pages and cost, only after a yes.
+5. Finish with 3–4 lines: what was logged, what the numbers show (`effect --period month --by page`, only when there are sales or traffic), what is still open. If the sales and traffic of last week are in, call `weekly_checkin` action `done`, so the bot doesn't remind about a closed week.
 
 ## Mode 8b — Topics for the user's own plan
 

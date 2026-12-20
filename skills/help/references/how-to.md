@@ -178,13 +178,16 @@ Normal. It counts exactly in program, month and pack totals; page tables show an
 ## Check my pages
 "What needs checking?" → check queue (sales to upload, removed pages, not indexed after 14 days, checks and audits due, low audit scores). "Check them" → `platform-monitor` runs the checks in your Claude and logs results. Automatically: "check my pages every morning" (or every Monday) sets a scheduled task in your own Claude; with Telegram linked you get the counts there. Your page URLs never go to the PARASITER server.
 
+## Close the journal: what's missing (Pro, Insider)
+At the start of a session PARASITER shows one line when your journal has gaps: days without entries, articles without a link, sales not uploaded, pages due for a check, pages whose position was never checked. Say **"close the journal"**: it asks for everything missing in one message, logs it and shows what is still open. Before a new article it also asks if the last one is live: send the link, or say "not yet" or "won't publish". "don't show the journal line" turns the line off, "show the journal line" brings it back.
+
 ## Monday check-in: report last week (Pro, Insider)
 Every Monday at 10:00 (Kyiv time) the PARASITER bot asks for last week's numbers (Monday–Sunday). Needs Telegram linked ("connect Telegram").
 1. Collect what you have: **sales** — the export from every affiliate network you promote (CSV, Excel or a screenshot); **traffic** — views and clicks from your platforms' stats and the network click report; **UTM / analytics** — GA4, utm_source reports or Search Console, if you use them. Only sales are needed; the rest makes the report better.
 2. In your PARASITER project say **"weekly check-in"** and upload the files.
 3. You get: everything logged, sales tied to pages, what earned, what grew and what dropped against the week before and your goals.
 4. Then PARASITER offers a **position check** of your keywords and posts (paid on your own SEO API: pages and cost shown first, runs only after your yes) — once, or every week on a schedule.
-5. The week is marked logged, so the bot doesn't remind you again.
+5. The week is marked logged, so the bot doesn't remind you again. Still open on Wednesday? One more reminder comes, the last for that week.
 Buttons in the bot: **Done** · **Remind me at 19:00** · **Position check** · **Skip this week** · **Turn off**. Turn it off or on: `/checkin off` / `/checkin on` in the bot, or say "turn off Monday check-ins" in Claude. Your exports stay in Claude: never send files or keys to the bot.
 
 ## Weekly review

@@ -64,3 +64,5 @@ For each chosen profile, ready to paste: display name, handle, category, short a
 0. menu
 
 2–3 options that fit the step just done, recommended first, ready phrases in the working language, no skill names.
+
+- **Journal debts (№129, Pro / Insider):** on the first PARASITER reply of a session run `work-log/scripts/worklog.py debts` once and put its line under the work label — "📓 Journal: … — say *close the journal*" — then do the task; `clean`, no journal, or `journal_line: off` → nothing. Rules: `navigator/references/journal-habit.md`.

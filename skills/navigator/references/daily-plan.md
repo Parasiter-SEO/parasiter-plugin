@@ -23,7 +23,7 @@ When `parasite-seo-goals.md` exists, build the day in this order:
 | Offers added | find and score programs | affiliate-finder → niche-analysis |
 
 5. **What is available** — plan tasks only on platforms with priority `high` in the user's base (the ones the user chose); new ones from the server feed and top list (Pro / Insider) are offered as candidates to choose from, never put into the plan on their own. Skip platforms the monitor marked dead or noindex. Too few chosen platforms for the goal → say how many there are and offer the candidate list (platform-finder Step 5).
-6. **Written, not published** — profile `topics:` entries with status `written` give one plan line: "Not published yet: N articles (ready since DD.MM) — send the links when you publish." No task, no nagging; the links may come in a batch.
+6. **Written, not published** — profile `topics:` entries with status `written` give one plan line: "Not published yet: N articles (ready since DD.MM) — send the links when you publish." No task; the links may come in a batch. The question about the last article before a new one: `journal-habit.md` §2.
 
 If the goals and today's time don't fit, keep the quota smaller and say what moves to tomorrow. If the week cannot be saved, flag it for the weekly review instead of overloading the day.
 
