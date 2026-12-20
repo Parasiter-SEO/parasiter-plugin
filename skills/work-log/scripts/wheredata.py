@@ -89,7 +89,7 @@ OUTBOUND = {
         ("pages_report", "after a page check — only if you turned it on (off by default)", "counts only (\"40 checked, 2 removed\") + the bare domain of a platform where pages were lost — never URLs", "off unless you say \"share check summaries\"; say \"stop sharing check summaries\" to turn it off"),
         ("weekly_checkin", "Monday check-in", "only the fact \"logged\" — never sales or traffic", "turn the Monday check-in off (\"Telegram settings\")"),
         ("paid_check_schedule · paid_check_pending · paid_check_report", "only if you set up a scheduled paid check", "day, time, which pages in words, estimated and real cost — never URLs", "cancel the schedule"),
-        ("telegram_link · telegram_status · telegram_settings · telegram_unlink", "when you connect or change Telegram", "your choices for alerts, digest, morning message", "unlink Telegram"),
+        ("telegram_link · telegram_status · telegram_settings · telegram_unlink", "when you connect or change Telegram", "your choices for alerts, digest, morning message; the bot keeps which button you tapped (Done / Nothing today) and the day — never what you logged", "unlink Telegram"),
     ],
     "uk": [
         ("account_info · account_set_plan", "початок сесії; коли називаєте свій план Claude", "ваш ключ (перевірка тарифу); ваш план Claude (pro / max / team)", "завжди — ключ і є тариф; видаліть ключ, щоб зупинити всі виклики"),
@@ -100,7 +100,7 @@ OUTBOUND = {
         ("pages_report", "після перевірки сторінок — лише якщо ви це ввімкнули (за замовчуванням вимкнено)", "лише лічильники (\"40 перевірено, 2 видалено\") + голий домен площадки, де зникли сторінки — ніколи URL", "вимкнено, доки не скажете \"ділитися підсумками перевірок\"; \"не ділитися підсумками\" — вимкнути"),
         ("weekly_checkin", "понеділковий check-in", "лише факт \"записано\" — ніколи продажі чи трафік", "вимкніть понеділковий check-in (\"налаштування Telegram\")"),
         ("paid_check_schedule · paid_check_pending · paid_check_report", "лише якщо ви налаштували платну перевірку за розкладом", "день, час, які сторінки словами, оцінена і реальна вартість — ніколи URL", "скасуйте розклад"),
-        ("telegram_link · telegram_status · telegram_settings · telegram_unlink", "коли підключаєте або змінюєте Telegram", "ваш вибір сповіщень, дайджесту, ранкового повідомлення", "відключіть Telegram"),
+        ("telegram_link · telegram_status · telegram_settings · telegram_unlink", "коли підключаєте або змінюєте Telegram", "ваш вибір сповіщень, дайджесту, ранкового повідомлення; бот зберігає, яку кнопку ви натиснули (Done / Nothing today) і день — ніколи що саме ви записали", "відключіть Telegram"),
     ],
 }
 OUT_T = {

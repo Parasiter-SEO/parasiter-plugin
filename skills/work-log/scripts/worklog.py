@@ -17,6 +17,7 @@ Commands:
   summary        JOURNAL [--period ...] [--today D]
   effect         JOURNAL [--period ...] [--by page|platform|offer|program|content_type|month]
   due            JOURNAL [--today D]
+  debts          JOURNAL [--profile FILE] [--today D]   one line: what the journal is missing (№129), or `clean`
   pages          JOURNAL [--platform P] [--today D]
   import-pages   JOURNAL FILE [--date D] [--platform P] [--offer O] [--program P] [--campaign C]
                  [--type T] [--map field=Header ...]   (CSV/TSV/TXT or any text with URLs)
@@ -1256,6 +1257,92 @@ def cmd_due(a):
             star = "★ " if p["priority"] == "high" else ""
             print(f"- {star}{short(p['url'])} · {p['platform'] or '?'} · {p['age']} d{q} — {why}")
         print()
+
+
+SILENT_DAYS = 3          # days without any entry before the debts line names them
+POSITION_AFTER = 14      # a page in Google gets its first position check two weeks after publishing
+
+
+def written_topics(path):
+    """Articles handed over but with no link yet: `status: written YYYY-MM-DD` entries of the profile's `topics:`."""
+    if not path or not os.path.exists(path):
+        return []
+    out, cur, inside, base = [], None, False, 0
+    with open(path, encoding="utf-8-sig") as f:
+        for line in f:
+            body = line.strip()
+            if re.match(r"\s*topics:\s*(#.*)?$", line):
+                inside, base, cur = True, len(line) - len(line.lstrip()), None
+                continue
+            if not inside or not body or body.startswith("#"):
+                continue
+            if body.startswith("```") or (len(line) - len(line.lstrip()) <= base and not body.startswith("- ")):
+                inside = False
+                continue
+            if body.startswith("- "):
+                cur = {"title": "", "since": None, "written": False}
+                out.append(cur)
+                body = body[2:].strip()
+            if cur is None:
+                continue
+            m = re.match(r"(title|status):\s*(.+)$", body)
+            if m and m.group(1) == "title":
+                cur["title"] = m.group(2).strip().strip("\"'")
+            elif m:
+                st = m.group(2).split("#")[0].strip().strip("\"'")
+                d = re.search(r"\d{4}-\d{2}-\d{2}", st)
+                cur["written"], cur["since"] = st.startswith("written"), pdate(d.group(0)) if d else None
+    return [t for t in out if t["written"]]
+
+
+def cmd_debts(a):
+    """№129 what the journal is missing, as one line of facts; reads only."""
+    today, rows, pages, sales = load(a)
+    profile = a.profile or os.path.join(os.path.dirname(os.path.abspath(a.journal)), "parasite-seo-profile.md")
+    waiting = written_topics(profile)
+    due = due_lists(rows, sales, pages, today)
+    parts, detail = [], []
+    days = [r["_d"] for r in rows if r["_d"] <= today] + [r["_d"] for r in sales if r["_d"] <= today]
+    if days and (today - max(days)).days >= SILENT_DAYS:
+        n = (today - max(days)).days
+        parts.append(f"{n} days without entries")
+        detail.append(f"Last entry: {max(days)}")
+    if waiting:
+        n = len(waiting)
+        parts.append(f"{n} article{'s' if n != 1 else ''} without a link")
+        detail += [f"Written, no link: {t['title'] or '(no title)'}" + (f" · since {t['since']}" if t["since"] else "") for t in waiting]
+    late = [x for x in due["sales"] if not x[1].startswith("monthly")]
+    if late:
+        known = [li for _, _, li in late if li]
+        names = ", ".join(n for n, _, _ in late[:3]) + (f" +{len(late) - 3}" if len(late) > 3 else "")
+        never = len(known) < len(late)
+        parts.append((f"sales not uploaded since {min(known)}" if known and not never else
+                      "sales never uploaded" if not known else "sales reports missing") + f" ({names})")
+        detail += [f"Sales: {n} — {why}" for n, why, _ in late]
+    traffic = [r["_d"] for r in rows if r["event"] == "traffic" and r["_d"] <= today]
+    if traffic and (today - max(traffic)).days >= 2 * SALES_EVERY:
+        parts.append(f"traffic not updated since {max(traffic)}")
+        detail.append(f"Traffic: last entry {max(traffic)}")
+    checks = {p["url"] for k in ("check", "not_indexed", "imported") for p, _ in due[k]}
+    if checks:
+        parts.append(f"{len(checks)} page{'s' if len(checks) != 1 else ''} due for a check")
+        detail.append(f"Alive / index checks due: {len(checks)} (free alive check; the list: due)")
+    pos = [p for p in pages.values() if not p["moved"] and p["status"] not in GONE and p["ever_indexed"]
+           and p["pos_date"] is None and not p["date_unknown"] and p["age"] >= POSITION_AFTER]
+    if pos:
+        parts.append(f"{len(pos)} page{'s' if len(pos) != 1 else ''} in Google, position never checked")
+        detail.append(f"Positions: {len(pos)} pages 14+ days old (paid on the user's SEO API: pages and cost first, only after a yes)")
+    if due["republish"]:
+        n = len(due["republish"])
+        parts.append(f"{n} page{'s' if n != 1 else ''} removed or noindex")
+        detail.append(f"Removed / noindex: {n} — republish")
+    if not parts:
+        print("clean")
+        return
+    print("Journal: " + " · ".join(parts))
+    print()
+    for d in detail:
+        print("- " + d)
 
 
 def cmd_index_stats(a):
@@ -2710,6 +2797,9 @@ def main():
     ef.set_defaults(fn=cmd_effect)
 
     d = sub.add_parser("due"); common(d); d.set_defaults(fn=cmd_due)
+
+    db = sub.add_parser("debts"); common(db)
+    db.add_argument("--profile", help="default: parasite-seo-profile.md next to the journal"); db.set_defaults(fn=cmd_debts)
 
     ix = sub.add_parser("index-stats"); common(ix)
     ix.add_argument("--platform"); ix.set_defaults(fn=cmd_index_stats)

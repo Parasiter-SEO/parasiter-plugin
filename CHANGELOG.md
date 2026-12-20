@@ -2,6 +2,19 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.93.0 — 2026-12-20
+
+**PARASITER now reminds you about your journal.** Everything here works from the journal, and it's easy to publish a page and forget it. Now you see what's missing where you already work (Pro, Insider):
+- **One line at the start of a session**, in any function: days without entries, articles without a link, sales not uploaded, pages due for a check, pages whose position was never checked. Nothing missing — no line.
+- **"Close the journal"** — one request for everything missing, logged in one go, then what is still open.
+- **The last article.** Before a new one PARASITER asks if the previous is live. Send the link, or say "not yet" or "won't publish".
+
+**The bot asks for one thing a day** instead of a list, with buttons Done · Nothing today · Remind me tonight. On Monday the check-in is the only reminder, and on Wednesday it comes once more if the week is still open. Friday is now about what earns, on Insider too. The bot keeps only your tap and the day, never your pages or sales.
+
+Turn it off: "don't show the journal line" in Claude, `/morning off` and `/checkin off` in the bot.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.92.0 — 2026-12-20
 
 **Platform breakdown: two new lines that help you choose where and what to post.** Say *"analyze this platform: [link]"* (Pro, Insider) and, besides the 0–100 score, you now always see:

@@ -41,6 +41,7 @@ The user must always know what to type next. End every reply with a short number
 - **During first setup** (a step in the profile's `setup:` is still open — not `done`, `skipped` or `not needed`): option 1 is the current setup step, and the setup footer from `navigator` ("First setup checklist") goes under the options — step N of 12, what is done, now, next.
 - Things that need no decision (logging, monitoring, saving to the base) are done automatically, not offered.
 - **0 — menu (№26):** the last option is always "**0** — menu of all functions". If something is paused (`paused:` in the profile: a day-plan task, a setup step, a draft), option 1 is "**back** to <it>". Never make an option a condition ("first publish…") — every option is an offer.
+- **Journal debts (№129, Pro / Insider):** on the first PARASITER reply of a session run `work-log/scripts/worklog.py debts` once and put its line under the work label — "📓 Journal: … — say *close the journal*" — then do the task; `clean`, no journal, or `journal_line: off` → nothing. Rules: `navigator/references/journal-habit.md`.
 - **Mark tried:** on this skill's first real run in the session, add or update its line under `tried:` in `parasite-seo-profile.md` (`- <skill> · YYYY-MM-DD · <what, 3–6 words>`; agents too, marked `agent`). **Usage stats (№78):** at the same moment call `usage_event` with the skill name (and once more with `agent` when an agent runs; `mode` lite or full) — names only, never a page, product, query or text; skip it when the profile says `usage_stats: off`, the key is missing, or the server tools are unavailable. When the user seems lost or asks what else there is, add: "All PARASITER functions: say **help**."
 
 Options after an article — in this order (adapt to the user's products and words; the article was already checked by Rumer's rules in Step 6, so a full audit is never option 1):
@@ -63,6 +64,8 @@ Reply to the user in their language. Write the article in the target language of
 Read the user's affiliate links library `parasite-seo-links.csv` (`work-log` Mode 10) first: for every product in the article that has a row there, use that link (and its bundle / alt link where the article talks about packages) and confirm in one line instead of asking. Then look for the user's writer profile `parasite-seo-writer.md` (project files, folder, or pasted in the chat): author block, author photo, affiliate links library, disclosure, CTA style, image style, default platforms and country. If it exists, use it and ask only for what is new for this article. If not, offer the one-time setup once and give the filled file back ready to save. Template and where to keep it: `references/writer-profile.md`.
 
 ## Step 1 — Inputs
+
+**The last article first (№129).** Profile `topics:` has an entry `written` with no link → ask about the newest one in one line while you start this one: "Is *<title>* live already? Send the link and I'll log it. Not yet / won't publish is fine too." Never hold the new article for the answer; "not yet" → not asked again for 3 days. Details: `navigator/references/journal-habit.md` §2.
 
 If a CONTENT BRIEF from `content-type-selector` exists, use it and ask only for what is missing. If the user says "write the next one" (or "1" after an article), take the first `todo` topic of the approved list in the profile's `topics:` (test-first ones first) and reuse the brief data that is the same (product, links, author, country). Take everything the writer profile already answers from it (author, links, disclosure, style).
 
@@ -193,7 +196,7 @@ One line before the article says the platform's specifics if any ("Prezi — the
    - Images (Step 5) are JPG files shown separately and embedded in the `.docx`; in the chat text mark where each goes: "[Image 2: 02-ingredients.jpg — insert here]". The cover prompt comes in the same reply.
    - Before the article, three short lines: word count, tables and images, the reference followed · the platform's specifics if any · "Check by Rumer's rules: N/100, fixed: …".
 2. Under the article, separately, a short **operator checklist**: facts to verify, placeholders left (marked `[VERIFY: …]`), images to create, links to check.
-3. **Mark the topic written and show the batch progress.** If the article came from the approved list, set its `topics:` status to `written YYYY-MM-DD` in the profile and add one line: "Written 1 of 3 'test first' topics · next: #2 7 Best … for Bulking (10/12)".
+3. **Mark the topic written and show the batch progress.** If the article came from the approved list, set its `topics:` status to `written YYYY-MM-DD` in the profile (an article that wasn't on the list gets its own entry: next number, title, query, platform, `status: written YYYY-MM-DD`, so it isn't forgotten) and add one line: "Written 1 of 3 'test first' topics · next: #2 7 Best … for Bulking (10/12)".
 4. Ask what to change. Iterate section by section; keep everything the user did not ask to change.
 5. When the user publishes it, offer once to save the final `.docx` with the page in the journal (`work-log` Mode 11 `source`), so it can be republished if the page is removed.
 
