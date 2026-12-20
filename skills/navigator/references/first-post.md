@@ -4,15 +4,16 @@
 
 **Why:** a beginner has no method of their own yet. They learn the right one by doing **one real post from start to finish**, with PARASITER next to them at every step, and seeing the whole cycle work: a product → a platform → a page that sells → published → indexed → a position. After one cycle they want the second. Everything here uses PARASITER's own tools: the Free platform base (`free_base`), Rumer's starter base of programs (`starter_offers`), `content-type-selector`, `sales-review-writer`, `post-illustrations`, `page-audit`, `work-log`, `indexing`, `platform-monitor`.
 
-**One step per reply.** Never two tasks at once. Every reply ends with the step bar and ONE main action:
-```
-🌱 First post with Rumer · step 4 of 9 · post 1 of 10
-✓ About you · ✓ What we promote · ✓ Your strategy → now: Platform · next: Topic, Article, Check, Publish, Indexing & position
-Now: <one concrete action>
-Stuck or don't like something? Write to Rumer: /support in @parasiter_bot — he answers himself.
-```
+**One step per reply, one line at the end (№130).** Never two tasks at once. A reply that moves the step or asks for something ends with ONE line — the step and the one action:
+
+`🌱 Step 4 of 9 · Platform → say "ready" and I'll show you how to create a Google Sites page`
+
+From post 2 on: `🌱 Post 2 · step 4 of 9 · Platform → …`. No code block, no list of steps under it, no second "Now:" line, no Next steps block in addition. A reply that only answers a question and doesn't move the step carries no line.
+- **The whole list of steps with ✓** — once at the start of the path, on "where am I?" / "what's left?", and in the first reply of a new chat that continues the path.
+- **"Write to Rumer: /support in @parasiter_bot"** — only when something failed, the user is stuck or doesn't like a result (navigator, №74 rule). Once on the first screen of the path too, so they know it exists.
+- **The 🏅 code** — named once at the start, once before publishing post 1 (step Publish), then the card.
 **Tell the server each step (№74):** as each step starts, call `path_step` with the step name only (`about`, `promote`, `strategy`, `platform`, `topic`, `article`, `check`, `publish`, `indexing`, `position`, `done`) and `post` = the post number. Never a page, link, product or text. This is how Rumer sees where people stop and writes to them himself; without a key, or when the profile says `usage_stats: off` (№114), skip it silently. On `publish` of post 1 the bot asks the user to rate the way there (1–5) — if `rating_asked` is true, add one line: "I've sent you a quick question in the bot — 10 seconds, it helps Rumer a lot."
-**🏅 The reward (№81, Free key):** when post 1 is published and logged in the journal, call `free_event` with `setup_done` and show the 🏅 card from the navigator ("Setup complete — the reward") with the personal −20% code. From the start, the footer of this path carries: "🏅 Publish your first post — your reward is a personal −20% code."
+**🏅 The reward (№81, Free key):** when post 1 is published and logged in the journal, call `free_event` with `setup_done` and show the 🏅 card from the navigator ("Setup complete — the reward") with the personal −20% code. The line for the start and for the Publish step: "🏅 Publish your first post — your reward is a personal −20% code." Not in any other reply.
 
 Keep progress in `parasite-seo-profile.md` under `first_post:` (step, post number, product, platform, page URL when published, dates) so a new chat continues where it stopped ("Continuing your first post: step 6 — the article check.").
 
@@ -20,7 +21,7 @@ Work label stays `▸ PARASITER · navigator`; when a step hands off to a skill,
 
 ## Step 1 — About you (2 minutes)
 
-**Never skipped (Rumer):** even when the user opens with a product or a program ("I want to promote VigRX Plus from SellHealth"), keep it for Step 2 and still do Step 1 first, in ONE message: the Claude plan (Pro / Max / Team, if `account_info` doesn't know it — "not a purchase, it picks the work mode"), then the short story. The step bar shows "now: About you". Step 2 starts only after the story is saved and the user was told where it is (`your-story.md` §2).
+**Never skipped (Rumer):** even when the user opens with a product or a program ("I want to promote VigRX Plus from SellHealth"), keep it for Step 2 and still do Step 1 first, in ONE message: the Claude plan (Pro / Max / Team, if `account_info` doesn't know it — "not a purchase, it picks the work mode"), then the short story. The step line shows "About you". Step 2 starts only after the story is saved and the user was told where it is (`your-story.md` §2).
 
 Run `your-story.md` in its short form: what you want from parasite SEO, how much time a week, which language and country you want to write for, what you already have (nothing is fine). Then the role, if the profile has none: "How do you want to use parasite SEO?" — affiliate offers · my project or startup · my business · my personal profile (`roles.md`, №100). Then straight to what we promote, by role.
 

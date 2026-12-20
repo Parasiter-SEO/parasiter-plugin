@@ -2,6 +2,12 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.93.1 — 2026-12-20
+
+**Shorter replies while you're setting up.** The five-line block with all the steps under every answer is gone. Now it's one line: the step you're on and the one thing to do. If you just asked a question, there is no line at all. The full list with ✓ comes at the start and any time you ask *"where am I?"*.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.93.0 — 2026-12-20
 
 **PARASITER now reminds you about your journal.** Everything here works from the journal, and it's easy to publish a page and forget it. Now you see what's missing where you already work (Pro, Insider):

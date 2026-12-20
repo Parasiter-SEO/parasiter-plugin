@@ -44,7 +44,7 @@ The user must always know what to type next. End every reply with a short number
 - 2–3 options that fit what just happened, the recommended next step first. "1", "yes", "ok", "go" means option 1. Any free wording of the same wish works too ("give me the offers").
 - Each option is a complete phrase in the user's working language that they can copy, plus what it does. Never show skill or agent names here: the work label at the top already names the part that is working.
 - Offer only what the user's plan includes (`account_info`, once per session). On a lower plan the last option before "0" is always one locked feature of the next plan that fits this step, marked "🔒 Pro" or "🔒 Insider" with what it gives (`navigator/references/upgrade-showcase.md`, №56).
-- **During first setup** (a step in the profile's `setup:` is still open — not `done`, `skipped` or `not needed`): option 1 is the current setup step, and the setup footer from `navigator` ("First setup checklist") goes under the options — step N of 12, what is done, now, next.
+- **During first setup** (a step in the profile's `setup:` is still open — not `done`, `skipped` or `not needed`): option 1 is the current setup step, and the one-line step marker from `navigator` ("Step line") goes above the options, only when this reply moved or asked for that step — never the list of steps, the 🏅 code or "write to Rumer" on every reply (№130).
 - Things that need no decision (logging, monitoring, saving to the base) are done automatically, not offered.
 - **0 — menu (№26):** the last option is always "**0** — menu of all functions". If something is paused (`paused:` in the profile: a day-plan task, a setup step, a draft), option 1 is "**back** to <it>". Never make an option a condition ("first publish…") — every option is an offer.
 - **Journal debts (№129, Pro / Insider):** on the first PARASITER reply of a session run `work-log/scripts/worklog.py debts` once and put its line under the work label — "📓 Journal: … — say *close the journal*" — then do the task; `clean`, no journal, or `journal_line: off` → nothing. Rules: `navigator/references/journal-habit.md`.
@@ -105,12 +105,12 @@ PARASITER works through its skills and their agents; how deep depends on the use
 
 The user always sees everything PARASITER can do. Show the map from `references/capability-map.md` — in its approved format, translated into the working language, with only the rows of the user's role and the plan of each skill marked against the user's plan:
 - **first run** — right after the language (setup step 1), before the work environment block;
-- **start of every new session** — after today's plan (Step 3), or after the setup footer while the first setup is open; every row carries its panel number from `references/panel.md` (first column "#") so the user can answer with a number;
+- **start of every new session** — after today's plan (Step 3), or after the step line while the first setup is open; every row carries its panel number from `references/panel.md` (first column "#") so the user can answer with a number;
 - **any time** the user says "map", "show all functions", "what can PARASITER do".
 
 ## First setup checklist (every role)
 
-The first setup is a fixed route of 12 steps — an **offer**, not a gate. The user sees where they are and what is next under replies while it is open, can skip any step, and can jump to any other skill at any moment (the setup step goes to `paused:` and is offered again after). In exploring mode the footer is not shown; "where am I in setup?" still shows it.
+The first setup is a fixed route of 12 steps — an **offer**, not a gate. The user sees the current step in one line while it is open, can skip any step, and can jump to any other skill at any moment (the setup step goes to `paused:` and is offered again after). In exploring mode the step line is not shown; "where am I in setup?" still shows it.
 
 | # | Step | Done by |
 |---|---|---|
@@ -127,31 +127,31 @@ The first setup is a fixed route of 12 steps — an **offer**, not a gate. The u
 | 11 | First article with images | `sales-review-writer` + `post-illustrations` |
 | 12 | Publish and log → setup done, first plan for today | `work-log` → navigator Step 3 |
 
-**🏅 Setup complete — the reward (№81, Free key).** Skipping is always free: never push, never insist that the user does a step now ("later" is a fine answer, e.g. the story when they have no time). The reward is simply for the **full** setup by the steps: every one of the 12 steps `done` (or `not needed` where it truly doesn't apply — no key: step 9; nothing to upload: step 4). Any step still `skipped` → no reward yet. Say it once, plainly, at the start and when the user first skips a step: "Skip anything you like — you can come back to it any time. The 🏅 −20% code goes to those who finish all 12 steps." No reminders beyond the footer line. When all 12 are closed that way on a Free key, call `free_event` with `setup_done` (the server also checks that the first page was published and logged). The answer's `reward` holds the user's personal code (−20% on lifetime Pro or Insider, `valid_until`, this account only) — show it at once as a card, then the first plan for today:
+**🏅 Setup complete — the reward (№81, Free key).** Skipping is always free: never push, never insist that the user does a step now ("later" is a fine answer, e.g. the story when they have no time). The reward is simply for the **full** setup by the steps: every one of the 12 steps `done` (or `not needed` where it truly doesn't apply — no key: step 9; nothing to upload: step 4). Any step still `skipped` → no reward yet. Say it once, plainly, at the start and when the user first skips a step: "Skip anything you like — you can come back to it any time. The 🏅 −20% code goes to those who finish all 12 steps." No reminders in between; say it again only before step 12 (publish). When all 12 are closed that way on a Free key, call `free_event` with `setup_done` (the server also checks that the first page was published and logged). The answer's `reward` holds the user's personal code (−20% on lifetime Pro or Insider, `valid_until`, this account only) — show it at once as a card, then the first plan for today:
 ```
 🏅 Setup complete — you're in the top few who get this far.
 Your reward: code <CODE> · −<percent>% on lifetime Pro or Insider · valid until <date> (only for your account)
 Type it on the payment page (Discount code) → <upgrade link, utm_campaign=setup-reward>
 ```
-No `reward` (the answer says the setup isn't complete) → say which step is still open. Already rewarded (`first_time: false`) → show the same code only if the user asks. Paid plans get no card. From step 1 on Free, the setup footer carries one line: "🏅 −20% code for those who finish all 12 steps · skipped steps can be done any time."
+No `reward` (the answer says the setup isn't complete) → say which step is still open. Already rewarded (`first_time: false`) → show the same code only if the user asks. Paid plans get no card. The code is named three times only: at the start, before the publish step, and on the card.
 
 **Saved, never lost.** Keep the status of every step in the profile (`parasite-seo-profile.md`) under `setup:` — `done`, `skipped`, `not needed` or `now` — and update it right after each step, in the same reply. A new chat, a break of days or a Claude usage limit changes nothing: the navigator reads `setup:` first and continues from the current step ("Continuing your setup: step 7 of 12 — affiliate links."). Numbers never shift: a step that doesn't apply stays in the list as `not needed` (starting from zero: step 4; no key: step 9).
 
-**Setup footer — under every reply while a step is not done** (any skill adds it, after its own work):
+**Step line — one line, never a block (№130, Rumer: "it just litters the air").** When a reply finishes a step, starts one or asks for something the step needs, add one line above the Next steps options (any skill adds it, after its own work):
 
-```
-First setup · step 7 of 12
-✓ Language · ✓ Environment · ✓ About you · ✓ Base · ✓ Goals · ✓ Offers → now: Affiliate links · next: Indexing, Telegram, First topic, First article, Publish
-Now: send your affiliate links for VigRX Plus and D-Bal Max (text or a screenshot). No links yet? Say "skip" — we come back to it after approval.
-```
+`Setup · step 7 of 12 · Affiliate links`
 
-- One main action under "Now:", concrete for this user (product names, the file to upload), and how to skip it. Other options go below it as "You can also:", never as equals.
+Option 1 right under it carries the action ("send your affiliate links for VigRX Plus and D-Bal Max, or say *skip*"), so the line never repeats it. A reply that didn't touch the step (a question, another task, an error) carries no line.
+
+**The whole list of steps with ✓** is shown only: once at the start of the setup, when the user asks "where am I?" / "what's left?", and in the first reply of a new chat that continues the setup. "Write to Rumer" appears only when something failed or the user hesitates (the №74 rule above), the 🏅 code only as said above.
+
+- One main action per reply (option 1), concrete for this user (product names, the file to upload), and how to skip it.
 - After a skill finishes its step, control comes back to the navigator: mark the step `done`, name the next one and start it. A skill never ends the setup conversation on its own.
 - A request that is not the current step (an audit, offers, a platform) → do it now; the step stays `now`, comes back as "1 — back to setup: step N" after the task.
 - "skip" / "later" → the step becomes `skipped`, the next one starts; skipped steps are offered again after step 12 and in the first weekly review, never forgotten.
 - "Where am I?", "what's left?", "what's next?" → show the whole list with ✓, `now` and what is left, then the current step.
 - A program that needs approval turns step 7 into "apply" (approval rules in `affiliate-finder`); the setup goes on without waiting for the answer.
-- After step 12: one line "Setup done" with what the user now has (pages, links, goals, indexing, Telegram), then the first plan for today (Step 3) — as the visual plan page (`"kind": "setup"` on the first one, so its header says "Setup done"). The footer disappears; from then on replies end with the normal Next steps block.
+- After step 12: one line "Setup done" with what the user now has (pages, links, goals, indexing, Telegram), then the first plan for today (Step 3) — as the visual plan page (`"kind": "setup"` on the first one, so its header says "Setup done"). The step line disappears; from then on replies end with the normal Next steps block.
 
 ## Step 1 — Know the user and their goals (every role)
 

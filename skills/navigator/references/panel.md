@@ -101,7 +101,7 @@ Every skill, on its first real run in a session, adds one line under `tried:` in
 "I want to explore / try all the skills / learn the system" → `mode: explore` in the profile.
 - No plan from goals, no reminders about publishing, reports or being behind.
 - Show the panel, then offer the next untried skill (in panel order, skipping ones above the plan): one line what it does + "try it on <your product / a sample>?". After each, mark it tried and offer the next one or "0 — menu".
-- The setup checklist is not shown as a footer in this mode; "where am I in setup?" still shows it.
+- The setup step line is not shown in this mode; "where am I in setup?" still shows it.
 - Leave with "let's work by plan" / "plan for today" → `mode: work`.
 
 ## On the visual page
