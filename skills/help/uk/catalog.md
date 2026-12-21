@@ -91,7 +91,7 @@
 | `platforms-scan.raw.json`, `platforms-scan.examples.txt` | platform-finder | з ключем: сирий скан і URL прикладів, для локального приватного фільтра (privfilter.py) перед безкоштовними перевірками; нічого не надсилається |
 
 ## Telegram (лише Pro та Insider) {#telegram-pro-and-insider-only}
-<!-- src: 8c0c04d007 -->
+<!-- src: 78937a348a -->
 
 | Чат | Для кого | Що там |
 |---|---|---|
@@ -100,7 +100,7 @@
 | Insider-група | Insider | обговорення з Rumer і учасниками, опитування, питання |
 | Бот PARASITER | Pro та Insider | прив'язка, запрошення, особисті сповіщення: один щоденний підсумок по ваших сторінках, яким стало гірше, понеділковий чек-ін (продажі, трафік, UTM; Done · Remind at 19:00 · Position check · Skip · Off), дайджест новин, оплата, попередження перед запланованою платною перевіркою (запустити / лише ★ / пропустити / змінити) |
 
-Команди бота: `/status` · `/skills` (що казати кожному скілу вашого тарифу) · `/invites` · `/setup` · `/checkin on|off` (понеділковий чек-ін) · `/upgrade` (Pro → Insider, доплата лише різниці) · `/support`, `/bug`, `/idea`, `/feedback` (до Rumer, будь-який тариф).
+Команди бота: `/status` · `/skills` (що казати кожному скілу вашого тарифу) · `/invites` · `/setup` · `/checkin` · `/checkin done|skip|on|off` (понеділковий чек-ін: стан, позначити тиждень без Claude, пропуск, увімк./вимк.) · `/upgrade` (Pro → Insider, доплата лише різниці) · `/support`, `/bug`, `/idea`, `/feedback` (до Rumer, будь-який тариф).
 
 Free: без сервера і без Telegram-чатів; публічний канал @parasiter_plugin (https://t.me/parasiter_plugin) відкритий для всіх: новини плагіна, нові функції та інструкції.
 

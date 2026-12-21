@@ -13,6 +13,7 @@ used (the user published there — the journal then has it too).
     python3 researchlog.py reject HOST [--reason "..."]
     python3 researchlog.py use    HOST
     python3 researchlog.py check  HOST [HOST…]           → NEW / SEEN line per host
+    python3 researchlog.py seen   HOST [HOST…] [--source top10]   → mark shown hosts researched (decisions kept) — №131
     python3 researchlog.py --self-test
 """
 import argparse
@@ -125,6 +126,10 @@ def self_test():
         assert label(e) == "SEEN 2026-12-01 · parked: no dofollow"
         mark(p, "b.org", "rejected", reason="spam")
         assert load(p)["b.org"]["status"] == "rejected"
+        main(["seen", "b.org", "c.net", "--log", p, "--source", "top10"])     # №131 Top-10 marks, decisions kept
+        rows = load(p)
+        assert rows["b.org"]["status"] == "rejected" and rows["c.net"]["status"] == "researched"
+        assert rows["c.net"]["source"] == "top10"
         print("self-test ok")
     finally:
         import shutil
@@ -136,13 +141,14 @@ def main(argv=None):
     if "--self-test" in (argv or sys.argv[1:]):
         return self_test()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["list", "park", "reject", "use", "check"])
+    ap.add_argument("cmd", choices=["list", "park", "reject", "use", "check", "seen"])
     ap.add_argument("hosts", nargs="*")
     ap.add_argument("--log", default="")
     ap.add_argument("--base", default="", help="the journal CSV: the log sits next to it")
     ap.add_argument("--reason", default="")
     ap.add_argument("--product", default="")
     ap.add_argument("--status", default="")
+    ap.add_argument("--source", default="")
     a = ap.parse_args(argv)
     path = a.log or path_for(a.base)
     if a.cmd == "list":
@@ -155,6 +161,12 @@ def main(argv=None):
     if not a.hosts:
         ap.error("HOST is required")
     if a.cmd == "check":
+        log = load(path)
+        for h in a.hosts:
+            print(f"{norm_host(h)}\t{label(log.get(norm_host(h)))}")
+        return 0
+    if a.cmd == "seen":
+        mark_many(path, a.hosts, source=a.source or "shown")
         log = load(path)
         for h in a.hosts:
             print(f"{norm_host(h)}\t{label(log.get(norm_host(h)))}")

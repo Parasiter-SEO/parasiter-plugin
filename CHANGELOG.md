@@ -2,6 +2,18 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.94.0 — 2026-12-21
+
+**Top-10 of the week: only what's new for you.** Say *"TOP"* (Pro, Insider). Every platform now says where it stands for **you**: **NEW** · **IN YOUR BASE** · **EVALUATED** (your date and verdict, e.g. parked or rejected). The check runs against your own base and research log, inside your Claude, and nothing is sent. A line on top counts them, so you re-check only the new ones. It also shows whether the platform is new in the Top-10 this week or a repeat.
+
+**Posting ≠ permission.** A new **Commercial use** column: allowed · limited · forbidden · **not confirmed**, with the link to the platform's rules and the date they were read. "People post there actively" is shown separately and never counts as permission for affiliate pages. "Not confirmed" means read the rules for your use before you post.
+
+**Monday check-in without Claude permissions.** Logged your week but couldn't mark it from Claude? Tap **✅ Done** under the Monday message or send `/checkin done` to the bot. Only the mark is sent, no reports and no wider access. `/checkin` shows this week's state.
+
+**What's still missing comes back next Monday.** When a network report or platform stats aren't in yet, the source stays UNKNOWN (never zero), and PARASITER keeps a short list of names and dates, like "Digistore24 sales — Dec 14–20", with no figures. Next Monday the bot shows that list and the check-in starts with it.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.93.1 — 2026-12-20
 
 **Shorter replies while you're setting up.** The five-line block with all the steps under every answer is gone. Now it's one line: the step you're on and the one thing to do. If you just asked a question, there is no line at all. The full list with ✓ comes at the start and any time you ask *"where am I?"*.
