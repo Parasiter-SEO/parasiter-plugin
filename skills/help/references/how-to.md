@@ -10,6 +10,14 @@ The whole start, step by step for each plan (Free, Pro, Insider), with what to s
 4. You get 2–5 tasks for today and the capability map (every function, what to say, its plan). "Start with #1?" — each task opens the right skill.
 On Free the whole setup works too: after your story and uploads you get the First look (three insights from your own data), and after step 12 a Starter plan for the first week; the daily plan is Pro. 🏅 Finish all 12 steps on Free (or publish your first post on the beginner path) and you get a personal −20% code for lifetime Pro or Insider, valid 7 days. The setup is 12 fixed steps (language · work environment · about you · upload your base · goals · offers · affiliate links or approvals · indexing · Telegram · first topic · first article · publish and log). When a step moves, the reply ends with one short line: which step you are on and the one thing to do now. Progress is saved in your profile: a new chat or a break continues from the same step. Say "skip" to leave a step for later, "where am I?" to see the whole list. Stuck anywhere? /support in @parasiter_bot — Rumer answers himself.
 
+## I connected PARASITER to claude.ai: how do I use it?
+There are no buttons and no separate screen. You write to Claude in a normal chat, and it uses PARASITER for you.
+1. Start a **new chat** in Claude.
+2. Press **+** in the message box → Connectors (or Plugins → Connectors) and check that PARASITER is switched on.
+3. Type *"Use PARASITER. Where do I start?"* and choose **Allow** if Claude asks to use a tool.
+4. Answer its questions (what you promote, niche, country, new or experienced). It leads you one step at a time.
+Then ask in your own words: *"Use PARASITER: platforms for my niche"*, *"Use PARASITER: help me write my first post"*, *"Use PARASITER: how do I get my page indexed?"*. Lost? *"Use PARASITER. How do I use it?"*. The journal, page checks and agents need the full plugin in Claude Code.
+
 ## I'm new: first post with Rumer
 New to parasite SEO? Say *"I'm new, guide me"* (or answer "I'm new" on the Free form). PARASITER walks you through one real post from start to finish, one step at a time:
 1. **About you** — what you want, your time, language and country; then: earn commissions (affiliate) or bring buyers to your own business, site or channel.
@@ -66,7 +74,7 @@ Say *export my base*. You get one zip: all your PARASITER files as they are, an 
 Your folder, profile, story, journal and pages stay as they are. Only the key changes.
 1. Buy Pro or Insider on the site (best with the same email as your Free key). The welcome email brings your new key (`psr_…`) and a personal Telegram link.
 2. Put the new key in place of the Free key:
-   - **Claude app or claude.ai:** Customize → Connectors → open PARASITER → remove it. Then *Add custom connector*: name PARASITER, URL `https://parasiter.affiliatecredo.com/mcp/` followed by the new key, no spaces. Start a new chat.
+   - **Claude app or claude.ai:** Plugins (older Claude: Customize → Connectors) → open PARASITER → remove it. Then Add → *Add custom connector*: name PARASITER, URL `https://parasiter.affiliatecredo.com/mcp/` followed by the new key, no spaces. Start a new chat.
    - **Claude Code:** `/plugin uninstall parasiter@parasiter`, then `/plugin install parasiter@parasiter` and paste the new key when it asks.
 3. Check: say *my PARASITER plan* — it shows Pro or Insider.
 4. Telegram: open the link from the welcome email and press **Start** (or send the new key to @parasiter_bot as a message — the bot deletes it at once). The bot sends your invite to the Pro channel (Insider: the Insider channel and group). The free channel stays yours too.
