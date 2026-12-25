@@ -2,6 +2,12 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.95.0 — 2026-12-25
+
+**Free indexing through Google Search Console.** Have your own website in Search Console? Say *"index this page for free"* (every plan) and PARASITER takes you through 4 steps: links to your new pages on your home page → Request indexing for the home page → check the last crawl date the next day → move the link once the page is indexed. It's free, but not instant and not guaranteed.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.94.0 — 2026-12-21
 
 **Top-10 of the week: only what's new for you.** Say *"TOP"* (Pro, Insider). Every platform now says where it stands for **you**: **NEW** · **IN YOUR BASE** · **EVALUATED** (your date and verdict, e.g. parked or rejected). The check runs against your own base and research log, inside your Claude, and nothing is sent. A line on top counts them, so you re-check only the new ones. It also shows whether the platform is new in the Top-10 this week or a repeat.

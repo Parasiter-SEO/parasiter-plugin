@@ -231,6 +231,17 @@ Say "Where do I start?" (or "I'm new") and PARASITER walks you through:
 5. You pay SpeedyIndex only for pages that get indexed: tokens for the rest come back after 7 days. No service can force Google to index a page.
 6. On Pro: Rumer's comparison of the top indexers, mixes for ★ pages, stats by service and Telegram alerts.
 
+## Free indexing through Google Search Console
+
+You need your own website, verified in Google Search Console. Works on every plan: say "index this page for free".
+
+1. On your home page add a small block "Latest publications" with 3–5 links straight to your new pages. Normal visible links, no nofollow.
+2. Search Console → URL Inspection → your home page → Request indexing.
+3. The next day check the last crawl date there: if Google came after you added the links, it had a chance to see them.
+4. When a page is indexed, move its link to a permanent publications page and put a new one on the home page.
+
+Free, but not instant and not guaranteed. Don't hide the links and don't turn the home page into a link list. For many pages a day use an indexing service.
+
 ## Get a page into Google (Pro)
 
 1. First time (asked in the first setup right after you upload your pages, or say "set up indexing") → pick your indexers (one or several; or "none yet") and when you send (every new page at once, or only pages still out after a few days). Saved once.

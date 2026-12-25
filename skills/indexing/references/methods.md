@@ -14,9 +14,18 @@ Links from indexed pages, links inside the platform, posts on X / Reddit / Pinte
 
 "There are instant indexing services: Googlebot comes to the page within seconds to minutes, not days. They are paid, and their speed claims come from the vendors themselves — a fast crawl is not yet indexing. Rumer's list with prices and what is really known about each one is in his indexer comparison." Name the services from Rumer's comparison (`method_get` `indexers`, section "Instant indexing services") — Rapid Indexer, Indx.it, Sinbyte Instant and the Telegram-bot indexers — with what is a vendor claim and what is tested. Instant is for 1–10 pages that matter today, never for bulk.
 
-## Own site only — the one free way
+## Free indexing through Google Search Console (own site, №135) — the one free way
 
-For a new parasite page: link it from a page of the user's own site (a post, a hub page, the home page), then Search Console → URL Inspection → **Request indexing for that own page** (capped per day; use it for the pages that matter). Google follows the link. The link can be removed once the target is indexed. For the user's own pages: the same Request indexing, the sitemap, internal links. IndexNow reaches Bing and others, not Google.
+Needs: the user's own live site, verified in Search Console. Every plan. Pass Step 1 (blockers) first.
+
+1. **Home page → a small block "Latest publications"** with 3–5 links straight to the new parasite pages: normal, visible links, no nofollow.
+2. **Search Console → URL Inspection → the home page → Request indexing.** Once: clicking again doesn't make it faster.
+3. **Next day → check the home page's last crawl date** there. Google came after the links were added → it had a chance to see them.
+4. **Page indexed → move its link to a permanent publications page** on the site and put the next new page in the block.
+
+Limits, say them once: free, but not instant and not guaranteed (Google: crawling takes from a few days to a few weeks). A link helps Google find the page; the platform, demand and the text decide whether it stays. Never hide the links or turn the home page into a link list: that is spam to Google. Around ten new pages a day → an indexing service.
+
+Why the home page: Google recrawls it often and looks for new pages from there (said about a site's own pages; that it helps outgoing links too is Rumer's experience). For the user's own pages: the same Request indexing, the sitemap, internal links. IndexNow reaches Bing and others, not Google.
 
 ## Before paying: blockers
 
