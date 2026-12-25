@@ -52,7 +52,7 @@ Options that usually fit after this part (adapt to the user's products and words
 Part of PARASITER by Rumer (Affiliate Credo). Plan: **Pro**. Reply in the user's language.
 
 A page that is not in Google can't rank and can't earn. **There are no free tricks — RULE (Rumer, №27).** Links from indexed pages, links inside the platform, posts on X, Pinterest, Reddit, YouTube descriptions, pings: in Rumer's experience none of it gets parasite pages indexed, so never offer them. Two ways only:
-1. **Your own site + Google Search Console (free)** — only for users with their own site verified in Search Console: link the new page from a page of their site and request indexing of *that own page* in Search Console. No own site → don't mention this way.
+1. **Free indexing through Google Search Console** — every plan, only for users with their own site verified there: links to the new pages on their home page, then Request indexing of *the home page* (4 steps, Step 2). Not known whether they have a site → ask once. No own site → don't offer this way.
 2. **An indexing service (paid)** — the main way: regular services (results in days, about $0.03–0.25 per URL, `references/indexers.md`) and instant services — Googlebot within minutes (Step 2 and `references/indexers.md`).
 This skill picks the service, gives the clean list, logs what was sent and remembers what worked. **The user sends pages to indexers themselves** (their dashboard, Telegram bot or plugin), to one service or several; PARASITER never sends, never holds indexer keys and never buys credits.
 
@@ -80,7 +80,7 @@ Why: Free users say they will buy when they see a result. A page that is not in 
 
 7. **Instant indexing — say it once in Free mode too**, after the SpeedyIndex steps (the same words as Step 2): instant indexing services exist (Googlebot within minutes, paid, speed claims are the vendors' own). The names and Rumer's notes on each are Pro — show them as part of the 🔒 line in point 6.
 
-Rules: PARASITER never sends links itself and never holds the user's SpeedyIndex account or key. Free mode recommends SpeedyIndex only; other services, mixes and stats are Pro.
+Rules: PARASITER never sends links itself and never holds the user's SpeedyIndex account or key. Free mode recommends SpeedyIndex as the only service; other services, mixes and stats are Pro. The user has their own site in Search Console → offer the free way from Step 2 as well.
 
 
 ## Step 0 — First time: pick the setup (once, then saved)
@@ -105,9 +105,14 @@ Never send a page that can't be indexed — it wastes money and hides the real p
 
 Report blockers as: `[URL] — noindex on the page · fix: … / move to …`.
 
-## Step 2 — Own site (free) and instant indexing
+## Step 2 — Free indexing (Search Console) and instant indexing
 
-- **Own site + Search Console** — only when the profile says the user has a site verified in Search Console: "Put a link to the new page on a page of your site (a post, a hub page, the home page), then in Search Console → URL Inspection → Request indexing for **your** page. Google follows the link to the new page." Remove the link later if you like, once the page is indexed. No own site → skip this point entirely.
+- **Free indexing through Google Search Console** (own verified site, every plan) — give these 4 steps, short:
+  1. **Home page → a small block "Latest publications"** with 3–5 links straight to the new parasite pages: normal, visible links, no nofollow.
+  2. **Search Console → URL Inspection → the home page → Request indexing.** Once: clicking again doesn't make it faster.
+  3. **Next day → check the home page's last crawl date** there. Google came after the links were added → it had a chance to see them.
+  4. **Page indexed → move its link to a permanent publications page** on the site and put the next new page in the block.
+  Say the limits once and why it is the home page: `references/methods.md`. User says it is done → log `submitted` with `--note "via Search Console"` (Free: the Free journal) and recheck as usual, so `index-stats` shows how this way works for them. No own site → skip this point.
 - **Instant indexing** — say once, in these words (translated into the working language): "There are instant indexing services: Googlebot comes to the page within seconds to minutes, not days. They are paid, and their speed claims come from the vendors themselves — a fast crawl is not yet indexing. Rumer's list with prices and what is really known about each one is in his indexer comparison." Then name 2–3 instant services that fit from Rumer's comparison (`references/indexers.md` → server method, section "Instant indexing services"), each with its price, what is claimed and what is tested. Offer instant only for 1–10 pages that matter today.
 - Nothing else. No links from other pages, no social posts, no pings — not even as "might help".
 
