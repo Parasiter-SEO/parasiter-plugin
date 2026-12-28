@@ -278,9 +278,12 @@ The Pro / Insider key comes in the welcome email after payment, the Free key in 
 4. Check: say "my PARASITER plan" → `account_info` shows the plan and until when.
 Need to change the key? Reinstall the plugin and paste the key when asked. Never paste the key into the chat.
 
+## See what was updated in PARASITER
+Say **"updates"** or **"what was updated in the last 3 weeks?"** (every plan, Free too): each update with its date, what it gives you and what to say to try it. Updates you haven't installed yet are marked, with the steps to install them. **"What was in 0.94?"** shows one update in full. Without Claude: `/updates` in @parasiter_bot (`/updates 7` — the last week, `/updates 0.94.0` — one update) or the page parasiter.affiliatecredo.com/updates/, which you can send to anyone.
+
 ## Get news and notifications in Telegram (Pro, Insider)
 Say "connect Telegram" → open the personal link → press Start. The bot sends invites to your plan's channel (and the Insider group). "What's new?" shows the same news in Claude.
-After linking the bot pins a start guide with every command and sends it as a designed PDF, plus a web version with phrase search and tap-to-copy (both linked in the welcome email: parasiter.affiliatecredo.com/guides/pro-en.html, insider-en.html, -uk for Ukrainian); `/help` sends both again. Bot commands: `/help` start guide · `/status` your plan and until when · `/skills` what you can say to PARASITER (the same list as in the welcome email) · `/invites` new invites to your chats · `/setup` how to install the plugin and connect the key · `/checkin` · `/checkin done|skip|on|off` Monday check-in (done marks the week without Claude) · `/upgrade` Pro → Insider, pay only the difference · `/support`, `/bug`, `/idea`, `/feedback` write to Rumer.
+After linking the bot pins a start guide with every command and sends it as a designed PDF, plus a web version with phrase search and tap-to-copy (both linked in the welcome email: parasiter.affiliatecredo.com/guides/pro-en.html, insider-en.html, -uk for Ukrainian); `/help` sends both again. Bot commands: `/help` start guide · `/status` your plan and until when · `/skills` what you can say to PARASITER (the same list as in the welcome email) · `/updates` what was updated in PARASITER · `/invites` new invites to your chats · `/setup` how to install the plugin and connect the key · `/checkin` · `/checkin done|skip|on|off` Monday check-in (done marks the week without Claude) · `/upgrade` Pro → Insider, pay only the difference · `/support`, `/bug`, `/idea`, `/feedback` write to Rumer.
 
 ## Change language
 "Switch to Spanish" — plans and explanations change; pages keep the content language of your target country unless you change it too.

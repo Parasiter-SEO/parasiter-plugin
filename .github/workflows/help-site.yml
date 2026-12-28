@@ -14,6 +14,7 @@ on:
     paths:
       - "skills/help/**"
       - "tools/help_uk.py"
+      - "CHANGELOG.md"
       - ".claude-plugin/plugin.json"
   workflow_dispatch:
 
