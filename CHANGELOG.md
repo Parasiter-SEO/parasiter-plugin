@@ -2,6 +2,14 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.96.0 — 2026-12-28
+
+**The update log: what came out, when, and what it gives you.** Say *"updates"* or *"what was updated in the last 3 weeks?"* (every plan, Free too). Each update comes with its date, what you can do now and what to say to try it. The ones you haven't installed yet are marked. *"What was in 0.94?"* opens one update in full.
+
+**The same log outside Claude.** Send `/updates` to @parasiter_bot (`/updates 7` for the last week), or open [parasiter.affiliatecredo.com/updates/](https://parasiter.affiliatecredo.com/updates/) and share the link. New versions also appear when you ask *"what's new?"*.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.95.0 — 2026-12-25
 
 **Free indexing through Google Search Console.** Have your own website in Search Console? Say *"index this page for free"* (every plan) and PARASITER takes you through 4 steps: links to your new pages on your home page → Request indexing for the home page → check the last crawl date the next day → move the link once the page is indexed. It's free, but not instant and not guaranteed.

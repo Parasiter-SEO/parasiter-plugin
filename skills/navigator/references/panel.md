@@ -26,6 +26,10 @@ Rumer's weekly pulse of indexing, 1–100, from `indexing_rate` (Free, Pro, Insi
 
 One line on every plan: "📚 Rumer's strategies (9) — say **S** · 🔁 Saw a page in the top? Paste the link and say **repeat this result**". **S / С / "strategies"** opens the library (`strategies.md`); a pasted link with "repeat" runs `repeat-result.md`. On Free both are open (repeat: 1 a week, `repeat_result` counts it).
 
+## 🆕 Updates — one line on every plan (№142)
+
+"🆕 PARASITER **{latest}** ({date}): {first point's title} — say **UPDATES**" from `updates_log` (`days: 21`, `plugin_version`), under the strategies line. **UPDATES / ОБНОВЛЕНИЯ / ОНОВЛЕННЯ / "what was updated?"** opens the log by `help/references/updates-log.md`. No updates in 21 days or no server tools → skip the line silently; the word still works.
+
 ## Bases and data — first on the panel (№32)
 
 The user's working data opens in one step, **above the skills**, with short codes so they never clash with skill numbers: **Б1…Б6** in Russian / Ukrainian, **B1…B6** in other languages (both always accepted, as are "base", "база", "журнал", "journal", "my platforms"). A code opens the table at once, no questions; then the user filters in words ("only forums", "in Spanish", "new this week", "★ only"). Shown as a table in the chat and on the panel page; never inside a code block. Bases don't count in "Explored".
