@@ -51,9 +51,18 @@ SHAPES = [
     ("phpBB", re.compile(r"/viewtopic\.php\?", re.I)),
     ("MyBB", re.compile(r"/showthread\.php\?tid=", re.I)),
     ("Discourse", re.compile(r"/t/[^/?#]+/\d+", re.I)),
+    ("Khoros", re.compile(r"/t5/[^/?#]+/", re.I)),
 ]
 POWERED = re.compile(r"(?:powered|software|hosted|built|created|made)\s+(?:by|with|on)\s*:?\s*", re.I)
 LINK = re.compile(r"""<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", re.I | re.S)
+
+
+def by_address(url):
+    """№150 the software told by the shape of a post's address alone: free, no network. '' = the address doesn't say."""
+    for name, rx in SHAPES:
+        if rx.search(url or "") and not (name == "vBulletin" and "tid=" in url):
+            return name
+    return ""
 
 
 def _text(s):
@@ -84,11 +93,8 @@ def identify(url, html):
     for tag in ps.META_TAG.findall(html):
         if ps._attr(tag, "name").lower() == "generator":
             add(ps._attr(tag, "content"), "generator tag")
-    for name, rx in SHAPES:
-        if rx.search(url):
-            if name == "vBulletin" and "tid=" in url:
-                continue
-            add(name, "URL shape")
+    if by_address(url):
+        add(by_address(url), "URL shape")
     return sorted(found, key=lambda f: f["layer"] == "base")
 
 

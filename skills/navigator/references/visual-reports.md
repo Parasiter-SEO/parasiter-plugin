@@ -31,7 +31,7 @@ It writes `parasiter-journal.html` + `.pdf` (`-platforms`, `-sales`). Filters as
 |---|---|---|
 | Work and earnings, what earns (`summary`, `effect`) | what earned most in the period | tiles: pages, sales, commission · bars by month · hbars by platform, offer, content type · table |
 | What took off, scale plan (Insider) | the winner to scale | the spec of the Insider method · sections: worked, needs attention, next 5 actions |
-| Platforms found, Find Similar Software | N platforms passed the check | ring: post now / test / candidate · table: post, sign-up, section, last post, In Google, Google top 20, verdict; search and filters on |
+| Platforms found, Find Similar Software | N platforms passed the check | ring: post now / test / candidate · hbars: platforms by software · table: platform, software, post, sign-up, section, last post, In Google, Google top 20, verdict; search and filters on |
 | Check in Google (№144) | how many of the posts are in Google | ring: in Google / not seen / too early / not checked · hbars: queries in the top 20 by site · table |
 | One platform (0–100) | the score and the verdict | ring: the score out of 100 · hbars: points by criterion · example posts · risks |
 | Page audit | the two scores and the main fix | tiles: scores · hbars: points by section · table of fixes by priority |

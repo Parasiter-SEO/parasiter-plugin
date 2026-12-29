@@ -9,6 +9,7 @@
 found.tsv — the platforms just shown to the user, one per line, in the order they were shown:
   post URL <TAB> post title <TAB> date of the post (YYYY-MM-DD, may be empty) <TAB> buyer query (may be empty)
   <TAB> forum folder (only when the forum sits inside a shop or company site, e.g. /community/)
+  <TAB> software (XenForo, MyBB… as read from the page; empty = told by the post's address when it can be)
 Give the address the post opens at: some networks move a thread to a sister domain.
 
 Two answers for every row:
@@ -38,6 +39,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "platform-analyzer", "scripts"))
 import platformscan as ps  # noqa: E402
 import platformpulse as pp  # noqa: E402
+import enginescan as es  # noqa: E402
 rc = ps.rc
 
 FRESH_DAYS = 7
@@ -55,13 +57,14 @@ def read_found(path):
         for ln in f:
             if not ln.strip() or ln.startswith("#"):
                 continue
-            c = [x.strip() for x in ln.rstrip("\n").split("\t")] + [""] * 4
+            c = [x.strip() for x in ln.rstrip("\n").split("\t")] + [""] * 5
             if not c[0].startswith("http"):
-                sys.exit(f"Not a post URL: {c[0]!r} (line format: URL<TAB>title<TAB>date<TAB>query<TAB>folder)")
+                sys.exit(f"Not a post URL: {c[0]!r} (line format: URL<TAB>title<TAB>date<TAB>query<TAB>folder<TAB>software)")
             if c[2] and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c[2]):
                 sys.exit(f"Not a date: {c[2]!r} (use YYYY-MM-DD or leave it empty)")
             folder = "/" + c[4].strip("/") + "/" if c[4].strip("/") else ""
             rows.append({"n": len(rows) + 1, "url": c[0], "title": c[1], "posted": c[2], "query": c[3], "folder": folder,
+                         "software": c[5] or es.by_address(c[0]) or "not recognised",
                          "host": ps.host_of(c[0]),
                          "key": ps._key(re.sub(r"/(post-\d+|page-\d+|latest|unread)/?$", "", c[0].split("#")[0]))})
     if not rows:
@@ -225,10 +228,10 @@ def site_rating(table, row, country):
 
 
 def table_out(rows, table, country):
-    print("| # | Site | Post | In Google | Google top 20 |\n|---|---|---|---|---|")
+    print("| # | Site | Software | Post | In Google | Google top 20 |\n|---|---|---|---|---|---|")
     for r in rows:
         s = table.get((r["key"], country), {})
-        print(f"| {r['n']} | {r['host']} | {r['url']} | {badge_index(s)} | {badge_rating(site_rating(table, r, country), r)} |")
+        print(f"| {r['n']} | {r['host']} | {r['software']} | {r['url']} | {badge_index(s)} | {badge_rating(site_rating(table, r, country), r)} |")
 
 
 def run(a, today=None, serp=None, rating=None):
@@ -360,6 +363,7 @@ def self_test():
         return t, buf.getvalue()
     t, text = go(status=True)
     assert text.count("⚪ not checked") == 8 and not asked, text           # never an empty cell, never a request
+    assert [x.split(" | ")[2] for x in text.splitlines()[2:]] == ["XenForo", "MyBB", "not recognised", "XenForo"], text      # №150
     t, text = go(dry_run=True)
     assert not asked and "4 posts in Google, 3 sites' top 20" in text and "$0.11" in text, text
     t, text = go()
