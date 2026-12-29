@@ -28,6 +28,7 @@ sys.path.insert(0, HERE)
 FILES = [
     ("parasite-seo-progress.csv", "Work journal: pages, checks, audits, traffic, imports"),
     ("parasite-seo-sales.csv", "Sales and conversions (manual and imported)"),
+    ("parasite-seo-expenses.csv", "Costs: what you spent, by date and category"),
     ("parasite-seo-platforms.csv", "Your personal platform base"),
     ("parasite-seo-links.csv", "Your affiliate links and products"),
     ("parasite-seo-keywords.csv", "Keywords your pages rank for"),

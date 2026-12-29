@@ -2,6 +2,18 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.101.0 — 2026-12-29
+
+**📅 My month: what you did and what it brought, on one page.** Say *"my month"* and PARASITER builds a private page: articles and what is in Google, platforms, searches, checks, finished tasks, commission, costs and profit, next to the month before. At the bottom, a list for the next month. Download it as a PDF.
+
+**💸 Costs and real profit.** Tell it what you spend in plain words: *"I spent $15 on DataForSEO"*, *"Claude is $20 a month"*. Commission minus costs is your profit. No sales report or no costs logged? It says "unknown" and doesn't invent a number.
+
+**Telegram and email (Pro, Insider).** On the 1st the bot reminds you. When your page is ready, a short summary comes to your Telegram and email: only counts, like "12 pages published, 9 in Google", and the link to your page. Money never leaves your Claude: our server refuses anything but whole-number counts and doesn't store the link. Turn it off with /month off.
+
+**Free:** your month for the 10-page journal, without sales, costs, profit and the summary.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.100.0 — 2026-12-29
 
 **📊 Your reports as a beautiful page.** Tap **📊 Visualization** under a report and it opens as a page: the main finding on top, key figures, charts, tables with search and filters. The numbers are the same as in the chat. What is not known is written as "unknown", never as zero.

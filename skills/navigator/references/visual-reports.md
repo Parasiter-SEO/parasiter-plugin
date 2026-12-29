@@ -13,7 +13,7 @@ One button per reply, not one per table. No button under a short answer, an erro
 
 ## Plans
 - **Pro / Insider:** every report the user's plan includes.
-- **Free key:** the journal (its 10 pages). Under other Free results the button reads "📊 Visualization 🔒 Pro" at most once in a session, as part of the "On Pro / Insider" block.
+- **Free key:** the journal (its 10 pages) and "my month" for it, without money. Under other Free results the button reads "📊 Visualization 🔒 Pro" at most once in a session, as part of the "On Pro / Insider" block.
 
 ## Making the page
 **Journal, platforms, sales: from the files, by script** (run in the user's PARASITER folder):
@@ -21,6 +21,8 @@ One button per reply, not one per table. No button under a short answer, an erro
 python3 ../../work-log/scripts/reportpage.py parasite-seo-progress.csv --report journal|platforms|sales --lang ru
 ```
 It writes `parasiter-journal.html` + `.pdf` (`-platforms`, `-sales`). Filters as in the report: `--platform`, `--topic`, `--priority high`.
+
+**My month (№149):** `python3 ../../work-log/scripts/monthreport.py build parasite-seo-progress.csv --month 2026-12 --lang ru`, one page per month (`work-log` Mode 15).
 
 **Every other report: a JSON spec of what the chat report says** (format in the header of `visual_report.py`), then
 `python3 ../../client-reports/scripts/visual_report.py <name>.json --out parasiter-<report>`. The spec goes to `.parasiter-tmp/`.
@@ -57,4 +59,4 @@ It writes `parasiter-journal.html` + `.pdf` (`-platforms`, `-sales`). Filters as
 The page is the user's own and holds everything, their **Web 2.0** platforms too. Say once, when the script prints `Private:` or the report has such rows: "Your private platforms are on this page. To show it to someone, say **version to share**."
 - **"version to share" / "версия для показа"** → `reportpage.py … --share`, or `visual_report.py … --share` with `"private": true` on the rows and `"private_words"` filled with the names and domains of the `web2` platforms. The script stops if a chart or text still names one: build it without them.
 - It is a **separate** page and PDF (`…-share`, its own artifact and link), never an update of the private one. The user shares it themselves.
-- Nothing of a report goes to the PARASITER server.
+- Nothing of a report goes to the PARASITER server. The one exception is "my month" with the user's yes: whole-number counts and the link of the private page, for their own Telegram and email.
