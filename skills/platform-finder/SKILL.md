@@ -65,7 +65,7 @@ The user must always know what to type next. End every reply with a short number
 
 Options that usually fit after this part (adapt to the user's products and words):
 - After a candidate list, option 1 is always the choice itself: "1, 3" — take these platforms (see Step 5)
-- "verify the top 5 in Google" — after a free discovery: index + position for the most promising few, ≈N searches (№90)
+- "🔍 Check in Google" — the buttons of №144 under every list: index and top 20 of one platform or the whole list
 - "show general platforms" — after a niche result: the general list (any niche), apart (№89)
 - "find new <category>" — a pattern search in another category (e.g. "find new flipbooks")
 - "analyze <platform>" — score one before posting
@@ -133,7 +133,7 @@ Details:
 **Two lists, never mixed: found vs verified — RULE (№90).** Between free discovery and a full paid SERP scan sits a cheap step: **targeted verification**. After any free discovery (Lite search, `platform-scout`, pattern method A, Free scan), the hosted results are ranked and only the **top few most promising — default 5 (3–5), the user can change it ("verify 3", "verify 8")** — get a Google check on the user's own SerpApi / DataForSEO: indexed? (`site:<url>`) and the position for the target query.
 - Write the hosted results to `candidates.tsv` (`URL<TAB>target query<TAB>product<TAB>type<TAB>status`, the agent returns this list) and run `platformscan.py --verify candidates.tsv --top 5 --dry-run` through `serpapi_run` (SerpApi first while it has searches left) or `dataforseo_run`. **Show the cost before running:** "Verify the top 5 in Google? ≈ N searches (SerpApi, <left> left this month)" or "≈ $X (DataForSEO)". Run without `--dry-run` only after a yes. No account connected → the connect line from 2a; the lists stay "found in web search".
 - The result keeps **two separate blocks**, both made only of platforms that passed the gate (№115): **"Verified in Google"** (index ✓ / not in index, `#N for "<query>"` / not in top N, with the date) and **"Passed the page check — Google position not checked"** (labelled exactly so). A page from the second block is never called indexed, ranking or "in Google". Pages that did not pass the gate are not in either block — only in the count line.
-- Offer it in the Next steps after every free discovery: *"verify the top 5 in Google — ≈N searches"*. A full paid scan (Step 3) stays for many products at once.
+- The buttons of №144 check the platforms on the screen. This `--verify` run stays for picking a few out of a long raw list before the gate. A full paid scan (Step 3) stays for many products at once.
 
 **Blocked hosts are not dropped — RULE (№91).** When a host blocks automatic fetches (403 / 429 / captcha / timeout), `platformscan.py` (scan, `--check-urls`, `--verify`) looks for free evidence elsewhere: the RSS / Atom feed → the sitemap → the platform's public API (Discourse, Flarum, Reddit, WordPress). Found → the page is BY HAND under the gate (№115): it is not shown as a platform, only counted as "could not open — evidence from <source> (date)" and offered for a by-hand check; the API says the topic does not exist → removed. Google's cache no longer exists — the indexed snippet comes from targeted verification (`site:`), so a blocked page is a good pick for it. Without a shell, do the same by hand in that order. Only when nothing is found anywhere: "could not verify — open by hand".
 
@@ -279,9 +279,9 @@ D. Everything — A, then B on the searches left, then C only for what is still 
 **5. Output** — one row per platform, the user should be able to act from the row without searching:
 ```
 New platforms · [category] · [niche, language] · checked [date] · by Rumer's pattern · links opened [date]
-| # | Platform | Class | Discovery | Home | Sign-up | Live example (only if it opens) | Thread availability | Indexing eligibility | Evidence | Policy | History | Software | Topic · language | Last real post · Activity (forums, №95) | Affiliates (newest post / clean) | Wave | Indexing | Filters | Verdict |
+| # | Platform | Class | Discovery | Home | Sign-up | Live example (only if it opens) | Thread availability | Indexing eligibility | Evidence | Policy | History | Software | Topic · language | Last real post · Activity (forums, №95) | Affiliates (newest post / clean) | Wave | In Google | Google top 20 | Filters | Verdict |
 ```
-The Software cell names the forum or community software when it is ready-made, with 🔎 Find Similar Software under the table as buttons (№143).
+The Software cell names the forum or community software when it is ready-made, with 🔎 Find Similar Software under the table as buttons (№143). In Google and Google top 20 are the two statuses of №144, "⚪ not checked" until someone checks them, with the 🔍 buttons under the table.
 Home and Sign-up are clickable links in every row (№84: full `https://` URLs in `[text](url)` form, never a bare domain). The "Live example" cell is a link only for a post that opened; otherwise "none live" or "clean — no posts yet". Under the table no list of example links that were not checked.
 Order: follow with a live wave → clean → fading ("check"). Closed ones only as a count line. Same exclusions and the local private filter as in every step; the author's private platforms are never named. ★ up to 3 with the reason; the user chooses by numbers and the choice is saved as in Step 5 (state `testing`). Never register or post for the user.
 
@@ -298,6 +298,39 @@ Order: follow with a live wave → clean → fading ("check"). Closed ones only 
 **6. Nothing is sent.** The finds stay with the user: the ones they pick go into their own base (Step 5), the rest stay in this chat. A category whose search found nothing: say that the built-in search showed nothing and offer method B — SerpApi first while it has free searches ("footprint search in Google with your SerpApi — ≈N searches, <left> left this month"), then DataForSEO ("about $X") — instead of calling the category empty.
 
 Free key or no key: `patterns_get` answers `paid_plan_only` — the locked card (№56 §2): "🔒 New platforms by Rumer's patterns — Pro: 30 categories, where affiliates post now and clean platforms with no competitors; Insider gets them the same day they are found: https://parasiter.affiliatecredo.com/?utm_source=plugin&utm_medium=upgrade&utm_campaign=platform-finder#pricing", then what Free has (the base snapshot, one scan). Profile says Pro or Insider but `account_info` shows no key or Free → the navigator's "key isn't connected" warning at the top (№44), never a quiet Free run.
+
+## Check in Google — built into every result (Pro / Insider, №144)
+
+From Rumer: people see new forums and posts and want to know two more things: **is this in the index, and is it in the rankings?** A post that opens is not yet a post Google shows. So every list says it, and one tap checks it.
+
+**The two statuses are in every row, always — RULE.** Every list of found platforms (live scan, pattern search, Find Similar Software, Top-10, a breakdown) carries two columns, or two short facts in the list form:
+- **In Google** — `✅ in Google (date)` · `❌ not seen in Google (date)` · `⏳ too early, check tomorrow` · `⚪ not checked`.
+- **Google top 20** — what the site holds: `N queries, M in the top 10 · best #P "query" (date)` · `nothing in the top 20 (date)` · `⚪ not checked`.
+Before a check both read **⚪ not checked**, in those words. Never leave them empty, and never let "live" or "no noindex" stand in for "in Google": INDEXABLE only means nothing forbids it. A position a scan already read from Google counts as checked, with its date. Build them for free: write the list you show to `.parasiter-tmp/found.tsv` (`post URL<TAB>title<TAB>post date<TAB>buyer query<TAB>forum folder`, the same order and numbers as on the screen, the address the post really opens at) and run `python3 scripts/googlecheck.py status .parasiter-tmp/found.tsv --out google-checks.csv`.
+
+**Buttons, not a phrase.** Right under the list, the same three ways as Find Similar Software:
+1. a tool that draws buttons → first **"🔍 Check the whole list in Google · <cost>"**, then one per row "🔍 <platform>". They send `Check in Google: whole list` / `Check in Google: <platform>`;
+2. else `AskUserQuestion` after the list. One question "What next?" holds both functions, 4 options at most: "🔍 Check the whole list in Google · <cost>", "🔍 Check only <the strongest platform> · <cost>", "🔎 Find Similar Software — <platform> (<software>)", "Choose platforms by number";
+3. else codes in the row, **G1, G2 …**, and one line under the list: "Reply G3 to check one in Google, G for the whole list · <cost>".
+Any wording works too ("is #3 indexed?", "проверь рейтинг", "check them all").
+
+**The cost is on the button.** It comes from `googlecheck.py … --dry-run` before the buttons are shown, so the tap is the yes: no second question. If the real figure is higher than the one on the button, stop and ask. For a phrase without a button, say the cost and wait for a yes.
+- **SerpApi first** while it has searches left (№51): 1 search per post for the index, and up to 2 more for the position of the post when the row has a buyer query. SerpApi can't list what a site ranks for: say so in one line and offer the site's top 20 on DataForSEO.
+- **DataForSEO:** about $0.01 per post for the index and about $0.02 per site for its top 20, so a list of 15 is about $0.50.
+- Rows checked in the last 7 days are taken from `google-checks.csv` and cost nothing.
+- Neither account connected → the statuses stay ⚪, the buttons are replaced by the connect line from 2a, and the free way is one line: search `site:<domain> <title>` in Google.
+
+**Run:** `serpapi_run` or `dataforseo_run`, script `googlecheck`, args `["<path>/found.tsv", "--country", "us", "--out", "google-checks.csv"]`; one row: add `"--only", "3"`; index only: `"--index-only"`. `google-checks.csv` lies next to the journal and stays with the user. Claude directory edition: the hosted server's live search (`site:<domain> <title words>`) and ranked-keywords tool, one row at a time, and the same badges.
+
+**Read the answer honestly:**
+- **"Not seen in Google" is not a proof** that the page is missing: a site: search can miss a page. Recheck in 3–7 days before you call a platform dead. The site's other pages came up, but this post didn't → "posts may index slowly here". No page of the site came up → the strongest warning: no ★.
+- **Post younger than a day** → "too early", never a minus.
+- **A failed search** (the provider didn't answer) leaves the row ⚪ not checked. It is never read as "not in Google".
+- **Promo and own topics apart (as in №143).** The script lists the site's pages in the top 20. Read their titles and say in one line which are promo or off-topic posts and which are the site's own topics. Own topics show that Google trusts the site; they never prove that a review will rank. Only own topics → "indexes, no promo in the top yet: a test, not a proven platform".
+- Labs positions are a snapshot: give the date.
+- After the check show the same list again in the same order and with the same numbers, statuses filled in, and in 1–3 lines what changed: who gets ★ now, who loses it. Evidence (№70) and Top 20? (№65) take their values from here.
+
+Free or no key: the row shows "🔒 Check in Google" once, on the best row, and the locked card (№56 §2) on a tap. The status still reads "⚪ not checked".
 
 ## Find Similar Software — built into every result (Pro / Insider, №143)
 
@@ -426,7 +459,7 @@ If the user has all three, skip this block. One short line per item; no pressure
 Platform candidates · [niche] · [country] · checked [date]
 Found N · NEW n · existing with new evidence m · repeated k · live M · removed K · skipped by stop / black list L
 Free
-| # | Post (live example) | Product | Pos. | Top 20? | Platform | Class | Discovery | Evidence | Policy | History | Type | Free/Paid | Score | Indexing | Moderation | Pros / risks | Sign-up | Similar |
+| # | Post (live example) | Product | Pos. | Top 20? | Platform | Class | Discovery | Evidence | Policy | History | Type | Free/Paid | Score | In Google | Google top 20 | Moderation | Pros / risks | Sign-up | Similar |
 Paid
 | # | Post | Product | Pos. | Platform | Type | Price / how to buy (if known) | Sign-up / contact |
 Already in your base: [platforms from the user's base that fit, with their state and priority]
@@ -435,13 +468,15 @@ Already in your base: [platforms from the user's base that fit, with their state
 - **Top 20?** = the ranking proof above; forums and communities without proof read "worth a test (forum)".
 - **Discovery / Evidence / Policy / History** = RULE №70 above. Found N line becomes "Found N · NEW n · existing with new evidence m · repeated k · live M · removed K · skipped L"; history conflicts are listed under the tables.
 - **Weekly base check (№127):** a base platform's `weekly_check` goes on its card in one line with the date: ranks (№ and query) · works · no live proof · problem. Platforms with `state: check` go last, marked "⚠️ open by hand first", never as the top recommendation.
-- **Score** = the `platform-analyzer` score 0–100 if there is one (server or the user's base), otherwise "not checked". Indexing speed and moderation from the server, the analyzer or the quick check; "unknown" when not checked. Pros / risks in a few words each.
+- **Score** = the `platform-analyzer` score 0–100 if there is one (server or the user's base), otherwise "not checked". Moderation from the server, the analyzer or the quick check; "unknown" when not checked. Pros / risks in a few words each.
 - **Sign-up** = the checked sign-up link as a clickable link `[<domain>/register](<URL>)` (№84), or "sign-up link not found" + the home page as a link; an unchecked standard path is a link marked "(not checked)".
 - **Post** = a live, filtered example as a clickable link `[<product / title>, <date>](<URL>)` (№84); if none is left after the filter: "example: find your own with \"[product] review\"".
 - **Wide table (№84):** when the links do not fit, show the same candidates as a numbered list — `1. ★ <Platform> · <class> · <type>` / `Post: [<product>, <date>](<URL>)` / `Sign-up: [<domain>/register](<URL>)` / `<evidence> · <policy> · risk: …` — instead of the table.
 - You may star recommended ones: "★ I'd start with #1 and #3 — [why, one line each]". A star is advice, not a decision; never drop the others or pick for the user, even when a goal says how many platforms are needed this week ("your goal this week: 2 platforms — pick any 2").
 - Paid ones only with what is known about the price; never guess a price.
 - **Few candidates** (fewer than 5): say exactly how many were found and why (for example: the author's base is still empty on your plan, no DataForSEO key, the niche is narrow) and how to get more — a live DataForSEO scan with more products, the feed (on Pro new platforms arrive ~7 days after the author adds them, on Insider the same day), other probes (`--suffix reviews`, `complaints`). Never narrow the list silently.
+
+**In Google / Google top 20 (№144)** = the two statuses of "Check in Google", never empty; the 🔍 buttons go under the list, before the 🔎 ones.
 
 **Similar (№143)** = 🔎 Find Similar Software · <software> for every row on ready-made software, "—" for the rest; the buttons go right under the list.
 

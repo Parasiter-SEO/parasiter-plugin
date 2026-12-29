@@ -118,6 +118,17 @@ Any wording works, in any language: "ищем сейчас платформы co
 
 **How to find platforms with no competitors (Pro / Insider).** Say "find new platforms" (or a category: "find flipbooks", "find job sites"). Pick a group, then a category (✓ = checked by Rumer's live run), give your niche and language — or skip. You get two kinds of platforms: where affiliates already post (with the date of the newest post: live, fading or closed) and clean ones with open sign-up and no affiliate posts yet, with a test plan. Pick by numbers; they go to your platforms as "testing". Nothing the search finds is sent anywhere: the finds stay in your own folder. Every find gets a "Top 20?" mark — whether its pages already sit in Google's top 20 for commercial queries — and forums and communities are marked as worth a test even without that proof.
 
+## Check in Google
+You found platforms. Are the posts there in Google, and does the site rank? Pro / Insider:
+1. Every platform in a list shows two statuses: **In Google** and **Google top 20**. Until you check them they say **⚪ not checked**: a post that opens is not yet a post Google shows.
+2. Under the list, tap **🔍 Check the whole list in Google** or the button of one platform. The cost is on the button. Where your app shows no buttons, reply G3 for platform 3 or G for the whole list.
+3. The list comes back with the answers: ✅ in Google, ❌ not seen in Google, or ⏳ too early for a post younger than a day; and how many queries the site holds in the top 20, with the best one.
+4. The site's own topics and promo posts in the top 20 are shown apart. Own topics show that Google trusts the site, not that your review will rank.
+
+**What it costs.** It runs on your own account. SerpApi: 1 search per post, up to 3 when the position of the post is checked too; SerpApi can't show a site's top 20. DataForSEO: about $0.01 per post and $0.02 per site, so 15 platforms cost about $0.50. What you checked in the last 7 days is free.
+
+"Not seen in Google" is not a proof that the page is missing: check again in a few days. If a search fails, the status stays "not checked". The results stay on your computer.
+
 ## Find Similar Software
 Many good platforms run on ready-made forum or community software. When one works, its twins often work too. Pro / Insider:
 1. Search for platforms as usual. Next to every platform on ready-made software you see **🔎 Find Similar Software**. Tap it; there is nothing to type. Where your app shows no buttons, reply with the code from the row (S1, S2…). A custom-built site has no button.
@@ -135,7 +146,7 @@ Every platform in Rumer's base has niche tags: **finance · health / supplements
 **Platform rules, three fields.** Every platform shows its own rules for **affiliate links**, **reviews** and **restricted content** (finance, gambling, health claims…) — allowed, limited, forbidden or UNKNOWN — with the official rules link and the date they were read. Rules read more than 60 days ago are marked "recheck".
 
 ## Verify the best finds in Google (cheap)
-A free search finds pages in web search, but that is not proof they are in Google. After a free discovery say **"verify the top 5 in Google"** (or "verify 3"): PARASITER ranks what it found, picks only the most promising few and checks just those on your own SerpApi or DataForSEO — is the page indexed (site: check) and where it ranks for its target query. You see the cost first ("≈ 8 searches"); nothing runs without your yes. The result has two lists that never mix: **Verified in Google** and **Found in web search — not verified in Google**. Much cheaper than a full paid scan; the full scan stays for many products at once.
+For the platforms on your screen use the 🔍 button (see "Check in Google"). For a long raw list from a free search there is a cheaper way to pick the best: say **"verify the top 5 in Google"** (or "verify 3"): PARASITER ranks what it found, picks only the most promising few and checks just those on your own SerpApi or DataForSEO — is the page indexed (site: check) and where it ranks for its target query. You see the cost first ("≈ 8 searches"); nothing runs without your yes. The result has two lists that never mix: **Verified in Google** and **Found in web search — not verified in Google**. Much cheaper than a full paid scan; the full scan stays for many products at once.
 
 ## A site blocks the check
 Some sites refuse automatic checks (403, captcha). PARASITER doesn't drop such a page: it looks for it in the site's RSS feed, its sitemap and its public API (Discourse, Flarum, Reddit, WordPress) and marks it **"blocked — evidence from <source>"**, with the date found there. Whether it is indexed stays open — verify it in Google (see above) or open it by hand. If the API says the topic is gone, it is marked removed. Only when nothing is found anywhere you see "could not verify — open by hand".

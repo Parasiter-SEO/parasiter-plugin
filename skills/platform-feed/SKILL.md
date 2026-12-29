@@ -98,5 +98,6 @@ Plan shapes what comes back: Pro sees new platforms ~7 days after they are found
 - Everything is a snapshot with a date; platforms change fast — recheck before posting.
 - No income claims from the analysis or ideas.
 - **Find Similar Software (№143).** In every platform list here (Top-10, new platforms) a platform on ready-made forum or community software gets the 🔎 Find Similar Software button, by the rule of the same name in `../platform-finder/SKILL.md`; a tap hands over to platform-finder.
+- **Check in Google (№144).** Every platform list here shows the two statuses (In Google · Google top 20, "⚪ not checked" until checked) and the 🔍 buttons, by the rule of the same name in `../platform-finder/SKILL.md`. A position the server gives counts as checked, with its date.
 - **Trend claims carry their evidence (№114).** When you pass on the weekly analysis, news or the Top-10, every general platform or market claim keeps its source, date and a sample — what the analysis or news gives (the GIR week, a SERP check with query and date, example pages, an official announcement link). A claim that comes without one is shown as "Rumer's observation" with the date of the analysis, never restated as a measured fact. Don't add trend claims of your own without the same evidence.
 - Never ask for the user's Telegram password, phone or code — only the bot link.

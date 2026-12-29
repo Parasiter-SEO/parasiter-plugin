@@ -79,6 +79,7 @@ Use web search / fetch where available; otherwise give the user each check as a 
 12. **Niches that rank best (№126)** — what actually sits in the top 10 from this platform, grouped by niche, next to what people mostly post there: often not the same. With the user's DataForSEO: `dataforseo_run`, script `platformpulse`, args `["niches", "<host>", "--dry-run"]`, show the cost (about $0.03), run after their yes; in the Claude directory edition use the hosted DataForSEO ranked-keywords tool for the same host. Without it: 5–8 buyer queries from different niches in the free search, marked "small sample". Never name a niche as ranking without a page and its position.
 
 13. **Software (№143)** — ready-made forum or community software or custom-built (`../platform-finder/scripts/enginescan.py identify <URL>`, free). Ready-made → name it and put the 🔎 Find Similar Software button under the verdict (rule in `../platform-finder/SKILL.md`).
+14. **In Google (№144)** — the example post's index status and what the platform holds in the top 20, by "Check in Google" in `../platform-finder/SKILL.md`: "⚪ not checked" until checked, with the 🔍 button under the verdict. Check 12 already gives the top 20: don't pay for it twice.
 
 Checks 11 and 12 are in **every** breakdown. They explain the verdict and the topic choice; they do not change the score.
 

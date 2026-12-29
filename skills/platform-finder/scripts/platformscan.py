@@ -496,15 +496,31 @@ XML_DATE = re.compile(r"<(pubDate|updated|published|dc:date|lastBuildDate|lastmo
 
 
 def _key(u):
-    """Compare-key of a page URL: no scheme, www, query, fragment or trailing slash."""
-    u = re.sub(r"^https?://(www\.|m\.)?", "", (u or "").strip().lower()).split("#")[0].split("?")[0]
-    return u.rstrip("/")
+    """Compare-key of a page URL: no scheme, www, query, fragment or trailing slash. №144: on MyBB, vBulletin and phpBB
+    the thread is in the query (showthread.php?tid=12), so its number stays: otherwise the whole forum is one page."""
+    u = re.sub(r"^https?://(www\.|m\.)?", "", (u or "").strip().lower()).split("#")[0]
+    path, _, query = u.partition("?")
+    path = path.rstrip("/").replace("/printthread.php", "/showthread.php")
+    if path.endswith(".php"):
+        q = urllib.parse.parse_qs(query)
+        num = next((q[k][0] for k in ("tid", "t", "topic", "threadid") if q.get(k)), "")
+        m = re.match(r"(\d+)", num or (query if path.endswith("/showthread.php") else ""))
+        if m:
+            return f"{path}?t={m.group(1)}"
+    return path
+
+
+# What may follow a thread's address and still be the same thread: a post, a page, "latest".
+SAME_THREAD = re.compile(r"(\d+|post-?\d+|page-?\d+|latest|unread|amp)(/(page-?)?\d+)?")
 
 
 def same_page(a, b):
-    """The feed / sitemap entry is this page (or one of its posts: /t/slug/12 and /t/slug/12/4)."""
-    ka, kb = _key(a), _key(b)
-    return bool(ka) and (ka == kb or kb.startswith(ka + "/") or ka.startswith(kb + "/")) and ka.count("/") >= 1 and kb.count("/") >= 1
+    """The feed / sitemap / search entry is this page (or one of its posts: /t/slug/12 and /t/slug/12/4). A folder above
+    the page (/community and /community/threads/slug.5) is another page (№144)."""
+    ka, kb = sorted((_key(a), _key(b)), key=len)
+    if "/" not in ka:
+        return False
+    return ka == kb or (kb.startswith(ka + "/") and bool(SAME_THREAD.fullmatch(kb[len(ka) + 1:])))
 
 
 def _date(s):
@@ -968,9 +984,9 @@ def run_search(a, products):
               f"SerpApi: {len(queries) * per} searches from your monthly quota")
     else:
         loc = rc.COUNTRIES.get(a.country.lower()) or sys.exit("Unknown --country: " + ", ".join(sorted(rc.COUNTRIES)))
-        price = (0.002 if a.live else 0.0006) * max(1, a.depth / 10)
+        usd = sum(rc.serp_price(q, a.depth, a.live) for q in queries)
         print(f"Platform scan · google {a.country} · top {a.depth} · {len(queries)} queries "
-              f"({probe}) · PAID: about ${len(queries) * price:.2f} from your DataForSEO balance")
+              f"({probe}) · PAID: about ${usd:.3f} from your DataForSEO balance")
     if a.dry_run:
         for q in list(queries)[:20]:
             print("  ·", q)
@@ -1400,7 +1416,7 @@ def verify_cost(chosen, provider, depth=10):
     idx = len(chosen)
     queries = {c["query"].lower() for c in chosen if c.get("query")}
     searches = idx + len(queries) * per
-    usd = idx * 0.002 + len(queries) * 0.002 * per          # DataForSEO live endpoint
+    usd = idx * rc.serp_price("site:x", 10, True) + len(queries) * rc.serp_price("x", depth, True)
     return {"index": idx, "positions": len(queries), "searches": searches, "usd": round(usd, 3),
             "label": (f"~{searches} SerpApi searches ({idx} index + {len(queries)} position" + (f" × {per}" if per > 1 else "") + ")")
             if provider == "serpapi" else f"~${usd:.3f} DataForSEO ({idx} index + {len(queries)} position checks, live)"}
@@ -1463,19 +1479,45 @@ def _provider_search(a):
         sys.exit(rc.NO_CREDS)
     loc = rc.COUNTRIES.get(a.country.lower()) or sys.exit("Unknown --country: " + ", ".join(sorted(rc.COUNTRIES)))
 
-    def search(q, depth):
-        d = rc.call("POST", "/live/advanced", login, password,
-                    [{"keyword": q, "location_code": loc, "language_code": a.language, "depth": depth, "device": a.device}])
-        out = []
-        for t in d.get("tasks") or []:
-            for res in t.get("result") or []:
-                for it in res.get("items") or []:
-                    if it.get("type") == "organic" and it.get("url"):
-                        out.append({"position": it.get("rank_group") or it.get("rank_absolute"), "url": it["url"],
-                                    "title": it.get("title") or "", "snippet": it.get("description") or "",
-                                    "date": (it.get("timestamp") or "")[:10]})
-        return out
-    return search
+    return lambda q, depth: dfs_search(q, depth, login, password, loc, a)
+
+
+class SearchFailed(SystemExit):
+    """The search gave no answer: that is not "not in Google"."""
+
+
+def dfs_task(path, login, password, body, base=None, tries=3):
+    """First task of a live request. 40102 = Google has no results: a real answer. Any other task error (40101, 5xxxx:
+    the search engine did not answer) is retried, then raised, never read as an empty result."""
+    for i in range(tries):
+        t = (rc.call("POST", path, login, password, body, base=base).get("tasks") or [{}])[0]
+        if t.get("status_code") in (None, 20000, 40102):
+            return t
+        if i < tries - 1:
+            time.sleep(2 + 3 * i)
+    raise SearchFailed(f"DataForSEO gave no answer ({t.get('status_code')}: {t.get('status_message')}): try again later")
+
+
+def real_urls(hits):
+    """Google's redirect links don't tell whose pages these are: that is no answer, not "not in Google"."""
+    if hits and all("google.com/goto" in (h.get("url") or "") for h in hits):
+        raise SearchFailed("Google gave redirect links instead of page addresses")
+    return hits
+
+
+def dfs_search(q, depth, login, password, loc, a):
+    """One live DataForSEO search → [{position, url, title, snippet, date}] organic."""
+    t = dfs_task("/live/advanced", login, password,
+                 [{"keyword": q, "location_code": loc, "language_code": a.language, "depth": depth, "device": a.device}])
+    out = []
+    if t:
+        for res in t.get("result") or []:
+            for it in res.get("items") or []:
+                if it.get("type") == "organic" and it.get("url"):
+                    out.append({"position": it.get("rank_group") or it.get("rank_absolute"), "url": it["url"],
+                                "title": it.get("title") or "", "snippet": it.get("description") or "",
+                                "date": (it.get("timestamp") or "")[:10]})
+    return real_urls(out)
 
 
 def verify_cli(a):
