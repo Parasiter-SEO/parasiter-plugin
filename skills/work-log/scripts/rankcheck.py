@@ -22,6 +22,7 @@ import argparse
 import base64
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -71,14 +72,33 @@ def call(method, path, login, password, body=None, base=None, tries=8):
     return data
 
 
+def with_real_urls(url, body):
+    """Since August 2026 Google wraps results in google.com/goto links. The queue unwraps them by itself, a live request
+    only when asked: without this no page of the user is ever recognised in a live answer (№144)."""
+    if "/google/organic/live/" not in url or not isinstance(body, list):
+        return body
+    return [{"resolve_goto_urls": True, **item} for item in body]
+
+
+OPERATORS = re.compile(r"\b(site|inurl|intitle|intext|filetype|allinurl|allintitle|allintext|inanchor|allinanchor|link|define|id|info):", re.I)
+
+
+def serp_price(query, depth=10, live=False):
+    """One DataForSEO Google search in dollars: pages × 5 per search operator, plus one page for the repair of altered
+    results that DataForSEO runs by default. Prices checked 2026-12-29."""
+    base = 0.002 if live else 0.0006
+    return base * (max(1, math.ceil(depth / 10)) * 5 ** len(OPERATORS.findall(query)) + 1)
+
+
 def _call(method, path, login, password, body=None, base=None):
+    body = with_real_urls((base or API) + path, body)
     req = urllib.request.Request((base or API) + path, method=method,
                                  data=json.dumps(body).encode() if body is not None else None)
     tok = base64.b64encode(f"{login}:{password}".encode()).decode()
     req.add_header("Authorization", "Basic " + tok)
     req.add_header("Content-Type", "application/json")
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=280 if "/live/" in path else 120) as r:
             data = json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         try:
@@ -87,6 +107,8 @@ def _call(method, path, login, password, body=None, base=None):
             sys.exit(f"DataForSEO HTTP {e.code}: {e.reason}")
     except urllib.error.URLError as e:
         sys.exit(f"Can't reach api.dataforseo.com ({e.reason}). Allow the domain in your assistant's network settings.")
+    except TimeoutError:
+        sys.exit("DataForSEO did not answer in time: try again in a few minutes.")
     return data
 
 
@@ -281,11 +303,13 @@ def main():
         return report(a, today, pages, queries, by_q, results, feats, bing)
     # DataForSEO bills per 10 results: top 100 = 10 pages of results
     price = (0.002 if a.live else 0.0006) * max(1, a.depth / 10)
+    def total(depth):
+        return len(queries) * price if bing else sum(serp_price(q, depth, a.live) for q in queries)
     api = API.replace("/google/", f"/{a.engine}/")
     globals()["API"] = api          # call() defaults to API
     print(f"Position check · {a.engine} {a.country} · top {a.depth} · {len(queries)} queries for "
-          f"{sum(len(by_q[q]) for q in queries)} pages · about ${len(queries) * price:.2f}"
-          + ("" if a.collect else f" (top 10 only: --depth 10, about ${len(queries) * price / max(1, a.depth / 10):.2f})"))
+          f"{sum(len(by_q[q]) for q in queries)} pages · about ${total(a.depth):.3f}"
+          + ("" if a.collect else f" (top 10 only: --depth 10, about ${total(10):.3f})"))
     if skipped:
         print(f"- {len(skipped)} pages have no query or named topic: set them with `worklog.py tag --query` first")
     if a.dry_run or (not queries and not a.collect):

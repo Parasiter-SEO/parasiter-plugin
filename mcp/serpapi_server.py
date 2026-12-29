@@ -28,9 +28,10 @@ SCRIPTS = {
     "rankcheck": os.path.join(ROOT, "skills", "work-log", "scripts", "rankcheck.py"),
     "offerscan": os.path.join(ROOT, "skills", "affiliate-finder", "scripts", "offerscan.py"),
     "platformscan": os.path.join(ROOT, "skills", "platform-finder", "scripts", "platformscan.py"),
+    "googlecheck": os.path.join(ROOT, "skills", "platform-finder", "scripts", "googlecheck.py"),
     "forumscan": os.path.join(ROOT, "skills", "content-type-selector", "scripts", "forumscan.py"),
 }
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 MAX_OUT = 60_000
 SIGNUP = "https://serpapi.com/users/sign_up"
 SETUP = ("SerpApi is not set up. Create a free account (" + SIGNUP + ", 250 searches a month), copy your API key "
@@ -114,7 +115,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {}}},
     {"name": "serpapi_run",
      "description": ("Run PARASITER's position check (rankcheck: Google or Bing positions of the user's pages, --engine bing), the offer scan (offerscan: which affiliate products and programs the top pages push) "
-                     "the platform scan (platformscan: platforms where '<product> review' pages rank; with --suffix \"\" the lines are ready footprint queries for the new-platform pattern search; with --verify candidates.tsv --top N the targeted verification of the few most promising pages from free discovery: Google index (site:) + position for the target query, cost shown by --dry-run) or the forum cluster scan (forumscan: the Discussions and forums block and forum threads in the top with their ages, for Rumer's forum cluster method) on the user's own SerpApi account — "
+                     "the platform scan (platformscan: platforms where '<product> review' pages rank; with --suffix \"\" the lines are ready footprint queries for the new-platform pattern search; with --verify candidates.tsv --top N the targeted verification of the few most promising pages from free discovery: Google index (site:) + position for the target query, cost shown by --dry-run), the check of found platforms (googlecheck found.tsv: is the post in Google and its position for the buyer query, one row with --only N or the whole list) or the forum cluster scan (forumscan: the Discussions and forums block and forum threads in the top with their ages, for Rumer's forum cluster method) on the user's own SerpApi account — "
                      "the alternative to dataforseo_run. Uses the user's SerpApi searches (free plan: 250 a month; Google: 1 search per 10 results per query, "
                      "so top 30 = 3 searches per query). Run it with --dry-run first, show how many searches it takes and how many are left (serpapi_status), "
                      "and run for real only after the user says yes. The key comes from the plugin settings; never pass it, or --provider, in args."),

@@ -2,6 +2,22 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.98.0 — 2026-12-29
+
+**🔍 Is it in Google? Does it rank? One tap under your finds.** A post that opens is not yet a post Google shows. Every platform PARASITER finds for you (Pro, Insider) now carries two statuses: **In Google** and **Google top 20**. Until you check them they honestly say **not checked**.
+
+**Check one platform or the whole list.** Tap **🔍 Check the whole list in Google**, or the button of a single platform. The list comes back with the answers: in Google, not seen, or too early for a post younger than a day; how many queries the site holds in the top 20, and which one is best. Promo posts and the site's own topics are told apart, because own topics don't prove that your review will rank.
+
+**What it costs.** It runs on your own SerpApi (1 search per post, up to 3 with its position) or DataForSEO (about $0.01 per post and $0.02 per site, about $0.50 for 15 platforms). The cost is on the button. What you checked in the last 7 days is free, and the results stay on your computer.
+
+**Fixed: live checks on DataForSEO.** Since late August Google hides page addresses behind redirect links, and live answers came back with those links, so your pages could read "not in top" while they ranked. Live checks (positions, platform, forum and offer scans run with "live") now ask for the real addresses. If a live check showed your pages dropping out this autumn, run it again. Ordinary queued checks were not affected.
+
+**Fixed: costs are shown in full.** DataForSEO charges one extra results page per search for repairing altered answers, and more for searches with `site:`. The estimate before a run now includes both. The prices themselves didn't change.
+
+**Fixed.** On forums with addresses like `showthread.php?tid=…` one thread is no longer taken for another. A search that failed is no longer read as "not in Google".
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.97.0 — 2026-12-29
 
 **🔎 Find Similar Software: one working platform leads to more.** Many good forums and communities run on ready-made software. When PARASITER shows you platforms (Pro, Insider), the ones on ready-made software now have a **Find Similar Software** button. Tap it and PARASITER finds other sites on that software and opens each one before you see it. Nothing to type. The new list has the same buttons, so you can keep going.

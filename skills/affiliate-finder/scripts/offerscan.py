@@ -138,9 +138,9 @@ def search(a, queries):
         print(f"Offer scan · google {a.country} · top {a.depth} · {len(queries)} queries · SerpApi: "
               f"{len(queries) * per} searches from your monthly quota")
     else:
-        price = (0.002 if a.live else 0.0006) * max(1, a.depth / 10)
+        usd = sum(rc.serp_price(q, a.depth, a.live) for q in queries)
         print(f"Offer scan · google {a.country} · top {a.depth} · {len(queries)} queries · PAID: about "
-              f"${len(queries) * price:.2f} from your DataForSEO balance")
+              f"${usd:.3f} from your DataForSEO balance")
     if a.dry_run:
         for q in queries:
             print("  ·", q)

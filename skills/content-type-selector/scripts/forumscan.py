@@ -260,9 +260,9 @@ def search(a, queries, today):
               f"SerpApi: {len(queries) * per} searches from your monthly quota")
     else:
         loc = rc.COUNTRIES.get(a.country.lower()) or sys.exit("Unknown --country: " + ", ".join(sorted(rc.COUNTRIES)))
-        price = (0.002 if a.live else 0.0006) * max(1, a.depth / 10)
+        usd = sum(rc.serp_price(q, a.depth, a.live) for q in queries)
         print(f"Forum scan · google {a.country} · top {a.depth} + Discussions and forums · {len(queries)} queries · "
-              f"PAID: about ${len(queries) * price:.3f} from your DataForSEO balance")
+              f"PAID: about ${usd:.3f} from your DataForSEO balance")
     if a.dry_run:
         for q in queries[:30]:
             print("  ·", q)
