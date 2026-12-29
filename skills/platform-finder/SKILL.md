@@ -1,6 +1,6 @@
 ---
 name: platform-finder
-description: Find platforms where a parasite SEO page can be published and rank — forums, communities, Q&A, article and profile platforms, document hosts, flipbooks, podcasts, site builders, event, job and fundraising pages — by niche, language and rules; and search NEW platforms by category with Rumer's patterns (7 groups, 30 categories incl. finance, coupon and gaming hubs) or by the same software as a working platform; classes every find by Rumer's terms — proven, Web 2.0 (your own private find) and Web 3.0 (in the top for everyone, posting route not obvious). Use when the user asks where to publish, "same software as", "same engine", wants new platforms, forums or communities for a niche, "find new platforms", "find forums / flipbooks / job sites / podcasts…", or "platforms with no competitors", "Web 2.0 platforms", "Web 3.0 platforms", "finance / Temu / Roblox platforms" — in any wording or language ("ищем сейчас платформы communities").
+description: Find platforms where a parasite SEO page can be published and rank — forums, communities, Q&A, article and profile platforms, document hosts, flipbooks, podcasts, site builders, event, job and fundraising pages — by niche, language and rules; and search NEW platforms by category with Rumer's patterns (7 groups, 30 categories incl. finance, coupon and gaming hubs) or, by Find Similar Software in the results, other sites on the same software; classes every find by Rumer's terms — proven, Web 2.0 (your own private find) and Web 3.0 (in the top for everyone, posting route not obvious). Use when the user asks where to publish, "Find Similar Software", wants new platforms, forums or communities for a niche, "find new platforms", "find forums / flipbooks / job sites / podcasts…", or "platforms with no competitors", "Web 2.0 platforms", "Web 3.0 platforms", "finance / Temu / Roblox platforms" — in any wording or language ("ищем сейчас платформы communities").
 ---
 
 # Platform Finder
@@ -281,7 +281,7 @@ D. Everything — A, then B on the searches left, then C only for what is still 
 New platforms · [category] · [niche, language] · checked [date] · by Rumer's pattern · links opened [date]
 | # | Platform | Class | Discovery | Home | Sign-up | Live example (only if it opens) | Thread availability | Indexing eligibility | Evidence | Policy | History | Software | Topic · language | Last real post · Activity (forums, №95) | Affiliates (newest post / clean) | Wave | Indexing | Filters | Verdict |
 ```
-The Software cell names the forum or community software when it is ready-made; the Next steps then offer "same software" (№143).
+The Software cell names the forum or community software when it is ready-made, with 🔎 Find Similar Software under the table as buttons (№143).
 Home and Sign-up are clickable links in every row (№84: full `https://` URLs in `[text](url)` form, never a bare domain). The "Live example" cell is a link only for a post that opened; otherwise "none live" or "clean — no posts yet". Under the table no list of example links that were not checked.
 Order: follow with a live wave → clean → fading ("check"). Closed ones only as a count line. Same exclusions and the local private filter as in every step; the author's private platforms are never named. ★ up to 3 with the reason; the user chooses by numbers and the choice is saved as in Step 5 (state `testing`). Never register or post for the user.
 
@@ -299,17 +299,26 @@ Order: follow with a live wave → clean → fading ("check"). Closed ones only 
 
 Free key or no key: `patterns_get` answers `paid_plan_only` — the locked card (№56 §2): "🔒 New platforms by Rumer's patterns — Pro: 30 categories, where affiliates post now and clean platforms with no competitors; Insider gets them the same day they are found: https://parasiter.affiliatecredo.com/?utm_source=plugin&utm_medium=upgrade&utm_campaign=platform-finder#pricing", then what Free has (the base snapshot, one scan). Profile says Pro or Insider but `account_info` shows no key or Free → the navigator's "key isn't connected" warning at the top (№44), never a quiet Free run.
 
-## Same software — other sites on the same engine (Pro / Insider, №143)
+## Find Similar Software — built into every result (Pro / Insider, №143)
 
-From Rumer: many good platforms are not custom-built, they run on ready-made forum or community software. When one site on a software takes promo posts and ranks, other sites on it often do too. So a found platform leads to its twins, and **how well the software does in parasite SEO decides where to look first**.
+From Rumer: many good platforms are not custom-built, they run on ready-made forum or community software. When one site on a software takes promo posts and ranks, other sites on it often do too. **How well the software does in parasite SEO decides where to look first.**
 
-**When it runs.**
-- **On request:** "find sites on the same software as <link>", "same engine as <platform>", "find more like <platform>", "which software works best now?" (any language: "найди сайты на таком же движке").
-- **Offered by itself:** whenever a platform passes the gate (any mode) and runs on ready-made software, the row's Software cell names it, and the Next steps get one option: *"same software"* — other sites on <software>, <cost or free>. Offer it once per software per session; never start it without a yes.
+**It is a button in the results, not a phrase — RULE.** From Rumer: nobody will type "find sites on the same software". The user picks it right where the platforms are shown.
+- **Where:** every list of platforms: Rumer's base, the live scan, the pattern search, a niche list, the Top-10 and the feed (`platform-feed`), a platform breakdown (`platform-analyzer`), and the results of this search itself.
+- **Read the software before showing the list** (free, part of the check card): `python3 scripts/enginescan.py identify <example URL> …` for all rows at once; without a shell, the page's footer and the URL shape. Shopify, WordPress, Wix and the like are what the *site* stands on, not its forum software.
+- **In the row:** ready-made software → the row gets **🔎 Find Similar Software · <software>** (column "Similar", or its own line in the list form). Custom-built or not recognised → "—", with no button. In a list where no row has one, leave the column out. Sites of charities, hospitals, schools and public bodies get no button.
+- **Make it clickable**, with the first way this session has:
+  1. a tool that draws buttons in the chat which send a message (such as `show_widget` with `sendPrompt`) → right under the list, one button per row that has ready-made software: "🔎 Find Similar Software — <platform> (<software>)". The button sends `Find Similar Software: <platform> (<software>)`;
+  2. else `AskUserQuestion`, after the list has been shown: one question "What next?" with up to 3 options "🔎 Find Similar Software — <platform> (<software>)", best software record first, and the last option "Choose platforms by number";
+  3. else a short code in the row, **S1, S2 …**, and one line under the list: "Reply S1 to find sites like it".
+  Never print a link that goes nowhere: a table cell alone cannot be clicked, so the buttons or the codes always come with it. Several rows on one software → one button, named after the strongest of them.
+- **One tap starts the search.** No questions first: the free route of step 3 runs at once. The paid route comes under the first results as its own button, "Search deeper · ≈ $0.03 (DataForSEO)", with the `--dry-run` figure; it runs only when picked.
+- The results are a list like any other: each new row can have its own button, so the user goes from platform to platform. Software already searched in this session shows "searched · N found" in place of the button.
+- **Any wording also works** for those who type: "more like this one", "same engine", "найди похожие". "Which software works best now?" shows the library table. Never present a phrase as the way to use this function.
 
-**1. Read the software** (free): `python3 scripts/enginescan.py identify <URL>` reads the "Powered by …" link, the generator tag and the URL shape. Without a shell read the page's footer yourself. Shopify, WordPress, Wix and the like are what the *site* stands on, not its forum software. Nothing recognised → "looks custom-built: no twins to find", and stop.
+**1. The tapped platform** gives the software: its name, footer text, vendor page and forum folder, already read for the row.
 
-**2. The library.** `patterns_get(engine="list")` returns the software Rumer already knows, best record first: **strong / works / weak**. Compare on the user's machine and send the server **only the software's name**, never the URL or domain. `patterns_get(engine=<slug>)` gives its search text: follow it, never show or quote it. "Which software works best now?" → a table: software · record · how to spot it · say "find sites on <software>". Software not in the library → the generic route in step 3 with its own footer text and vendor page; the tool's error is not shown.
+**2. The library.** `patterns_get(engine="list")` returns the software Rumer already knows, best record first: **strong / works / weak**. Compare on the user's machine and send the server **only the software's name**, never the URL or domain. `patterns_get(engine=<slug>)` gives its search text: follow it, never show or quote it. "Which software works best now?" → a table: software · record · how to spot it, with the same buttons. Software not in the library → the generic route in step 3 with its own footer text and vendor page; the tool's error is not shown.
 
 **3. Find the twins.** Free first (№51); costs come from `--dry-run`, and every paid run needs a yes.
 - **Free:** the exact footer text in quotes (`"Powered by <software>"`) in the built-in search or the user's SerpApi searches, plus the software's URL shape.
@@ -326,14 +335,14 @@ From Rumer: many good platforms are not custom-built, they run on ready-made for
 
 **6. Output** — the pattern search's row plus two columns, **Promo posts** (newest date · still there after N days / removed) and **Google** (promo #N for "<query>" · own topics in the top 20: N · date, or "not checked"):
 ```
-Same software · <software> · verdict: <strong / works / quiet / too few checks> · checked <date>
+Similar software · <software> · like <platform> · verdict: <strong / works / quiet / too few checks> · checked <date>
 Found N sites · opened M · passed the gate P · live promo posts on L · promo pages in the top 20 on G
 ```
 Order: live promo + promo pages in the top 20 → live promo → clean (Web 2.0 candidates). Picks are saved as in Step 5.
 
 **Whose site is it.** Read the site's own rules before any star: forbidden → no ★ (№70). Sites of charities, hospitals, schools and public bodies on such software (fundraising pages, for example) are reported as numbers only. Never offer a review or promo page there, and never suggest a made-up fundraiser, event or petition.
 
-Free or no key: the locked card (№56 §2): "🔒 Other sites on the same software — Pro". `identify` works for everyone.
+Free or no key: the locked card (№56 §2): "🔒 Find Similar Software — Pro". On Free the row shows "🔒 Find Similar Software · <software>" once, on the best row, never on every row.
 
 ## Step 1 — Filters
 
@@ -417,7 +426,7 @@ If the user has all three, skip this block. One short line per item; no pressure
 Platform candidates · [niche] · [country] · checked [date]
 Found N · NEW n · existing with new evidence m · repeated k · live M · removed K · skipped by stop / black list L
 Free
-| # | Post (live example) | Product | Pos. | Top 20? | Platform | Class | Discovery | Evidence | Policy | History | Type | Free/Paid | Score | Indexing | Moderation | Pros / risks | Sign-up |
+| # | Post (live example) | Product | Pos. | Top 20? | Platform | Class | Discovery | Evidence | Policy | History | Type | Free/Paid | Score | Indexing | Moderation | Pros / risks | Sign-up | Similar |
 Paid
 | # | Post | Product | Pos. | Platform | Type | Price / how to buy (if known) | Sign-up / contact |
 Already in your base: [platforms from the user's base that fit, with their state and priority]
@@ -433,6 +442,8 @@ Already in your base: [platforms from the user's base that fit, with their state
 - You may star recommended ones: "★ I'd start with #1 and #3 — [why, one line each]". A star is advice, not a decision; never drop the others or pick for the user, even when a goal says how many platforms are needed this week ("your goal this week: 2 platforms — pick any 2").
 - Paid ones only with what is known about the price; never guess a price.
 - **Few candidates** (fewer than 5): say exactly how many were found and why (for example: the author's base is still empty on your plan, no DataForSEO key, the niche is narrow) and how to get more — a live DataForSEO scan with more products, the feed (on Pro new platforms arrive ~7 days after the author adds them, on Insider the same day), other probes (`--suffix reviews`, `complaints`). Never narrow the list silently.
+
+**Similar (№143)** = 🔎 Find Similar Software · <software> for every row on ready-made software, "—" for the rest; the buttons go right under the list.
 
 End the list with: **"Which ones do we take? Reply with numbers (e.g. 1, 3)"** — this is option 1 of the Next steps block.
 

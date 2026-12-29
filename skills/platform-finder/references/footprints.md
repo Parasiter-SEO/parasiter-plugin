@@ -15,7 +15,7 @@ Combine a footprint with niche words ("car forum", "fitness", "gardening", the p
 | Invision (IPS) | `inurl:"index.php?/topic/"`, `inurl:/forum/ "Invision Community"` |
 | Discourse | `inurl:/t/ [niche] "Discourse"` |
 
-Other sites on the same software as a platform you already know: SKILL.md, "Same software" (№143).
+Other sites on the same software as a platform you already know: SKILL.md, "Find Similar Software" (№143).
 
 ## Profiles that index
 
