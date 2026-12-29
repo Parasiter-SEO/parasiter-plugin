@@ -2,6 +2,18 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.103.0 — 2026-12-29
+
+**📖 How to publish on every platform.** Click a platform in Rumer's base and its card opens: where the sign-up button is, what to prepare, where your link goes, the steps one by one, a title that fits and the main risk. Or just ask: *"how do I post on Spotify?"*
+
+**Why it helps.** Finding a platform is half of the work. The other half is an hour of clicking around: where is the sign-up, where do I paste the text, will the link stay. Now you open the card and publish. Then tap **Write my post** and get the text for exactly this platform.
+
+**What is honest there.** The card says how the sign-up page was checked and where the steps come from. If a site forbids promotion, it says so. A button is named differently? Write /support in @parasiter_bot and the card is corrected for everyone.
+
+**Who gets it.** Pro and Insider: the whole card. Free: the sign-up link and Rumer's note, now with a direct link for more platforms. It works in a normal Claude chat with the connector too.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.102.1 — 2026-12-29
 
 **🧪 Candidates are marked.** Platforms where parasite posts are already live and platforms with none yet now stand in two separate blocks. The second ones say "candidate" next to the name, so you see at once where others already publish and where you would be the first.
