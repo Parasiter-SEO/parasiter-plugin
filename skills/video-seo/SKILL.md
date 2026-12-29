@@ -100,6 +100,10 @@ Log the piece in the journal: `work-log add --event published --url … --platfo
 
 Positions of the creator's videos for their queries in Google, including the video and short-video blocks: `work-log` Mode 9 (DataForSEO, cents, with the user's yes) or manual checks for a few queries. Every 2–4 weeks: which pieces rank, which titles to rework, which topics to make more of.
 
+## 📊 Visualization — RULE (№148)
+
+Under the check of a video, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - Write for the viewer first: a title that promises what the video delivers; no clickbait the video doesn't pay off — it kills watch time and rankings.

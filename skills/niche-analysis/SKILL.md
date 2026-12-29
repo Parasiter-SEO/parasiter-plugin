@@ -99,6 +99,10 @@ Niche: [x] · [country] · data: [source, date]
 ```
 Plus the niche's demand line: growing or falling over a year (%), seasonal or steady (peak months), and where it is now — from the same volume data, no extra paid queries. Then the top 5 keywords to target, the platforms already ranking for them (handed to platform-finder), the content types that fit (handed to content-type-selector), competitor parasite pages and the buyer doubts they leave open, and a note on oversaturation. A test page and the position tracker decide in the end.
 
+## 📊 Visualization — RULE (№148)
+
+Under keywords and the niche, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - Volumes and difficulty are the tool's estimates; say so and show the source and date.

@@ -474,6 +474,10 @@ python3 scripts/aicheck.py parasite-seo-progress.csv --engines ai_mode,chatgpt,g
 - Not cited but the page ranks in Google or Bing → run `page-audit`: its **AI-ready** line says what to add (answer first, facts with dates, named comparison table, Q&A).
 - The user's **own site** (if they have one): Bing Webmaster Tools → AI Performance shows how often Copilot cites the site and for which queries; the CSV exports can be uploaded to `client-reports`. Parasite pages live on other people's domains, so this report and IndexNow only work for sites the user owns.
 
+## 📊 Visualization — RULE (№148)
+
+Under the journal, my platforms, sales, work and earnings reports, positions, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - **Queue after data.** After any import (pages, sales, traffic, ranks) or a position check, run `pubqueue.py build` without asking and add one line to the import report: "Queue: N new — say *what should I write next?*".

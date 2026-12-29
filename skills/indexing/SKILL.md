@@ -141,6 +141,10 @@ python3 skills/work-log/scripts/worklog.py index-stats parasite-seo-progress.csv
 ```
 Shows per service (and per mix of services): sent, indexed, rate, median days, money spent, cost per indexed page; per platform: rate, how many were indexed without an indexer, median days to index; and the pages sent but not indexed yet. Read it out as 3–4 lines: which service works best for *this user's* platforms, which platforms index on their own (don't pay there), where to stop paying. Suggest switching the default service only when the numbers say so (10+ checked submissions).
 
+## 📊 Visualization — RULE (№148)
+
+Under the results by indexing service, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - Never say a page is indexed without a check result.

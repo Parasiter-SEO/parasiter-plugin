@@ -194,6 +194,10 @@ Once a week (the navigator triggers it on the user's first session of the week, 
 
 Every daily plan starts from this skill's output: the baseline (the user's real pace and hours), this week's remaining targets, today's quota and the gap. The navigator then picks the concrete tasks and routes them to skills (see navigator `references/daily-plan.md`, "Plan from goals").
 
+## 📊 Visualization — RULE (№148)
+
+Under goals and the weekly review, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - Baseline first. No goals, milestones or plan without it.

@@ -92,6 +92,10 @@ Plan shapes what comes back: Pro sees new platforms ~7 days after they are found
 3. Explain the personal notifications in 6 short lines (a morning message at 09:00 Kyiv with one thing to do today and buttons Done / Nothing today / Remind me tonight, page alerts, on Monday the check-in instead, with one more reminder on Wednesday if the week is still open, news digest, billing, warnings before a scheduled paid check with buttons to run, narrow or skip it), one reminder a day (a second one only if they tap "Remind me tonight"), quiet at night, and that any type can be turned off.
 4. "Turn off X" → `telegram_settings` (`alerts`, `digest`, `checkin` for the Monday check-in, `morning` for the 09:00 morning message). "Disconnect Telegram" → `telegram_unlink` (channel access also ends; reconnect any time).
 
+## 📊 Visualization — RULE (№148)
+
+Under the Top-10, GIR and the weekly analysis, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - Feed and channel content is for the subscriber's own use; do not reformat it into a shareable list for publishing elsewhere, and do not suggest forwarding channel posts.

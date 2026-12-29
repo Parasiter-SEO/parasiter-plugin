@@ -99,6 +99,10 @@ Fresh content that Google hasn't found can't rank. `references/indexing.md`: no 
 - **Affiliate links** in descriptions and pinned comments (`affiliate-finder` on Insider, `parasite-seo-links.csv`), disclosed as the platform requires.
 - **Own offer** (course, product, service) → the CTA in every piece; when it grows into a site, the site owner route.
 
+## 📊 Visualization — RULE (№148)
+
+Under the channel audit, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - Free first, always: every step has a $0 way; paid tools only as named options with prices, never assumed.

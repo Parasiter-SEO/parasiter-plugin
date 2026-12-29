@@ -112,6 +112,10 @@ Wire releases appear on many outlets: log the main release page with the cost, a
 
 After 30 and 60 days: `work-log site-roi --by page` (visits, conversions, revenue against cost) and `backlinks` (live dofollow links, spend per live dofollow link), positions of the placement's pages. Keep buying from outlets whose pages rank or whose links stay; drop those that brought nothing. The verdict goes into the base as a note for the user (`references/placements.md` is the author's; the user's own experience goes into their platform base with `platform-set --score … --note …`).
 
+## 📊 Visualization — RULE (№148)
+
+Under the comparison of placements, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - Real news for press releases; never invented announcements, awards, studies, quotes or numbers.

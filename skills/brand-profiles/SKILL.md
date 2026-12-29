@@ -66,3 +66,7 @@ For each chosen profile, ready to paste: display name, handle, category, short a
 2–3 options that fit the step just done, recommended first, ready phrases in the working language, no skill names.
 
 - **Journal debts (№129, Pro / Insider):** on the first PARASITER reply of a session run `work-log/scripts/worklog.py debts` once and put its line under the work label — "📓 Journal: … — say *close the journal*" — then do the task; `clean`, no journal, or `journal_line: off` → nothing. Rules: `navigator/references/journal-habit.md`.
+
+## 📊 Visualization — RULE (№148)
+
+Under the brand search check, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
