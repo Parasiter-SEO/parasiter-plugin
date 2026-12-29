@@ -279,9 +279,9 @@ D. Everything — A, then B on the searches left, then C only for what is still 
 **5. Output** — one row per platform, the user should be able to act from the row without searching:
 ```
 New platforms · [category] · [niche, language] · checked [date] · by Rumer's pattern · links opened [date]
-| # | Platform | Class | Discovery | Home | Sign-up | Live example (only if it opens) | Thread availability | Indexing eligibility | Evidence | Policy | History | Software | Topic · language | Last real post · Activity (forums, №95) | Affiliates (newest post / clean) | Wave | In Google | Google top 20 | Filters | Verdict |
+| # | Platform | Software | Class | Discovery | Home | Sign-up | Live example (only if it opens) | Thread availability | Indexing eligibility | Evidence | Policy | History | Topic · language | Last real post · Activity (forums, №95) | Affiliates (newest post / clean) | Wave | In Google | Google top 20 | Filters | Verdict |
 ```
-The Software cell names the forum or community software when it is ready-made, with 🔎 Find Similar Software under the table as buttons (№143). In Google and Google top 20 are the two statuses of №144, "⚪ not checked" until someone checks them, with the 🔍 buttons under the table.
+The Software cell follows №150 ("Software" below); ready-made software also gets 🔎 Find Similar Software under the table as buttons (№143). In Google and Google top 20 are the two statuses of №144, "⚪ not checked" until someone checks them, with the 🔍 buttons under the table.
 Home and Sign-up are clickable links in every row (№84: full `https://` URLs in `[text](url)` form, never a bare domain). The "Live example" cell is a link only for a post that opened; otherwise "none live" or "clean — no posts yet". Under the table no list of example links that were not checked.
 Order: follow with a live wave → clean → fading ("check"). Closed ones only as a count line. Same exclusions and the local private filter as in every step; the author's private platforms are never named. ★ up to 3 with the reason; the user chooses by numbers and the choice is saved as in Step 5 (state `testing`). Never register or post for the user.
 
@@ -299,6 +299,14 @@ Order: follow with a live wave → clean → fading ("check"). Closed ones only 
 
 Free key or no key: `patterns_get` answers `paid_plan_only` — the locked card (№56 §2): "🔒 New platforms by Rumer's patterns — Pro: 30 categories, where affiliates post now and clean platforms with no competitors; Insider gets them the same day they are found: https://parasiter.affiliatecredo.com/?utm_source=plugin&utm_medium=upgrade&utm_campaign=platform-finder#pricing", then what Free has (the base snapshot, one scan). Profile says Pro or Insider but `account_info` shows no key or Free → the navigator's "key isn't connected" warning at the top (№44), never a quiet Free run.
 
+## Software — what the site is built on, in every row (Pro / Insider, №150)
+
+From Rumer: he wants to see at a glance what a forum is made on. Every list of found platforms (Rumer's base, live scan, pattern search, Find Similar Software, Top-10, a breakdown, agent results) names it **right after the platform's name**: a **Software** column, or in the list form `<Platform> · XenForo`.
+- **What to write:** the forum or community software (XenForo, MyBB, Invision Community, vBulletin, phpBB, Discourse, Xenforum, ProBoards / Freeforums, Khoros…) · for other sites what they stand on when the page says so (WordPress, Shopify app…) · **custom-built** for big sites on their own code (Reddit, Medium) · **not recognised** when neither the page nor the address tells. Never empty, never a guess.
+- **How to know, free:** the page already opened for the gate: `python3 scripts/enginescan.py identify <post URL> …` (footer, generator tag, address). The server's rows may carry `software`: read from the post's address, show it as given. When the footer and the address disagree, the footer wins (Xenforum and XenForo are two different products).
+- The name goes into column 6 of `.parasiter-tmp/found.tsv`, so the list after Check in Google shows it too.
+- It is a fact about the site, not a mark of quality: software never earns a ★ by itself. Three or more rows on one software → one line under the list, "XenForo: 9 of 14", and the 🔎 button of the strongest of them.
+
 ## Check in Google — built into every result (Pro / Insider, №144)
 
 From Rumer: people see new forums and posts and want to know two more things: **is this in the index, and is it in the rankings?** A post that opens is not yet a post Google shows. So every list says it, and one tap checks it.
@@ -306,7 +314,7 @@ From Rumer: people see new forums and posts and want to know two more things: **
 **The two statuses are in every row, always — RULE.** Every list of found platforms (live scan, pattern search, Find Similar Software, Top-10, a breakdown) carries two columns, or two short facts in the list form:
 - **In Google** — `✅ in Google (date)` · `❌ not seen in Google (date)` · `⏳ too early, check tomorrow` · `⚪ not checked`.
 - **Google top 20** — what the site holds: `N queries, M in the top 10 · best #P "query" (date)` · `nothing in the top 20 (date)` · `⚪ not checked`.
-Before a check both read **⚪ not checked**, in those words. Never leave them empty, and never let "live" or "no noindex" stand in for "in Google": INDEXABLE only means nothing forbids it. A position a scan already read from Google counts as checked, with its date. Build them for free: write the list you show to `.parasiter-tmp/found.tsv` (`post URL<TAB>title<TAB>post date<TAB>buyer query<TAB>forum folder`, the same order and numbers as on the screen, the address the post really opens at) and run `python3 scripts/googlecheck.py status .parasiter-tmp/found.tsv --out google-checks.csv`.
+Before a check both read **⚪ not checked**, in those words. Never leave them empty, and never let "live" or "no noindex" stand in for "in Google": INDEXABLE only means nothing forbids it. A position a scan already read from Google counts as checked, with its date. Build them for free: write the list you show to `.parasiter-tmp/found.tsv` (`post URL<TAB>title<TAB>post date<TAB>buyer query<TAB>forum folder<TAB>software`, the same order and numbers as on the screen, the address the post really opens at) and run `python3 scripts/googlecheck.py status .parasiter-tmp/found.tsv --out google-checks.csv`.
 
 **Buttons, not a phrase.** Right under the list, the same three ways as Find Similar Software:
 1. a tool that draws buttons → first **"🔍 Check the whole list in Google · <cost>"**, then one per row "🔍 <platform>". They send `Check in Google: whole list` / `Check in Google: <platform>`;
@@ -459,9 +467,9 @@ If the user has all three, skip this block. One short line per item; no pressure
 Platform candidates · [niche] · [country] · checked [date]
 Found N · NEW n · existing with new evidence m · repeated k · live M · removed K · skipped by stop / black list L
 Free
-| # | Post (live example) | Product | Pos. | Top 20? | Platform | Class | Discovery | Evidence | Policy | History | Type | Free/Paid | Score | In Google | Google top 20 | Moderation | Pros / risks | Sign-up | Similar |
+| # | Post (live example) | Product | Pos. | Top 20? | Platform | Software | Class | Discovery | Evidence | Policy | History | Type | Free/Paid | Score | In Google | Google top 20 | Moderation | Pros / risks | Sign-up | Similar |
 Paid
-| # | Post | Product | Pos. | Platform | Type | Price / how to buy (if known) | Sign-up / contact |
+| # | Post | Product | Pos. | Platform | Software | Type | Price / how to buy (if known) | Sign-up / contact |
 Already in your base: [platforms from the user's base that fit, with their state and priority]
 ```
 - **Class** = proven (affiliate reviews rank there now) in this table; domains in the top with no sign-up or post form go to the "Web 3.0 — posting route not obvious" block under the tables (4b of the pattern search), not to "To check".
@@ -471,12 +479,14 @@ Already in your base: [platforms from the user's base that fit, with their state
 - **Score** = the `platform-analyzer` score 0–100 if there is one (server or the user's base), otherwise "not checked". Moderation from the server, the analyzer or the quick check; "unknown" when not checked. Pros / risks in a few words each.
 - **Sign-up** = the checked sign-up link as a clickable link `[<domain>/register](<URL>)` (№84), or "sign-up link not found" + the home page as a link; an unchecked standard path is a link marked "(not checked)".
 - **Post** = a live, filtered example as a clickable link `[<product / title>, <date>](<URL>)` (№84); if none is left after the filter: "example: find your own with \"[product] review\"".
-- **Wide table (№84):** when the links do not fit, show the same candidates as a numbered list — `1. ★ <Platform> · <class> · <type>` / `Post: [<product>, <date>](<URL>)` / `Sign-up: [<domain>/register](<URL>)` / `<evidence> · <policy> · risk: …` — instead of the table.
+- **Wide table (№84):** when the links do not fit, show the same candidates as a numbered list — `1. ★ <Platform> · <software> · <class> · <type>` / `Post: [<product>, <date>](<URL>)` / `Sign-up: [<domain>/register](<URL>)` / `<evidence> · <policy> · risk: …` — instead of the table.
 - You may star recommended ones: "★ I'd start with #1 and #3 — [why, one line each]". A star is advice, not a decision; never drop the others or pick for the user, even when a goal says how many platforms are needed this week ("your goal this week: 2 platforms — pick any 2").
 - Paid ones only with what is known about the price; never guess a price.
 - **Few candidates** (fewer than 5): say exactly how many were found and why (for example: the author's base is still empty on your plan, no DataForSEO key, the niche is narrow) and how to get more — a live DataForSEO scan with more products, the feed (on Pro new platforms arrive ~7 days after the author adds them, on Insider the same day), other probes (`--suffix reviews`, `complaints`). Never narrow the list silently.
 
 **In Google / Google top 20 (№144)** = the two statuses of "Check in Google", never empty; the 🔍 buttons go under the list, before the 🔎 ones.
+
+**Software (№150)** = what the site is built on, right after its name; never empty.
 
 **Similar (№143)** = 🔎 Find Similar Software · <software> for every row on ready-made software, "—" for the rest; the buttons go right under the list.
 

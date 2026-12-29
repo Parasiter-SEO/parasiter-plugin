@@ -118,6 +118,13 @@ Any wording works, in any language: "ищем сейчас платформы co
 
 **How to find platforms with no competitors (Pro / Insider).** Say "find new platforms" (or a category: "find flipbooks", "find job sites"). Pick a group, then a category (✓ = checked by Rumer's live run), give your niche and language — or skip. You get two kinds of platforms: where affiliates already post (with the date of the newest post: live, fading or closed) and clean ones with open sign-up and no affiliate posts yet, with a test plan. Pick by numbers; they go to your platforms as "testing". Nothing the search finds is sent anywhere: the finds stay in your own folder. Every find gets a "Top 20?" mark — whether its pages already sit in Google's top 20 for commercial queries — and forums and communities are marked as worth a test even without that proof.
 
+## Software: what a site is built on
+Next to every found platform you see what it is made on: **XenForo, MyBB, Invision, vBulletin, Discourse** and so on. Pro / Insider:
+- **custom-built** — the site runs on its own code, like Reddit or Medium.
+- **not recognised** — neither the page nor its address says it. PARASITER doesn't guess.
+
+Why look at it: forums on one software work the same way, so the sign-up, the editor and the place for a link are already familiar. And when a site works for you, **🔎 Find Similar Software** finds others like it. The software says nothing about the rules: every forum has its own owner. Reading it is free.
+
 ## Check in Google
 You found platforms. Are the posts there in Google, and does the site rank? Pro / Insider:
 1. Every platform in a list shows two statuses: **In Google** and **Google top 20**. Until you check them they say **⚪ not checked**: a post that opens is not yet a post Google shows.

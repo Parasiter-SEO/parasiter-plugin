@@ -2,6 +2,16 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.102.0 — 2026-12-29
+
+**🧩 See what every forum is built on.** Next to each found platform there is now its software: XenForo, MyBB, Invision, vBulletin, Discourse and others. A site on its own code says "custom-built". If it can't be read, it says "not recognised": no guessing.
+
+**Why it helps.** Forums on one software work the same way: you already know the sign-up, the editor and where the link goes. Found one that works? Tap **🔎 Find Similar Software** and get others like it.
+
+**Where you see it.** Platform search, new platforms, Rumer's base, the Top-10, a platform breakdown and the list after Check in Google. Pro and Insider. It costs nothing.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.101.0 — 2026-12-29
 
 **📅 My month: what you did and what it brought, on one page.** Say *"my month"* and PARASITER builds a private page: articles and what is in Google, platforms, searches, checks, finished tasks, commission, costs and profit, next to the month before. At the bottom, a list for the next month. Download it as a PDF.
