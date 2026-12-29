@@ -2,6 +2,10 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.102.1 — 2026-12-29
+
+**🧪 Candidates are marked.** Platforms where parasite posts are already live and platforms with none yet now stand in two separate blocks. The second ones say "candidate" next to the name, so you see at once where others already publish and where you would be the first.
+
 ## 0.102.0 — 2026-12-29
 
 **🧩 See what every forum is built on.** Next to each found platform there is now its software: XenForo, MyBB, Invision, vBulletin, Discourse and others. A site on its own code says "custom-built". If it can't be read, it says "not recognised": no guessing.

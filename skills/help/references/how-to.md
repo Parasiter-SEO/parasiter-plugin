@@ -123,7 +123,9 @@ Next to every found platform you see what it is made on: **XenForo, MyBB, Invisi
 - **custom-built** — the site runs on its own code, like Reddit or Medium.
 - **not recognised** — neither the page nor its address says it. PARASITER doesn't guess.
 
-Why look at it: forums on one software work the same way, so the sign-up, the editor and the place for a link are already familiar. And when a site works for you, **🔎 Find Similar Software** finds others like it. The software says nothing about the rules: every forum has its own owner. Reading it is free.
+**🧪 Candidate** next to a platform means no parasite posts were found there yet. Candidates stand in their own block, below the platforms where such posts are already live. You would be the first: start with one test post.
+
+Why look at the software: forums on one software work the same way, so the sign-up, the editor and the place for a link are already familiar. And when a site works for you, **🔎 Find Similar Software** finds others like it. The software says nothing about the rules: every forum has its own owner. Reading it is free.
 
 ## Check in Google
 You found platforms. Are the posts there in Google, and does the site rank? Pro / Insider:
