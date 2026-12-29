@@ -3,13 +3,14 @@
 
   platformpulse.py pace --ids 7978@2026-09-16T05:19 17551@2026-12-18T19:55 17662@2026-12-19T13:46
   platformpulse.py pace --dates 2026-12-19T13:46 2026-12-19T13:22 2026-12-19T09:10 ...
-  platformpulse.py niches forum.example.com [--country us] [--limit 200] [--dry-run]
+  platformpulse.py niches forum.example.com [--path /community/] [--country us] [--limit 200] [--dry-run]
 
 pace   — free, no network: new threads per day from thread numbers in the URLs (two or more posts with
          known dates, the trend comes from three), or from the dates of consecutive newest posts.
 niches — one paid DataForSEO Labs request (about $0.0113 + $0.0001 per keyword): the platform's pages in
          Google's top 10 / top 20, one row per page with its queries, so the pages can be grouped by niche.
-         Labs data is a crawl snapshot (dates shown), not a live SERP.
+         Labs data is a crawl snapshot (dates shown), not a live SERP. --path counts only one folder: a forum
+         inside a shop's site must not get credit for the shop's own pages (№143).
 Credentials: only through the dataforseo_run tool (inherited pipe, --auth-fd).
 """
 import argparse
@@ -112,14 +113,18 @@ def run_niches(a):
     import rankcheck as rc  # noqa: E402
     login, password = rc.read_auth(a.auth_fd)
     loc = rc.COUNTRIES.get(a.country.lower()) or sys.exit("Unknown --country")
-    print(f"What ranks on {host} · google {a.country} · 1 request · about ${0.0113 + a.limit * 0.0001:.2f} at most")
+    path = "/" + a.path.strip("/") + "/" if a.path.strip("/") else ""
+    filters = [["ranked_serp_element.serp_item.rank_group", "<=", 20]]
+    if path:
+        filters += ["and", ["ranked_serp_element.serp_item.relative_url", "like", path + "%"]]
+    print(f"What ranks on {host}{path} · google {a.country} · 1 request · about ${0.0113 + a.limit * 0.0001:.2f} at most")
     if a.dry_run:
         return
     if not (login and password):
         sys.exit(rc.NO_CREDS)
     d = rc.call("POST", "/ranked_keywords/live", login, password,
                 [{"target": host, "location_code": loc, "language_code": a.language, "limit": a.limit,
-                  "item_types": ["organic"], "filters": [["ranked_serp_element.serp_item.rank_group", "<=", 20]],
+                  "item_types": ["organic"], "filters": filters,
                   "order_by": ["ranked_serp_element.serp_item.rank_group,asc"]}], base=LABS)
     res = ((d.get("tasks") or [{}])[0].get("result") or [{}])[0] or {}
     pages = pages_of(res.get("items") or [])
@@ -167,6 +172,7 @@ def main():
     ap.add_argument("--ids", nargs="+", metavar="NUMBER@DATE")
     ap.add_argument("--dates", nargs="+", metavar="DATE")
     ap.add_argument("--country", default="us"); ap.add_argument("--language", default="en")
+    ap.add_argument("--path", default="", help="only this folder of the site, e.g. /community/")
     ap.add_argument("--limit", type=int, default=200, help="keywords to read, best positions first")
     ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--auth-fd", help=argparse.SUPPRESS)

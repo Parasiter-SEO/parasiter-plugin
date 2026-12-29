@@ -2,6 +2,18 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.97.0 — 2026-12-29
+
+**🔎 Find Similar Software: one working platform leads to more.** Many good forums and communities run on ready-made software. When PARASITER shows you platforms (Pro, Insider), the ones on ready-made software now have a **Find Similar Software** button. Tap it and PARASITER finds other sites on that software and opens each one before you see it. Nothing to type. The new list has the same buttons, so you can keep going.
+
+**Two answers for every site.** Are there promo posts, and do they stay or get removed? What is its rating in Google? Promo pages in the top 20 and the site's own topics are shown apart, because own topics don't prove that a review will rank there. Forums sitting inside a shop's site are counted without the shop's own pages.
+
+**A verdict on the software itself.** Strong, works, quiet or too few checks, counted from the sites you checked. The same software doesn't mean the same rules, so every site is still checked on its own.
+
+**What it costs.** The first search is free. **Search deeper** uses your own DataForSEO: one request for the list of sites costs about $0.03, and the Google check about $0.02–0.03 a site. The cost is always shown first. Your finds stay on your computer.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.96.0 — 2026-12-28
 
 **The update log: what came out, when, and what it gives you.** Say *"updates"* or *"what was updated in the last 3 weeks?"* (every plan, Free too). Each update comes with its date, what you can do now and what to say to try it. The ones you haven't installed yet are marked. *"What was in 0.94?"* opens one update in full.
