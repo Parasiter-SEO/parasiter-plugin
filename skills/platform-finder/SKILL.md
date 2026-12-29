@@ -307,6 +307,11 @@ From Rumer: he wants to see at a glance what a forum is made on. Every list of f
 - The name goes into column 6 of `.parasiter-tmp/found.tsv`, so the list after Check in Google shows it too.
 - It is a fact about the site, not a mark of quality: software never earns a ★ by itself. Three or more rows on one software → one line under the list, "XenForo: 9 of 14", and the 🔎 button of the strongest of them.
 
+**No parasite posts there = say "candidate" (№151).** From Rumer: "why do you show me forums with no parasite posts? Then write that it is a candidate." In every list, in every view (table, widget, Visualization, the list after Check in Google), platforms go in two blocks that never mix:
+1. **Parasite posts are already there** — each with the link and date of a live promo post;
+2. **🧪 Candidates — no parasite posts found yet** — the word "candidate" stands in the row itself, next to the name; its link is labelled "ordinary topic", never "example" or "post".
+The count says both: "found 14: 8 with parasite posts, 6 candidates". "In Google" or a good position of a candidate is about its own topics; say so. "Clean" alone is not enough. Numbering runs through both blocks, so picks and buttons keep working.
+
 ## Check in Google — built into every result (Pro / Insider, №144)
 
 From Rumer: people see new forums and posts and want to know two more things: **is this in the index, and is it in the rankings?** A post that opens is not yet a post Google shows. So every list says it, and one tap checks it.
