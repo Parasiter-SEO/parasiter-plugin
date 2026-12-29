@@ -52,7 +52,7 @@ The user must always know every skill and agent PARASITER has and not forget the
 **5. Measure**
 | Skill | What it does | How to start | Plan |
 |---|---|---|---|
-| client-reports | what took off and the scale plan | "What took off this month?" | Insider |
+| client-reports | what took off and the scale plan · **📊 Visualization** under every report: a page with charts and a PDF | "What took off this month?" | Insider |
 | help | help on the whole system | "What can PARASITER do?" | Free |
 
 **Agents** (skills call them; you don't start them):

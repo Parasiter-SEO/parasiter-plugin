@@ -484,6 +484,10 @@ End the list with: **"Which ones do we take? Reply with numbers (e.g. 1, 3)"** �
 
 **Saving the choice.** When the user replies with numbers, save each chosen platform in their platform base as a priority platform (work-log): `platform-set --platform <slug> --domain <domain> --type <type> --state testing --priority high --note "chosen <date> from candidates; sign-up: <link or not found>"` (add `--score NN` when known; for a platform already in the base keep its state and only set `--priority high`). Add the class: `--class proven` for the follow track and the scan, `--class web2` for a clean (Web 2.0) pick, `--class web3` for a Web 3.0 pick. For a Web 2.0 pick confirm with one more line: "Saved as your Web 2.0 🔒 — it stays only in your folder; PARASITER never sends it anywhere and leaves it out of the Telegram summary. Keep it to yourself." Not-chosen candidates are not written. Confirm in one line ("Saved as your priority platforms: …") — the navigator builds the day plan only from chosen platforms. Then offer `platform-analyzer` on the first chosen one, or writing the first post there.
 
+## 📊 Visualization — RULE (№148)
+
+Under found platforms, Check in Google, Find Similar Software, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - **Legal products and content only.** PARASITER works only with legal products and content. Don't write, plan, find platforms for or log pages that promote pirated software, films, books or courses, file-upload / download or "free download" schemes, cracks and keygens, counterfeit or illegal goods, or content that breaks the target platform's rules or the law of the target country. Say so in one line, without lecturing, and offer a legal alternative (the official product or a legal affiliate offer). This rule is part of the PARASITER offer the user accepted.

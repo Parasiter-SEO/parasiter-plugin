@@ -2,6 +2,18 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.100.0 — 2026-12-29
+
+**📊 Your reports as a beautiful page.** Tap **📊 Visualization** under a report and it opens as a page: the main finding on top, key figures, charts, tables with search and filters. The numbers are the same as in the chat. What is not known is written as "unknown", never as zero.
+
+**Save it as a PDF.** The **Download PDF** button keeps the report for your phone, your archive or print. Next time the same page is updated, so its link stays the same.
+
+**Every report has it.** Journal, my platforms, sales, found platforms, Check in Google, platform breakdown, page audit, positions, indexing, Top-10 and GIR, goals and the weekly review, niches and programs. Pro and Insider: all the reports of your plan. Free: your journal of up to 10 pages.
+
+**Yours only.** The page is private and your data doesn't go to our server. Want to show it to someone? Say *"version to share"*: you get a separate page and PDF without your private platforms.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.99.0 — 2026-12-29
 
 **💰 16 new niches and 42 affiliate programs in the base.** Not sure what to promote? Rumer's base of programs grew from 20 niches to 36, and from 46 programs to 88 (Pro, Insider for the new ones). New: dogs · water filters · hydrogen water · smart rings · LED masks and red light · titanium kitchenware · barefoot shoes · toothbrushes and whitening · IPL hair removal · photo frames and family calendars · emergency preparedness · power stations · action cameras · psychic readings · team software · social media tools. 20 of the 42 programs are in Awin, so one account covers almost half of them.

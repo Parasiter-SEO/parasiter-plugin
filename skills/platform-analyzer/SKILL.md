@@ -125,6 +125,10 @@ For a Web 3.0 platform (or when the user asks how pages get onto a service), res
 5. **Verdict** — "Web 3.0 · route found: <easy / technical / paid>" with the first test (one useful page, disclosure, check indexing in 3–7 days), or "route not found — skip". Mark it as **Creative SEO** work: a method few people use, a test before any scale.
 Domains in the stop list or blacklist are not researched (Step 2 still applies first).
 
+## 📊 Visualization — RULE (№148)
+
+Under the breakdown of a platform, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - State what was checked live and what is assumed or from history.

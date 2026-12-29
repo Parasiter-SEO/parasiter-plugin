@@ -126,6 +126,10 @@ Free web search first; the user's own SerpApi / DataForSEO only for the top-10 q
 
 The report starts with one line carrying both scores: `Page NN/100 · Platform NN/100 → [verdict]`.
 
+## 📊 Visualization — RULE (№148)
+
+Under the audit of a page, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - Judge only what is on the page; mark assumptions.

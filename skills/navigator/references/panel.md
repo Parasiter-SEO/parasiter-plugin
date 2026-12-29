@@ -32,7 +32,7 @@ One line on every plan: "📚 Rumer's strategies (9) — say **S** · 🔁 Saw a
 
 ## Bases and data — first on the panel (№32)
 
-The user's working data opens in one step, **above the skills**, with short codes so they never clash with skill numbers: **Б1…Б6** in Russian / Ukrainian, **B1…B6** in other languages (both always accepted, as are "base", "база", "журнал", "journal", "my platforms"). A code opens the table at once, no questions; then the user filters in words ("only forums", "in Spanish", "new this week", "★ only"). Shown as a table in the chat and on the panel page; never inside a code block. Bases don't count in "Explored".
+The user's working data opens in one step, **above the skills**, with short codes so they never clash with skill numbers: **Б1…Б6** in Russian / Ukrainian, **B1…B6** in other languages (both always accepted, as are "base", "база", "журнал", "journal", "my platforms"). A code opens the table at once, no questions; then the user filters in words ("only forums", "in Spanish", "new this week", "★ only"). Shown as a table in the chat and on the panel page; never inside a code block. Bases don't count in "Explored". **📊 Visualization (№148):** Б2, Б3 and any report open as a page with charts and a PDF (`visual-reports.md`); a base with a saved page (`visuals:` in the profile) shows its link in the row: "📊 <link>".
 
 | Code | Base | Opens with | Plan |
 |---|---|---|---|

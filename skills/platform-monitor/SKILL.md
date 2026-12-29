@@ -92,6 +92,10 @@ Most urgent first: not indexed → `indexing` (Step 4: wait, resend via another 
 
 Every check result goes into the work journal as a `check` row (`work-log`): `status` live · indexed · not-indexed · noindex · dropped · removed, plus `--position N` when the position for the main query is known (top 10 drives the coverage advice). Priority pages (★) are checked first. Pages to check come from the journal's check queue (`work-log` `due`) — the user does not have to list them again.
 
+## 📊 Visualization — RULE (№148)
+
+Under the check of the pages, offer **📊 Visualization**: one tap opens the report as a branded page with charts, tables and a PDF. How to show the button, build the page and keep one link per report: `../navigator/references/visual-reports.md`. On a Free key only the journal opens as a page. Same numbers as in the chat, unknown is never zero; private Web 2.0 platforms never go into a version to share.
+
 ## Rules
 
 - Never claim a page is indexed or ranking without a check result; mark unknowns.
