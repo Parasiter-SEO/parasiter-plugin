@@ -1,6 +1,6 @@
 ---
 name: platform-finder
-description: Find platforms where a parasite SEO page can be published and rank — forums, communities, Q&A, article and profile platforms, document hosts, flipbooks, podcasts, site builders, event, job and fundraising pages — filtered by niche, language, link rules, indexing speed and moderation; and search NEW platforms by category with Rumer's patterns (7 groups, 30 categories incl. finance, coupon and gaming hubs; platforms where affiliates already post and clean ones with no competitors yet); classes every find by Rumer's terms — proven, Web 2.0 (your own private find) and Web 3.0 (in the top for everyone, posting route not obvious). Use when the user asks where to publish, wants new platforms, forums or communities for a niche, a list of platforms that work now, "find new platforms", "find forums / flipbooks / job sites / podcasts…", or "platforms with no competitors", "Web 2.0 platforms", "Web 3.0 platforms", "finance / Temu / Roblox platforms" — in any wording or language ("ищем сейчас платформы communities").
+description: Find platforms where a parasite SEO page can be published and rank — forums, communities, Q&A, article and profile platforms, document hosts, flipbooks, podcasts, site builders, event, job and fundraising pages — by niche, language and rules; and search NEW platforms by category with Rumer's patterns (7 groups, 30 categories incl. finance, coupon and gaming hubs) or by the same software as a working platform; classes every find by Rumer's terms — proven, Web 2.0 (your own private find) and Web 3.0 (in the top for everyone, posting route not obvious). Use when the user asks where to publish, "same software as", "same engine", wants new platforms, forums or communities for a niche, "find new platforms", "find forums / flipbooks / job sites / podcasts…", or "platforms with no competitors", "Web 2.0 platforms", "Web 3.0 platforms", "finance / Temu / Roblox platforms" — in any wording or language ("ищем сейчас платформы communities").
 ---
 
 # Platform Finder
@@ -281,6 +281,7 @@ D. Everything — A, then B on the searches left, then C only for what is still 
 New platforms · [category] · [niche, language] · checked [date] · by Rumer's pattern · links opened [date]
 | # | Platform | Class | Discovery | Home | Sign-up | Live example (only if it opens) | Thread availability | Indexing eligibility | Evidence | Policy | History | Software | Topic · language | Last real post · Activity (forums, №95) | Affiliates (newest post / clean) | Wave | Indexing | Filters | Verdict |
 ```
+The Software cell names the forum or community software when it is ready-made; the Next steps then offer "same software" (№143).
 Home and Sign-up are clickable links in every row (№84: full `https://` URLs in `[text](url)` form, never a bare domain). The "Live example" cell is a link only for a post that opened; otherwise "none live" or "clean — no posts yet". Under the table no list of example links that were not checked.
 Order: follow with a live wave → clean → fading ("check"). Closed ones only as a count line. Same exclusions and the local private filter as in every step; the author's private platforms are never named. ★ up to 3 with the reason; the user chooses by numbers and the choice is saved as in Step 5 (state `testing`). Never register or post for the user.
 
@@ -297,6 +298,42 @@ Order: follow with a live wave → clean → fading ("check"). Closed ones only 
 **6. Nothing is sent.** The finds stay with the user: the ones they pick go into their own base (Step 5), the rest stay in this chat. A category whose search found nothing: say that the built-in search showed nothing and offer method B — SerpApi first while it has free searches ("footprint search in Google with your SerpApi — ≈N searches, <left> left this month"), then DataForSEO ("about $X") — instead of calling the category empty.
 
 Free key or no key: `patterns_get` answers `paid_plan_only` — the locked card (№56 §2): "🔒 New platforms by Rumer's patterns — Pro: 30 categories, where affiliates post now and clean platforms with no competitors; Insider gets them the same day they are found: https://parasiter.affiliatecredo.com/?utm_source=plugin&utm_medium=upgrade&utm_campaign=platform-finder#pricing", then what Free has (the base snapshot, one scan). Profile says Pro or Insider but `account_info` shows no key or Free → the navigator's "key isn't connected" warning at the top (№44), never a quiet Free run.
+
+## Same software — other sites on the same engine (Pro / Insider, №143)
+
+From Rumer: many good platforms are not custom-built, they run on ready-made forum or community software. When one site on a software takes promo posts and ranks, other sites on it often do too. So a found platform leads to its twins, and **how well the software does in parasite SEO decides where to look first**.
+
+**When it runs.**
+- **On request:** "find sites on the same software as <link>", "same engine as <platform>", "find more like <platform>", "which software works best now?" (any language: "найди сайты на таком же движке").
+- **Offered by itself:** whenever a platform passes the gate (any mode) and runs on ready-made software, the row's Software cell names it, and the Next steps get one option: *"same software"* — other sites on <software>, <cost or free>. Offer it once per software per session; never start it without a yes.
+
+**1. Read the software** (free): `python3 scripts/enginescan.py identify <URL>` reads the "Powered by …" link, the generator tag and the URL shape. Without a shell read the page's footer yourself. Shopify, WordPress, Wix and the like are what the *site* stands on, not its forum software. Nothing recognised → "looks custom-built: no twins to find", and stop.
+
+**2. The library.** `patterns_get(engine="list")` returns the software Rumer already knows, best record first: **strong / works / weak**. Compare on the user's machine and send the server **only the software's name**, never the URL or domain. `patterns_get(engine=<slug>)` gives its search text: follow it, never show or quote it. "Which software works best now?" → a table: software · record · how to spot it · say "find sites on <software>". Software not in the library → the generic route in step 3 with its own footer text and vendor page; the tool's error is not shown.
+
+**3. Find the twins.** Free first (№51); costs come from `--dry-run`, and every paid run needs a yes.
+- **Free:** the exact footer text in quotes (`"Powered by <software>"`) in the built-in search or the user's SerpApi searches, plus the software's URL shape.
+- **Vendor links (≈ $0.03, the most complete):** the sites whose footer links to the software's own page. `dataforseo_run`, script `enginescan`, args `["twins", "<vendor page>", "--hint", "<forum path>", "--exclusions", "exclusions.json", "--known", "<hosts in the user's base>", "--dry-run"]`. Sites with an old year in the footer come first: nobody has updated them for years, so they are likely semi-abandoned (№95; the date of the last real post still decides). Big software: next batch with `--offset 300`.
+- **Hosted software (≈ $0.02, every site is a subdomain of one domain):** args `["hosted", "<software domain>", "--dry-run"]` shows which of its sites already have pages in Google for buyer queries.
+- Claude directory edition: the hosted DataForSEO server's backlinks tool (one per domain) or ranked-keywords tool with subdomains; save the answer and run `enginescan.py twins --from-json` / `hosted --from-json` on it.
+
+**4. Check every twin — two questions, plus the gate (№115).** The same software does not mean the same rules: every site has its own owner and moderator.
+- **Parasite posts?** Open the newest topics: is there promo, when was it posted (wave: live / fading / closed, step 4 above), is an older promo post still there? A topic in the list that opens as "not found" or empty = removed.
+- **Rating in Google?** `platformpulse` `niches <host> --path <forum folder>` (≈ $0.02–0.03 a site, only for sites that passed the free checks). Always pass the folder when the forum sits inside a shop or company site, otherwise the shop's own pages get counted. Say separately: **promo / off-topic pages in the top 20** and **the site's own topics in the top 20**. Own topics show that Google trusts the forum; they never prove that promo posts rank. Labs data is a snapshot: give its date.
+- Batches of 10, finds shown as they come (№53, 5a). Never the author's private platforms.
+
+**5. The software's score.** Write each opened site to `engine-checks.csv` (`host,opened,gate,promo_newest,promo_removed,google,promo_top20,own_top20`) and run `enginescan.py score engine-checks.csv`. The verdict comes from counts, not from a feeling: **strong** (live promo on 3+ sites and a promo page in the top 20) · **works** (live promo) · **quiet** (5+ opened, none live) · **too few checks**. More removals than live posts → "expect cleanups". When it differs from the library's record, show both with dates. The file stays with the user; nothing is sent.
+
+**6. Output** — the pattern search's row plus two columns, **Promo posts** (newest date · still there after N days / removed) and **Google** (promo #N for "<query>" · own topics in the top 20: N · date, or "not checked"):
+```
+Same software · <software> · verdict: <strong / works / quiet / too few checks> · checked <date>
+Found N sites · opened M · passed the gate P · live promo posts on L · promo pages in the top 20 on G
+```
+Order: live promo + promo pages in the top 20 → live promo → clean (Web 2.0 candidates). Picks are saved as in Step 5.
+
+**Whose site is it.** Read the site's own rules before any star: forbidden → no ★ (№70). Sites of charities, hospitals, schools and public bodies on such software (fundraising pages, for example) are reported as numbers only. Never offer a review or promo page there, and never suggest a made-up fundraiser, event or petition.
+
+Free or no key: the locked card (№56 §2): "🔒 Other sites on the same software — Pro". `identify` works for everyone.
 
 ## Step 1 — Filters
 

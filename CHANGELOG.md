@@ -2,6 +2,18 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.97.0 — 2026-12-29
+
+**Same software: one working platform leads to its twins.** Many good forums and communities run on ready-made software. Say *"find sites on the same software as [link]"* (Pro, Insider): PARASITER reads what the site runs on, finds other sites on it and opens each one before you see it. It also offers *"same software"* by itself when a platform it found runs on ready-made software. If the site is custom-built, it says so.
+
+**Two answers for every site.** Are there promo posts, and do they stay or get removed? What is its rating in Google? Promo pages in the top 20 and the site's own topics are shown apart, because own topics don't prove that a review will rank there. Forums sitting inside a shop's site are counted without the shop's own pages.
+
+**A verdict on the software itself.** Strong, works, quiet or too few checks, counted from the sites you checked. *"Which software works best now?"* shows the software Rumer already knows, best record first. The same software doesn't mean the same rules, so every site is still checked on its own.
+
+**What it costs.** The web search route is free. With your own DataForSEO, one request for the list of sites costs about $0.03, and the Google check about $0.02–0.03 a site. The cost is always shown first. Your finds stay on your computer.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.96.0 — 2026-12-28
 
 **The update log: what came out, when, and what it gives you.** Say *"updates"* or *"what was updated in the last 3 weeks?"* (every plan, Free too). Each update comes with its date, what you can do now and what to say to try it. The ones you haven't installed yet are marked. *"What was in 0.94?"* opens one update in full.

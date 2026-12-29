@@ -15,6 +15,8 @@ Combine a footprint with niche words ("car forum", "fitness", "gardening", the p
 | Invision (IPS) | `inurl:"index.php?/topic/"`, `inurl:/forum/ "Invision Community"` |
 | Discourse | `inurl:/t/ [niche] "Discourse"` |
 
+Other sites on the same software as a platform you already know: SKILL.md, "Same software" (№143).
+
 ## Profiles that index
 
 Some forum and community profiles index and show in "Discussions and forums"; sometimes the bio allows text and a link:

@@ -118,6 +118,15 @@ Any wording works, in any language: "ищем сейчас платформы co
 
 **How to find platforms with no competitors (Pro / Insider).** Say "find new platforms" (or a category: "find flipbooks", "find job sites"). Pick a group, then a category (✓ = checked by Rumer's live run), give your niche and language — or skip. You get two kinds of platforms: where affiliates already post (with the date of the newest post: live, fading or closed) and clean ones with open sign-up and no affiliate posts yet, with a test plan. Pick by numbers; they go to your platforms as "testing". Nothing the search finds is sent anywhere: the finds stay in your own folder. Every find gets a "Top 20?" mark — whether its pages already sit in Google's top 20 for commercial queries — and forums and communities are marked as worth a test even without that proof.
 
+## Find sites on the same software
+Many good platforms run on ready-made forum or community software. When one works, its twins often work too. Pro / Insider:
+1. Say **"find sites on the same software as <link>"**, or pick **"same software"** when PARASITER offers it next to a found platform. "Which software works best now?" shows the software Rumer knows, best record first.
+2. PARASITER reads what the site runs on and collects other sites on it. The free way is web search. With your DataForSEO, one request costs about $0.03 and finds the most; the cost is shown first. A custom-built site has no twins, and it says so.
+3. Every site is opened before you see it: sign-up, rules, **are there promo posts and do they stay**, and **its rating in Google**. Promo pages in the top 20 and the site's own topics are shown apart: own topics show that Google trusts the forum, not that a review will rank.
+4. You get a verdict on the software itself: strong, works, quiet or too few checks, counted from the sites you checked.
+
+The same software doesn't mean the same rules: every site has its own owner and moderators. Pages of charities, schools and public bodies are counted, never offered for reviews. The finds stay on your computer.
+
 ## Platforms for my niche
 Every platform in Rumer's base has niche tags: **finance · health / supplements · beauty / skin · tech · gaming · general** (general = works for any niche). Say your niche in your own words — "platforms for joint supplements", "площадки для крипты", or just the product — and PARASITER shows the platforms tagged for it first, with example posts only from your niche. Nothing tagged for it yet? It says so plainly — "No platforms tagged for this niche yet" — and only then shows the general list, labelled as general. Say "show general platforms" to see the general list next to your niche ones. Common words (best, review, pro, 2026) never count as a match. Free and Pro.
 
