@@ -64,5 +64,20 @@ Every niche of Rumer's starter base (`starter_offers`) is also a scan niche: its
 | Licensed casino & betting | 888casino, LeoVegas, bet365 | bonus code, withdrawal time, legit |
 | Sleep & mattresses | Puffy Lux, Nectar, Purple, Emma | vs, review after |
 | Travel | GetYourGuide, Viator, Klook | tickets, worth it, vs |
+| Dogs: supplements, DNA, food | PetLab Co, YuMOVE, Zesty Paws, Embark, Wisdom Panel, Ollie, The Farmer's Dog | vs, reviews, cost |
+| Water filters & RO | AquaTru, Waterdrop, Clearly Filtered, Brita | vs, review, filter cost |
+| Hydrogen water | Echo Water, Drink HRW, Piurify | worth it, vs |
+| Smart rings & trackers | RingConn, Oura Ring, Ultrahuman Ring AIR, Whoop | vs, discount code, without subscription |
+| LED masks & red light | Omnilux, CurrentBody, QuasarMD, Mito Red Light | vs, worth it |
+| Titanium kitchenware | Taima, Titan Haus, Katori | vs, dull knives, legit |
+| Barefoot shoes | Xero Shoes, Vivobarefoot, Lems | vs, sizing, wide feet |
+| Oral care | Oral-B iO, Oclean, Laifen, SNOW, Triple Bristle | vs, worth it |
+| IPL hair removal | Ulike, Braun Silk-expert | vs, discount code |
+| Photo frames & calendars | Skylight Calendar, Skylight Frame, Aura Frames, Hearth Display | vs, subscription |
+| Emergency preparedness | ReadyWise, My Patriot Supply, 4Patriots, Survival Frog, Fatal Blackout | reviews, vs, legit |
+| Power stations | EcoFlow, Jackery, BLUETTI | vs, for a fridge |
+| Action & 360 cameras | Insta360 X5, GoPro | coupon code, vs |
+| Psychic & tarot readings | Keen, Kasamba, Purple Garden | reviews, legit, price per minute |
+| Time tracking & social tools | Hubstaff, Time Doctor, Metricool, SocialBee, Buffer | vs, pricing |
 
 Rules: casino and betting only for the user's licensed GEOs and 18+; finance niches (exchanges, prop firms, gold IRA) — the platform's rules on financial content must allow it, and pages say "not financial advice"; Temu and coupon niches are a radar for fresh forums and deal communities (Rumer's note), as offers they are a volume game and the programs ban spam.

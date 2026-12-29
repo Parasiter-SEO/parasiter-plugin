@@ -2,6 +2,20 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.99.0 — 2026-12-29
+
+**💰 16 new niches and 42 affiliate programs in the base.** Not sure what to promote? Rumer's base of programs grew from 20 niches to 36, and from 46 programs to 88 (Pro, Insider for the new ones). New: dogs · water filters · hydrogen water · smart rings · LED masks and red light · titanium kitchenware · barefoot shoes · toothbrushes and whitening · IPL hair removal · photo frames and family calendars · emergency preparedness · power stations · action cameras · psychic readings · team software · social media tools. 20 of the 42 programs are in Awin, so one account covers almost half of them.
+
+**What you see in every niche.** What people search for, with US search numbers. The programs: commission, cookie, how to get approved, a Join link and the date the terms were checked. Ready topics for your first posts. Say *"what can I promote?"*, or name it: *"programs for dogs"*, *"smart ring programs"*.
+
+**The rules come first.** Some programs forbid forum or Reddit spam, some don't mention posting on other people's platforms at all. Each niche says so and tells you when to get a written yes from the program's manager. Where a rate in directories didn't match the program's own page, the base shows the program's own number. Terms change: confirm them on the program's page before you join.
+
+**New niches are search niches too.** Say *"find platforms for water filters"* and PARASITER looks for platforms with that niche's own brands and words.
+
+**Easier choice for beginners.** With no product yet, you first see the niches with programs that accept beginners, not a list of 36.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay. The new niches are already on the server and open without the update.
+
 ## 0.98.0 — 2026-12-29
 
 **🔍 Is it in Google? Does it rank? One tap under your finds.** A post that opens is not yet a post Google shows. Every platform PARASITER finds for you (Pro, Insider) now carries two statuses: **In Google** and **Google top 20**. Until you check them they honestly say **not checked**.
