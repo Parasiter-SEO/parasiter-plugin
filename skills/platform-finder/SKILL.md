@@ -345,6 +345,27 @@ Any wording works too ("is #3 indexed?", "проверь рейтинг", "check
 
 Free or no key: the row shows "🔒 Check in Google" once, on the best row, and the locked card (№56 §2) on a tap. The status still reads "⚪ not checked".
 
+## 📖 How to publish — the card of every platform in the base (Pro / Insider, №152)
+
+From Rumer: every platform needs its own instruction, with the place of the sign-up button, and a click on the platform opens it.
+
+**What the card holds** (`guide` in `platform_get`): price · where the link goes · what to prepare · Sign up (link and where the button is) · numbered steps · a title that fits · the main risk. The server also says how the sign-up was checked and where the steps come from.
+
+**The click — RULE.** In every list that has platforms of Rumer's base (`has_guide: true`): the base, a niche list, the Top-10, the feed, a scan row that is already in the base.
+1. a tool that draws buttons in the chat → the list itself is clickable: each platform's row or name is a button "📖 <platform>" that sends `Open platform card: <platform>`. With 5 platforms or fewer you may take `platforms_search(with_guides: true)` and open the card right under the row;
+2. else `AskUserQuestion` after the list, in the same question "What next?" as №143 and №144: "📖 How to publish on <the strongest platform>";
+3. else one line under the list: "Reply H3 to open the card of platform 3".
+Any wording works: "how do I post on Spotify?", "where is the sign-up on Heyzine?", "как разместиться на Publuu".
+
+**Showing the card.** Call `platform_get` for that one platform, follow `how_to_show_guide`, in the user's language, the whole card in one message: all the steps in their order, the sign-up as a clickable link (№84). Under it Rumer's note and the live example. End with the next step: **"Write my post for <platform>"** → `sales-review-writer` with this platform, its title pattern and link place.
+- **Never invent steps.** No card (`guide` is null) or a platform outside the base → say "no card for this platform yet", give the sign-up link you opened yourself, and offer `platform-analyzer` ("how do people publish on X?").
+- `signup_checked` says "open it by hand" → say it in the card: PARASITER couldn't open that page itself.
+- The steps are the site's usual flow unless the card says "Rumer's own notes": if a button is named differently, the user tells you, and you suggest /support in @parasiter_bot so Rumer corrects the card.
+- The risk line is always shown. Where the rules forbid promotion, say so plainly before the steps.
+- Never print the cards of the whole base in one go: one platform, one card.
+
+Free or no key: the row keeps its sign-up link and Rumer's note, as always. On "how do I post there" on a Free key → the locked card (№56 §2): "📖 How to publish: the steps for every platform of the base, Pro / Insider"; then help with the post itself as usual, without calling general advice "the card".
+
 ## Find Similar Software — built into every result (Pro / Insider, №143)
 
 From Rumer: many good platforms are not custom-built, they run on ready-made forum or community software. When one site on a software takes promo posts and ranks, other sites on it often do too. **How well the software does in parasite SEO decides where to look first.**

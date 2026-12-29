@@ -118,6 +118,16 @@ Any wording works, in any language: "ищем сейчас платформы co
 
 **How to find platforms with no competitors (Pro / Insider).** Say "find new platforms" (or a category: "find flipbooks", "find job sites"). Pick a group, then a category (✓ = checked by Rumer's live run), give your niche and language — or skip. You get two kinds of platforms: where affiliates already post (with the date of the newest post: live, fading or closed) and clean ones with open sign-up and no affiliate posts yet, with a test plan. Pick by numbers; they go to your platforms as "testing". Nothing the search finds is sent anywhere: the finds stay in your own folder. Every find gets a "Top 20?" mark — whether its pages already sit in Google's top 20 for commercial queries — and forums and communities are marked as worth a test even without that proof.
 
+## How to publish on a platform: its card
+You chose a platform. Where is the sign-up, and what do you press next? Every platform of Rumer's base has a card. Pro / Insider:
+1. Click the platform in the list, or just ask: *"how do I post on Spotify?"*. Where your app shows no buttons, reply H3 for platform 3.
+2. The card shows the price, where your link goes, what to prepare, **where the sign-up button is**, the publishing steps in order, a title that fits and the main risk.
+3. Tap **Write my post** and PARASITER writes the text for exactly this platform.
+
+The card says how the sign-up page was checked. If it says "open it by hand", that site blocks automatic checks. Sites change their buttons: if something looks different, write /support in @parasiter_bot and Rumer corrects the card for everyone. If the rules of a site forbid promotion, the card says so.
+
+On Free you get the sign-up link and Rumer's note for each of your 50 platforms.
+
 ## Software: what a site is built on
 Next to every found platform you see what it is made on: **XenForo, MyBB, Invision, vBulletin, Discourse** and so on. Pro / Insider:
 - **custom-built** — the site runs on its own code, like Reddit or Medium.
