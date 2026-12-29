@@ -1,6 +1,6 @@
 ---
 name: work-log
-description: The user's parasite SEO journal of work, traffic and sales, and their personal inventory of pages and platforms; keeps the publication queue — next pages ranked by what earns (fix, scale, expand, explore). Imports pages they already published and builds their own platform base; records every action, sale (by hand or from affiliate network exports) and traffic; ties sales to pages by sub-ID; gives reports for any day, week or month, effectiveness by page, platform, offer, program and content type, and a queue of pages due for checks. Use when the user uploads or pastes their pages, asks for "my platforms", marks priority pages or platforms, asks which pages are in the top, wants to see or download their base of posts ("open my base", "my posts in Excel"), asks where their data is or who can see it ("where is my data", "does the server see my sales", "what does PARASITER send"), "what should I write and where", "which topics are missing on X", reports work or a sale, uploads a sales or traffic export, asks "what did I do / earn this week", wants a report, asks what needs checking, or asks about Bing or AI-answer visibility.
+description: The user's parasite SEO journal of work, traffic and sales, and their personal inventory of pages and platforms; keeps the publication queue — next pages ranked by what earns (fix, scale, expand, explore). Imports pages they already published and builds their own platform base; records every action, sale (by hand or from affiliate network exports) and traffic; ties sales to pages by sub-ID; gives reports for any day, week or month, effectiveness by page, platform, offer, program and content type, and a queue of pages due for checks. Use when the user uploads or pastes their pages, asks for "my platforms", marks priority pages or platforms, asks which pages are in the top, wants to see or download their base of posts ("open my base", "my posts in Excel"), asks where their data is or who can see it ("where is my data", "does the server see my sales", "what does PARASITER send"), "what should I write and where", "which topics are missing on X", reports work, a sale or a cost ("I spent $15 on…"), uploads a sales or traffic export, asks "what did I do / earn this week", says "my month", wants a report, asks what needs checking, or asks about Bing or AI-answer visibility.
 ---
 
 # Work Log
@@ -82,6 +82,7 @@ The point of Free is to let the user see their own first result inside PARASITER
 In the user's project folder (formats in `references/log-format.md`):
 - `parasite-seo-progress.csv` — work journal: pages, checks, audits, traffic, imports (the same file `goals` reads).
 - `parasite-seo-sales.csv` — one row per sale, logged by hand or imported.
+- `parasite-seo-expenses.csv` — what the user spent (Mode 15): one row per cost, `repeat: monthly` for subscriptions.
 - `parasite-seo-queue.csv` — the publication queue (Mode 12): next pages ranked by what earns, updated in place.
 - `parasite-seo-platforms.csv` — the user's own platform base: one row per platform they publish on (domain, type, language, link rules, account, score, state). Built automatically from their pages; the only file here whose rows are updated in place.
 
@@ -473,6 +474,28 @@ python3 scripts/aicheck.py parasite-seo-progress.csv --engines ai_mode,chatgpt,g
 - AI answers change from run to run: one check is a sample. Compare monthly on the same queries, not day to day. Start with ★ or earning pages and AI Mode only; add ChatGPT and Gemini when the user wants the full picture.
 - Not cited but the page ranks in Google or Bing → run `page-audit`: its **AI-ready** line says what to add (answer first, facts with dates, named comparison table, Q&A).
 - The user's **own site** (if they have one): Bing Webmaster Tools → AI Performance shows how often Copilot cites the site and for which queries; the CSV exports can be uploaded to `client-reports`. Parasite pages live on other people's domains, so this report and IndexNow only work for sites the user owns.
+
+## Mode 15 — My month: one page with the work, results, costs and profit (№149)
+
+"my month", "monthly report", "мой месяц", "итоги месяца", the bot's message on the 1st → last month, unless the user names another ("my November").
+
+1. **Collect what is missing, in one message, only the lines that apply:** sales reports for the month from programs without one (Mode 2; "no sales from X" is an answer) · **what was spent** · pages published but not logged. "Skip" is fine: what is missing stays unknown on the page. Never wait for a complete month.
+2. **Costs.** "I spent $15 on DataForSEO", "Claude is $20 a month", a receipt or a screenshot → log at once, without questions when amount and purpose are clear:
+```
+python3 scripts/monthreport.py expense parasite-seo-progress.csv --amount 15 --what "DataForSEO balance" --category seo-data [--currency EUR] [--date 2026-12-05] [--monthly]
+python3 scripts/monthreport.py no-costs parasite-seo-progress.csv --month 2026-12      # "I spent nothing"
+python3 scripts/monthreport.py expenses parasite-seo-progress.csv --month 2026-12      # "what did I spend?"
+python3 scripts/monthreport.py stop parasite-seo-progress.csv --what "Claude"          # a monthly cost ended
+```
+   Categories: seo-data · indexing · placements · accounts · content · subscriptions · other. A monthly cost is logged once with `--monthly`. Costs work any day, not only at the end of the month. Card numbers and receipts' personal data are never written down.
+3. **Build the page:** `python3 scripts/monthreport.py build parasite-seo-progress.csv --month 2026-12 --lang ru` (Free key: add `--no-money`). It takes everything from the files: articles and their status now, platforms, platform searches (`pattern-runs.csv`), checks, audits, finished tasks and days with a plan, commission, costs, profit, the month before, next month's list. Show it by `../navigator/references/visual-reports.md`; one page **per month**, titled "PARASITER · <month>", its link saved under `visuals:` as `month 2026-12`.
+4. **In the chat:** 3–5 lines: profit (or what is unknown and why), the best page or offer, what didn't work, one thing for next month. Profit = commission − costs in one currency and only when both are known; pending commission is named. No forecasts.
+5. **Telegram and email: counts only.** The first time ask once: "Send you a short summary each month to Telegram and email? Only counts and the link to your page, never money." Save `monthly_send: yes|no` in the profile. Yes → `monthly_report` action `send` with `month`, the `COUNTS` line of the script as `counts`, and the page's claude.ai `link` (no page in Claude Code → no link). Never put sales, costs, profit, page addresses or names into it: the server refuses them. Say where it went. Not linked Telegram → offer "connect Telegram" in one line.
+6. **By itself every month:** offer once, after the first page: "Want this page to build itself on the 1st?" → a scheduled task in the user's own Claude on the 1st at 10:00 with the prompt "my month", if their Claude can schedule. In that run nothing is asked: build with what the files hold and name what is unknown. "Turn off the monthly summary" → `monthly_report` action `off` (or `/month off` in the bot); only the email → `email_off`.
+
+"version to share" → `build … --share`: without the private platforms, their pages and sales. It still shows commission, costs and profit: add `--no-money` when the user doesn't want to show them, and ask which one before making it. Never send the shared version through `monthly_report`.
+
+**Plans:** Pro / Insider: everything. Free key: the page of the 10-page journal without sales, costs and profit; costs, profit and the summary to Telegram and email are 🔒 Pro (skip steps 2, 5 and 6 there).
 
 ## 📊 Visualization — RULE (№148)
 

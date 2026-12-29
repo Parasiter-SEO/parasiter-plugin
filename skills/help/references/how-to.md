@@ -220,6 +220,18 @@ Every Monday at 10:00 (Kyiv time) the PARASITER bot asks for last week's numbers
 **Logged it but the week isn't marked?** (for example, your Claude permissions block PARASITER's mark) Tap **✅ Done** under the Monday message, or send `/checkin done` to the bot. No Claude permission and no reports needed: only the mark is sent. `/checkin` shows this week's state and what is still missing.
 Buttons in the bot: **Done** · **Remind me at 19:00** · **Position check** · **Skip this week** · **Turn off**. Commands: `/checkin` · `/checkin done` · `/checkin skip` · `/checkin off` / `/checkin on`, or say "turn off Monday check-ins" in Claude. Your exports stay in Claude: never send files or keys to the bot.
 
+## My month: work, costs and profit on one page
+On the 1st the bot reminds you (Pro, Insider), and any day you can say **"my month"** or "my November":
+1. Bring the month's sales reports and say what you spent: **"I spent $15 on DataForSEO"**, **"Claude is $20 a month"** (a monthly cost is counted every month by itself). Nothing spent? Say so: that counts too.
+2. A private page opens: articles and what is in Google, platforms, searches, checks, finished tasks, commission, **costs and profit**, a comparison with the month before and a list for the next month. Save it as a PDF.
+3. Say yes to the summary (Pro, Insider), and it comes to your **Telegram and email**: only counts ("12 pages published, 9 in Google") and the link to your page. **Money never leaves your Claude**: our server refuses anything but whole-number counts and doesn't store the link.
+
+No sales report or no costs? The page says "unknown" and doesn't invent a profit. Commission and costs in different currencies are shown separately, without a profit.
+
+**Every month by itself:** ask Claude to build it on the 1st, and it sets a scheduled task in your own Claude. **Turn off:** /month off in the bot, or /month email off for the email only. **Show it to someone:** "version to share" leaves out your private platforms, and the money too if you ask.
+
+Free: the page of your month for the 10-page journal, without sales, costs, profit and the summary.
+
 ## Weekly review
 First session of the week, or "am I on track?" → `goals` compares plan and fact from the journal, replaces assumptions with your numbers, sets next week. After a Monday check-in it runs on the fresh numbers.
 
