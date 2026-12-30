@@ -2,6 +2,10 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.104.1 — 2026-12-30
+
+**Client reports spell platforms correctly.** LinkedIn, YouTube and EIN Presswire now look in the report the way your client knows them.
+
 ## 0.104.0 — 2026-12-30
 
 **🏢 PARASITER for agencies and freelancers.** Say *"I'm an agency"* and every client gets a folder of their own: brief, plan, approvals, results and reports.

@@ -51,6 +51,7 @@ STAGES = ("brief", "plan", "text", "report")
 REMIND = 3                                                 # days without an answer before a reminder
 CHECKPOINTS = (14, 30, 60, 90)
 DONE = ("published",)
+NAMES = {"linkedin": "LinkedIn", "youtube": "YouTube", "tiktok": "TikTok", "einpresswire": "EIN Presswire", "globenewswire": "GlobeNewswire", "producthunt": "Product Hunt", "slideshare": "SlideShare"}   # as the client knows them
 
 L = {
     "en": dict(start="Where we start", start_h="Where {c} stands before the work", plan="Content plan", plan_h="Pieces for your approval: {n}", d14="First results", d14_h="Live pages: {a} of {n}", month="Monthly report",
@@ -614,7 +615,7 @@ def cmd_today(a):
 
 
 def shown(p, hide, t):
-    return t["hidden"] if hide and p.lower() in hide else p[:1].upper() + p[1:]
+    return t["hidden"] if hide and p.lower() in hide else NAMES.get(p.lower(), p[:1].upper() + p[1:])
 
 
 def live(pages):
@@ -909,6 +910,7 @@ def self_test():
     ok("written", "trusting", "1")
     ok("published", "trusting", "1", "https://medium.com/t")
     assert "Клиент Два" in ok("list") and "No client" in no("report", "nobody", "plan")
+    assert shown("linkedin", set(), L["en"]) == "LinkedIn" and shown("medium", set(), L["en"]) == "Medium"
     print("agency self-test: OK")
 
 
