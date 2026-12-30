@@ -2,6 +2,22 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.104.0 — 2026-12-30
+
+**🏢 PARASITER for agencies and freelancers.** Say *"I'm an agency"* and every client gets a folder of their own: brief, plan, approvals, results and reports.
+
+**How the work goes.** Give the client's site: PARASITER fills the brief and leaves a few questions only the client can answer. Then month 0 (what they had before you), a content plan, the texts. The client approves each stage, and the next one doesn't open before that. Later you can always see who said yes, when and to which version.
+
+**Results on the way, not only at the end.** A 5-line status every week, first results on day 14, then a report every 30 days: visits and leads from your pages, searches for the client's brand, positions against month 0. No data? It says "unknown".
+
+**Your name on it.** Client reports are a page and a PDF with your agency's name and colour. PARASITER is not mentioned.
+
+**Every morning.** *"What do we do today?"* shows all clients at once: who hasn't answered for 3 days, what to write, publish and check.
+
+**Who gets it.** Insider. Client data stays on your computer, you send everything to clients yourself. Report pages need the full plugin in Claude Code.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.103.0 — 2026-12-29
 
 **📖 How to publish on every platform.** Click a platform in Rumer's base and its card opens: where the sign-up button is, what to prepare, where your link goes, the steps one by one, a title that fits and the main risk. Or just ask: *"how do I post on Spotify?"*

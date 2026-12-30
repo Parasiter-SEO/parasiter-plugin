@@ -14,6 +14,7 @@ Ask once, in the working language, as a numbered choice:
 5. **Local business** — clients in my city or area: calls, bookings, visits
 6. **Blogger / influencer / creator** — I grow my channel, profile or name
 7. **Course, coaching or info product** — I sell my own knowledge
+8. **Agency or freelancer** — I do this for clients: brief, approvals, reports (Insider)
 You can change it any time: say "change my role"."
 
 Save two lines in the profile (the four `role` values stay compatible with every skill):
@@ -27,12 +28,13 @@ Save two lines in the profile (the four `role` values stay compatible with every
 | 5 | `business` | `local` | call, booking, route, visit |
 | 6 | `creator` | `influencer` | subscriber, follower, view |
 | 7 | `project` | `infoproduct` | sale of the course / coaching, or a lead to the free lesson |
+| 8 | `agency` | — | the target action of each client, from that client's brief |
 
 The user's story often answers it already ("I run a Shopify store", "we're an IT outsourcing company") — then confirm in one line instead of asking. Mixed answers (an affiliate who also has a channel) → the main one is the role; note the other as `also:`. Old profiles with `role: project` or `role: business` and no `type` → ask only the type once ("startup or info product?" / "services, e-commerce or local?").
 
 **The target action replaces "sale" everywhere for non-affiliates:** goals, journal, reports, page audit and every CTA count the target action of the user's type. Affiliate EPC / RPM / commission appear only for affiliates.
 
-**Agencies — next stage.** There is no agency mode yet (a separate plan is coming). If the user says they are an agency or a freelancer working for clients → one line: "Agency mode is coming as a separate plan. For now I'll set you up for one client as *Company or services* (or the client's type)." Then go on with that type for one client.
+**Agencies (№123, Insider).** "I'm an agency", "I work for clients", a freelancer with clients → `role: agency` and the skill `client-workspace`: a folder per client, brief → month 0 → plan → texts → interim results → report, each stage approved by the client. **Every client has a type of their own** (`clients/<slug>/client.json`: startup, services, ecommerce, local, influencer, infoproduct): while a client is in work, every skill uses that type's row from the tables below (queries, content, profiles, target action) and that client's journal. The agency's own profile keeps only the role, language and Claude plan. First setup for this role: language and role → Claude plan → agency name and colour → first client → its brief. Affiliate offers, income goals and the "your story" questions about earnings are skipped. On Pro or Free: the locked card for `client-workspace`, then set up one client as their type, so work can start at once.
 
 ## Brands use the official platforms first (types startup, services, ecommerce, local, infoproduct, influencer)
 
@@ -49,7 +51,7 @@ A brand's first parasite SEO is its **own official profiles** on sites Google an
 
 After the profiles, the same parasite SEO as everyone: pages on the platform base (articles, documents, podcasts, communities, Q&A) that answer category and problem queries and link to the user's site with UTM.
 
-## The four route families (affiliate · project · business · creator; `type` refines them)
+## The four route families (affiliate · project · business · creator; `type` refines them; `agency` works by the row of each client)
 
 | | Affiliate | Project / startup | Business | Creator / profile |
 |---|---|---|---|---|
@@ -78,12 +80,13 @@ Everything else is the same for all four: `navigator`, `goals`, `platform-finder
 
 ## Old profiles
 
-A profile without `role` or with `role: affiliate` from the affiliates-only time → ask the role question once at the next session start ("PARASITER now sets up routes for affiliates, projects, businesses and creators — which one is yours?"), unless the user's data already shows affiliate work (affiliate links, sales from networks) — then keep `affiliate` and mention in one line that the role can be changed. Old `agency` / `site owner` → ask the question; `creator` → `creator`; `other` → ask.
+A profile without `role` or with `role: affiliate` from the affiliates-only time → ask the role question once at the next session start ("PARASITER now sets up routes for affiliates, projects, businesses and creators — which one is yours?"), unless the user's data already shows affiliate work (affiliate links, sales from networks) — then keep `affiliate` and mention in one line that the role can be changed. Old `agency` → `agency` (№123); old `site owner` → ask the question; `creator` → `creator`; `other` → ask.
 
 ## Skills by role (№115 — replaces "Hidden skills" of №100)
 
 - `brand-profiles` — every role except affiliate (affiliates use it only for their own author brand, strategy #15).
 - `creator-channels`, `video-seo` (+ agent `video-seo-checker`) — shown to `creator`; offered to e-commerce, startups and info products when they run a YouTube / Instagram / TikTok channel (`video-seo` for any video they publish).
 - `paid-placements` (+ agent `placement-scout`) — shown to `project` and `business` types startup, services, ecommerce, infoproduct (press releases for launches and news; first placement is a test you can afford to lose). Never pushed to beginners spending their last money.
+- `client-workspace` — `agency` only (panel 21, Insider). Agencies also see 17–20: they use them for clients.
 - `affiliate-finder` (+ `affiliate-scout`) and Rumer's starter programs — affiliates only.
 - For affiliates the three brand / creator / placement skills stay off the panel and run only when named.

@@ -8,7 +8,7 @@ PARASITER does not know how the user wants to work today. Publishing, uploading 
 
 ## The panel is the user's working desk (№29, №78)
 
-PARASITER is first of all a **working panel**: every tool at hand, any moment — navigator and the day plan are help, not a required route. One set of **16 skills and 7 agents**, numbered **1…16 without gaps**, fixed, for every role (№100). For `project`, `business` and `creator` skill 3 (`affiliate-finder`) and Rumer's starter programs in Б4 / B4 are hidden (B4 = "My product and links"); the numbers of the other skills don't change. No agency or client functions. `client-reports` is shown only as "Analytics: what earns and what to scale" — never as client reports.
+PARASITER is first of all a **working panel**: every tool at hand, any moment — navigator and the day plan are help, not a required route. One set of **16 skills and 7 agents**, numbered **1…16 without gaps**, fixed, for every role (№100). For `project`, `business` and `creator` skill 3 (`affiliate-finder`) and Rumer's starter programs in Б4 / B4 are hidden (B4 = "My product and links"); the numbers of the other skills don't change. Clients of an agency are skill 21 (№123), shown to `role: agency` only. `client-reports` is shown only as "Analytics: what earns and what to scale" — never as client reports.
 
 ## 🏆 Top-10 of the week — pinned at the very top
 
@@ -75,11 +75,13 @@ A base above the user's plan stays listed, marked "🔒 Pro" with what it would 
 | 18 | creator-channels | your channels as search assets (YouTube, Instagram, TikTok…) | Free |
 | 19 | video-seo | every video findable in Google and in-app search | Free · Pro checks |
 | 20 | paid-placements | press releases and sponsored articles for launches and news | Pro |
+| **Clients** — `agency` (№123) | | | |
+| 21 | client-workspace | your clients: brief, approvals, month 0, interim results, reports in your name | Insider |
 
 Agents: video-seo-checker → 18, 19 · placement-scout → 20 · platform-scout → 5 · affiliate-scout → 3 · product-researcher → 9 · serp-analyst → 8, 4 · page-checker → 14, 12 · independent-auditor → 11 · index-checker → 13
 
 ### Rows by role (№115)
-Skills 1–16 are the same for everyone (skill 3 `affiliate-finder` only for affiliates). The "Brand and channels" rows 17–20 are shown by role (`roles.md` "Skills by role"): every non-affiliate role sees 17; `creator` sees 17–19; startup, services, e-commerce and info product see 17, 19, 20 (18 too when they run channels); local sees 17 (18 when they run Instagram / TikTok). Affiliates don't see 17–20; the skills still start by name. Numbers never change.
+Skills 1–16 are the same for everyone (skill 3 `affiliate-finder` only for affiliates). The "Brand and channels" rows 17–20 are shown by role (`roles.md` "Skills by role"): every non-affiliate role sees 17; `creator` sees 17–19; startup, services, e-commerce and info product see 17, 19, 20 (18 too when they run channels); local sees 17 (18 when they run Instagram / TikTok). `agency` sees 17–21, and its panel opens with one line per client from `client-workspace` `today` (what waits for the client, what is due), under the Top-10 and above the bases; skill 3 is hidden. Affiliates don't see 17–21; the skills still start by name. Numbers never change.
 
 ### "All functions"
 "All functions" / "все функции" shows every row of the user's role plus one line "Other roles also have: …" — the panel is the whole of PARASITER.
@@ -91,7 +93,7 @@ On Claude Pro (`claude_plan: pro`) every skill row and base gets a mark after th
 `N · name — what it does · plan · [🟢/🟡/🔴 on Claude Pro] · ✓ tried DD.MM / ○ not yet` — under the 🏆 Top-10 line and the "Bases and data" row (Б1…Б5), which always come first.
 - The plan is marked against the user's plan (`account_info`): above their plan → "🔒 Pro" / "🔒 Insider", still listed, never hidden, in its usual place. Choosing it gives the locked card (`upgrade-showcase.md` §2) and the alternative on their plan.
 - Above the panel, one line of progress counted on the panel: **"Explored: 9 of 16 skills · 5 of 7 agents"**; under it, the last 3 tried ("last: page-audit 03.11 · goals 02.11 · platform-finder 02.11").
-- Under the panel: "Reply with a number. **0** — this menu any time." Below Insider, then the unlock line (№56): "🔒 N of M functions are locked on your plan. **Insider opens all 17 + 7 agents** (<Insider price>) · Pro opens 14 (<Pro price>) — prices from `account_info.prices` — <upgrade link>" (Pro user: the 3 Insider functions + /upgrade). N counts the locked rows of the panel.
+- Under the panel: "Reply with a number. **0** — this menu any time." Below Insider, then the unlock line (№56): "🔒 N of M functions are locked on your plan. **Insider opens all 18 + 7 agents** (<Insider price>) · Pro opens 14 (<Pro price>) — prices from `account_info.prices` — <upgrade link>" (Pro user: the 3 Insider functions + /upgrade). N counts the locked rows of the panel.
 
 ## Starting a skill by number
 - "5" (or "5 VigRX Plus", "12 https://…") starts that skill at once with what was given. Nothing given → the skill asks one short question or offers a quick demo on the user's own data; no data yet → a short example on a sample product, marked as a sample.

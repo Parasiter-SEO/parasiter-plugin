@@ -26,7 +26,8 @@ Spec (all keys optional except title). Text in the user's working language. Numb
                        {"private": true, "cells": [...]}]}],
   "sections": [{"title": "What worked", "items": ["...", "..."]}],
   "footnote": "Where the numbers come from.",
-  "private_words": ["name of a private platform"], "logo_text": "Northwind Digital"
+  "private_words": ["name of a private platform"],
+  "logo_text": "Northwind Digital", "accent": "#0E8F6E"                               # an agency's own report (№123): its name and colour, PARASITER is not named anywhere
 }
 Tones: live (blue) · good (cyan) · warn (gold) · bad (red) · none (grey, not checked / unknown).
 Everything is escaped; links only to http(s). A null is shown as "unknown", never as zero.
@@ -40,7 +41,7 @@ import sys
 from pathlib import Path
 
 E = html.escape
-TONES = {"live": "var(--blue)", "good": "var(--cyan)", "warn": "var(--gold)", "bad": "var(--red)", "none": "var(--non)"}
+TONES = {"live": "var(--blue)", "good": "var(--good)", "warn": "var(--gold)", "bad": "var(--red)", "none": "var(--non)"}
 SERIES = ["#3D74FF", "#2FD3E0", "#FFC44D", "#A78BFA", "#FF7A85", "#8FB0FF", "#5FE3B0", "#93A0B3"]
 T = {
     "en": dict(pdf="Download PDF", done="Saved", fail="Not saved, press again", find="Search", all="All", shown="Shown", of="of", unk="unknown", by="Prepared by"),
@@ -91,9 +92,9 @@ def axes(c, W, H, L, B, top, vmax, unit):
     return out
 
 
-def x_labels(labels, xs, H):
+def x_labels(labels, xs, H, edge=False):
     every = max(1, -(-len(labels) // 8))                   # at most 8 labels, so they never overlap
-    return "".join(f'<text x="{x:.1f}" y="{H - 8}" class="ax" text-anchor="middle">{E(str(lab))}</text>' for i, (lab, x) in enumerate(zip(labels, xs)) if i % every == 0)
+    return "".join(f'<text x="{x:.1f}" y="{H - 8}" class="ax" text-anchor="{"end" if edge and i and i == len(labels) - 1 else "middle"}">{E(str(lab))}</text>' for i, (lab, x) in enumerate(zip(labels, xs)) if i % every == 0)
 
 
 def bars(c):
@@ -133,7 +134,7 @@ def line(c):
             if len(run) > 1:
                 out.append(f'<polyline points="{" ".join(f"{p[0]:.1f},{p[1]:.1f}" for p in run)}" fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
             out += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{col}" class="pt"><title>{E(str(s["name"]))} · {E(str(lab))}: {E(fmt(v, unit))}</title></circle>' for x, y, v, lab in run]
-    return legend(series) + "".join(out) + x_labels(labels, [L + 8 + i * step for i in range(len(labels))], H) + "</svg>"
+    return legend(series) + "".join(out) + x_labels(labels, [L + 8 + i * step for i in range(len(labels))], H, True) + "</svg>"
 
 
 def rows_chart(c):
@@ -204,9 +205,9 @@ def table(tb, i):
 
 
 CSS = """
-:root{color-scheme:dark;--bg:#07090D;--pan:#0D121A;--line:#1C2533;--ink:#E8EDF4;--sub:#93A0B3;--blue:#3D74FF;--cyan:#2FD3E0;--gold:#FFC44D;--red:#FF4D5E;--non:#445063}
+:root{color-scheme:dark;--bg:#07090D;--pan:#0D121A;--line:#1C2533;--ink:#E8EDF4;--sub:#93A0B3;--blue:#3D74FF;--cyan:#2FD3E0;--gold:#FFC44D;--red:#FF4D5E;--non:#445063;--good:#2fd3e0}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.5 Geist,system-ui,"Segoe UI",sans-serif;overflow-x:clip;background:radial-gradient(900px 600px at 82% 40px,rgba(61,116,255,.30),transparent 65%),radial-gradient(800px 700px at 0 900px,rgba(47,211,224,.13),transparent 65%),radial-gradient(rgba(127,139,156,.17) 1.1px,transparent 1.3px) 0 0/26px 26px,var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Geist,system-ui,"Segoe UI",sans-serif;overflow-x:clip;background:radial-gradient(900px 600px at 82% 40px,rgba(61,116,255,.30),transparent 65%),radial-gradient(800px 700px at 0 900px,rgba(47,211,224,.13),transparent 65%),radial-gradient(rgba(127,139,156,.17) 1.1px,transparent 1.3px) 0 0/26px 26px,var(--bg)}
 main{max-width:1180px;margin:auto;padding:26px max(16px,3vw) 60px}
 header{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin-bottom:26px}.brand{font:500 16px "Geist Mono",ui-monospace,monospace;color:var(--cyan);margin-right:auto}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.06;letter-spacing:-.03em;margin:0;font-weight:650;text-wrap:balance;overflow-wrap:break-word}h2{font-size:22px;letter-spacing:-.01em;margin:0 0 6px;line-height:1.25}p{margin:0}.s{color:var(--sub);font-size:14px}
@@ -230,7 +231,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}th{text-
 @media (max-width:760px){.two,.hero.r{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:10px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}td:first-child{grid-column:1/-1}td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--sub)}td small{display:inline;margin-left:8px}}
 @media (prefers-reduced-motion:no-preference){.ht i{transform-origin:left;animation:w .8s cubic-bezier(.2,.8,.2,1)}@keyframes w{from{transform:scaleX(0)}}}
 @page{size:A4;margin:9mm 0;background:#07090D}
-@media print{html{background:#07090D}*{animation:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{zoom:.68}main{padding-top:0;padding-bottom:0}.dl,.f,.n{display:none!important}.hero.r,.two{grid-template-columns:repeat(2,minmax(0,1fr))}.ring svg{filter:none}.hud{box-shadow:none;break-inside:avoid;margin-top:20px;padding:20px 24px}.hud.long{break-inside:auto;border:0;background:none;padding:0 6px}.hud.long::before,.hud.long::after{display:none}thead{display:table-header-group}tr{display:table-row;break-inside:avoid}td{display:table-cell;padding:6px 12px 6px 0;font-size:14px;border-bottom:1px solid var(--line)}td::before{display:none!important}td small{display:inline;margin-left:8px}}
+@media print{html{background:#07090D}body{min-height:0}*{animation:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{zoom:.68}main{padding-top:0;padding-bottom:0}.dl,.f,.n{display:none!important}.hero.r,.two{grid-template-columns:repeat(2,minmax(0,1fr))}.ring svg{filter:none}.hud{box-shadow:none;break-inside:avoid;margin-top:20px;padding:20px 24px}.hud.long{break-inside:auto;border:0;background:none;padding:0 6px}.hud.long::before,.hud.long::after{display:none}thead{display:table-header-group}tr{display:table-row;break-inside:avoid}td{display:table-cell;padding:6px 12px 6px 0;font-size:14px;border-bottom:1px solid var(--line)}td::before{display:none!important}td small{display:inline;margin-left:8px}}
 """
 
 # In a Claude artifact a plain download link does nothing: the "downloads" capability saves the file. As a local file the link works.
@@ -240,6 +241,35 @@ const go=()=>{let k=0;const w=q.value.toLowerCase();for(const r of rs){const ok=
 const b=document.querySelector('a.dl');if(b&&window.claude?.use){let d;claude.use('downloads').then(x=>{d=x;if(!x)b.hidden=true}).catch(()=>{});
 b.addEventListener('click',async e=>{e.preventDefault();const old=b.textContent;try{d??=await claude.use('downloads');const r=await fetch(b.getAttribute('href'));if(!d||!r.ok)throw 0;await d.save({filename:b.getAttribute('href'),data:await r.blob()});b.textContent=L.done}catch{b.textContent=L.fail}setTimeout(()=>b.textContent=old,3000)})}
 """
+
+
+def mix(c, to, k):
+    return tuple(round(a + (b - a) * k) for a, b in zip(c, to))
+
+
+def light(c):
+    f = [(x / 255 / 12.92 if x / 255 <= .03928 else ((x / 255 + .055) / 1.055) ** 2.4) for x in c]
+    return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]
+
+
+def rebrand(page, accent):
+    """The agency's colour instead of the PARASITER blue. Status colours (good, warning, problem) stay, so they keep their meaning."""
+    m = re.fullmatch(r"#?([0-9a-fA-F]{6})", str(accent or "").strip())
+    if not m:
+        return page
+    c = tuple(int(m[1][i:i + 2], 16) for i in (0, 2, 4))
+    for _ in range(12):                                    # readable on the dark page (contrast 4.5 and more)
+        if (light(c) + .05) / (light((7, 9, 13)) + .05) >= 4.5:
+            break
+        c = mix(c, (255, 255, 255), .15)
+    hx = lambda x: "#%02x%02x%02x" % x
+    white, black = (255, 255, 255), (0, 0, 0)
+    on = "#fff" if 1.05 / (light(c) + .05) >= 4.5 else "#07090d"
+    page = page.replace("linear-gradient(90deg,#2B5FF0,#1F57E6);color:#fff", f"{hx(c)};color:{on}")
+    for old, new in (("#3D74FF", hx(c)), ("#2FD3E0", hx(mix(c, white, .4))), ("#8FB0FF", hx(mix(c, white, .55))), ("#1B3FA8", hx(mix(c, black, .5))),
+                     ("rgba(61,116,255", "rgba(%d,%d,%d" % c), ("rgba(47,211,224", "rgba(%d,%d,%d" % mix(c, white, .4))):
+        page = page.replace(old, new)
+    return page
 
 
 def shared(spec):
@@ -270,8 +300,10 @@ def render(spec, pdf=""):
     g = spec.get("gaps") or {}
     gaps = (f'<section class="hud"><h2>{E(str(g["title"]))}</h2><div class="gaps">' + "".join(f'<p><b>{E(str(i["value"]))}</b>{E(str(i["text"]))}</p>' for i in g["items"]) + "</div></section>") if g.get("items") else ""
     brand = E(str(spec["logo_text"])) if spec.get("logo_text") else "PARASITER" + (" / " + E(str(spec["report"])) if spec.get("report") else "")
-    return ('<!DOCTYPE html>\n<html lang="' + E(lang) + '"><head><meta charset="utf-8"><title>' + E(str(spec["title"])) + '</title>'
-            '<meta name="claude:search" content="PARASITER visual report: key figures, charts and tables of a parasite SEO report, with search and a PDF. Dark dashboard with blue and cyan charts.">'
+    about = "Client report: key figures, charts and tables, with a PDF." if spec.get("logo_text") else (
+        "PARASITER visual report: key figures, charts and tables of a parasite SEO report, with search and a PDF. Dark dashboard with blue and cyan charts.")
+    page = ('<!DOCTYPE html>\n<html lang="' + E(lang) + '"><head><meta charset="utf-8"><title>' + E(str(spec["title"])) + '</title>'
+            f'<meta name="claude:search" content="{about}">'
             '<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@500&amp;display=swap">'
             f"<style>{CSS}</style></head><body><main><header><span class=\"brand\">{brand}</span><span class=\"s\">{meta}</span>"
             + (f'<a class="dl" href="{E(pdf)}" download>{t["pdf"]}</a>' if pdf else "")
@@ -279,6 +311,7 @@ def render(spec, pdf=""):
             + (f'<div class="kpis">{kp}</div>' if kp else "") + f"</div>{rg}</div>" + (f'<div class="two">{"".join(cards)}</div>' if cards else "") + gaps
             + "".join(table(x, i) for i, x in enumerate(spec.get("tables", []))) + (f'<p class="s foot">{E(str(spec["footnote"]))}</p>' if spec.get("footnote") else "")
             + "</main><script>{const L=" + json.dumps(t, ensure_ascii=False).replace("<", "\\u003c") + ";" + JS + "}</script></body></html>\n")
+    return rebrand(page, spec.get("accent"))
 
 
 def to_pdf(html_path, pdf_path):
@@ -352,6 +385,9 @@ def self_test():
         pass
     else:
         raise AssertionError("a chart that names a private platform must stop the shared version")
+    ag = render({**sp, "charts": [], "tables": [], "logo_text": "Northwind", "accent": "#0b3d2e"})
+    assert "PARASITER" not in ag and "Northwind" in ag and "#3D74FF" not in ag and "#2fd3e0" in ag and "#0b3d2e" not in ag, "own name, own colour, made readable"
+    assert "PARASITER" in render(sp) and render({**sp, "accent": "red;}"}) == render(sp)
     td = Path(tempfile.mkdtemp())
     (td / "r.pdf").write_text("old")
     assert "not created" in build(sp, td / "r", pdf=False)[1] and not (td / "r.pdf").exists()

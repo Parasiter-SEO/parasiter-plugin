@@ -57,7 +57,7 @@ Options that usually fit after this part (adapt to the user's products and words
 
 Part of PARASITER by Rumer (Affiliate Credo).
 
-PARASITER is for anyone doing parasite SEO — mostly beginners: affiliates, own projects and startups, businesses, creators (№100). One system, four routes (`references/roles.md`). No agency mode.
+PARASITER is for anyone doing parasite SEO — mostly beginners: affiliates, own projects and startups, businesses, creators (№100). One system, four routes (`references/roles.md`), and agencies who run them for clients (№123, `client-workspace`, Insider).
 
 ## Panel, jumping and exploring — RULE (№26)
 
@@ -91,9 +91,9 @@ If the user changes language mid-conversation ("let's switch to English"), updat
 
 ## Step 0 — Who is the user
 
-**Ask how the user wants to use parasite SEO (№100, replaces №82).** No `role` in the profile → right after the language, ask the role question from `references/roles.md` (7 types: affiliate · startup / SaaS · company & services · e-commerce · local · creator · info product), or confirm it in one line when the story already says it. Save `role` and `type` and give one line on what PARASITER does on that route. Then Step 1 — the full system for every role.
+**Ask how the user wants to use parasite SEO (№100, replaces №82).** No `role` in the profile → right after the language, ask the role question from `references/roles.md` (8 answers: affiliate · startup / SaaS · company & services · e-commerce · local · creator · info product · agency), or confirm it in one line when the story already says it. Save `role` and `type` and give one line on what PARASITER does on that route. Then Step 1 — the full system for every role.
 
-The route by role (what we promote, the link, target queries, content types, goal metric, which skills are left out) is the table in `references/roles.md`; every skill that writes, plans or counts follows it. No agency role: answer as `roles.md` says. "change my role" → ask again and update the profile.
+The route by role (what we promote, the link, target queries, content types, goal metric, which skills are left out) is the table in `references/roles.md`; every skill that writes, plans or counts follows it. **`role: agency` (№123):** today's plan comes from `client-workspace` (`today`: all clients at once, broken pages and client deadlines first), "new client", "brief", "approved", "client report", "month 0", "switch to <client>" go there; any other task on a client runs its usual skill with that client's type and journal. "change my role" → ask again and update the profile.
 
 ## Claude plan — Lite or the skills' agents (№33)
 
@@ -292,6 +292,7 @@ Ask "Start with #1?" When the user agrees, follow the target skill. After each t
 | Is it alive / indexed / ranking | platform-monitor |
 | Get pages into Google, which indexer, indexing stats | indexing |
 | What earns, what to fix | client-reports |
+| Clients of an agency: brief, approvals, plan, status, client report | client-workspace |
 | Questions about PARASITER itself: what it does, how to …, plans | help |
 | Rumer's terms — Web 2.0, Web 3.0, Creative SEO: what they mean | help (`help/references/rumer-concepts.md`) |
 | "Find Web 2.0 platforms" / "how do people publish on X?" (Web 3.0) | platform-finder / platform-analyzer |
