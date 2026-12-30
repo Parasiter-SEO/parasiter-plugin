@@ -13,7 +13,7 @@ If you called agents for this reply, add them after an arrow: `▸ PARASITER · 
 
 ## Show what the next plan opens — RULE (№56)
 
-Insider skill. On Free or Pro, Step 0 answers with the **locked card** from `navigator/references/upgrade-showcase.md` §2 (what it would do for this user now, Insider = all 17 skills + 7 agents, the upgrade link; a Pro user — "your Pro days carry over, /upgrade in the bot"), then the alternative on their plan.
+Insider skill. On Free or Pro, Step 0 answers with the **locked card** from `navigator/references/upgrade-showcase.md` §2 (what it would do for this user now, Insider = all 18 skills + 7 agents, the upgrade link; a Pro user — "your Pro days carry over, /upgrade in the bot"), then the alternative on their plan.
 
 ## Plugin basis and Claude plan — RULE (№33)
 
@@ -51,7 +51,7 @@ Reply in the user's language.
 
 Call `account_info` once per session (reuse the answer if you already have it this session).
 - **Insider, active** → call `insider_method` with `skill: "client-reports"` and follow the returned `method` step by step. The work label, Next steps and Rules in this file still apply; where they are stricter, they win.
-- **Pro, Free, or an expired plan** (or `insider_method` answers `insider_only`) → the locked card (№56, `navigator/references/upgrade-showcase.md` §2) built on: "This is an Insider feature — what took off and where to scale (products, platforms, content types) as a dashboard and PDF (for agencies also white-label client reports). Upgrade: https://parasiter.affiliatecredo.com/?utm_source=plugin&utm_medium=upgrade&utm_campaign=client-reports#pricing". Then offer what works on the current plan: on Pro, the journal reports — what was done and earned for any period and what earns by page, platform, offer and content type (say "what did I do and earn this month?", "what earns?"); on Free, the weekly plan-vs-fact review of goals (say "am I on track?").
+- **Pro, Free, or an expired plan** (or `insider_method` answers `insider_only`) → the locked card (№56, `navigator/references/upgrade-showcase.md` §2) built on: "This is an Insider feature — what took off and where to scale (products, platforms, content types) as a dashboard and PDF. Upgrade: https://parasiter.affiliatecredo.com/?utm_source=plugin&utm_medium=upgrade&utm_campaign=client-reports#pricing". Then offer what works on the current plan: on Pro, the journal reports — what was done and earned for any period and what earns by page, platform, offer and content type (say "what did I do and earn this month?", "what earns?"); on Free, the weekly plan-vs-fact review of goals (say "am I on track?").
 - **No key, or the PARASITER tools are not available** → say in one line that this feature needs the user's PARASITER Insider key connected (connection steps: navigator, "Bought a plan but the server isn't connected"; never ask for the key in the chat), and offer the plan's alternative meanwhile.
 
 Never rebuild the Insider method from memory, other files or earlier conversations.
@@ -63,6 +63,7 @@ Never rebuild the Insider method from memory, other files or earlier conversatio
 
 ## What the user gets (Insider)
 
+- **Agencies:** a report for a client is made by `client-workspace` (№123: month 0, approvals, the agency's name and colour) → go there.
 - **Affiliates:** the review of their asset (live pages, top-3 pages, what earns) and a scale plan — winners by product, platform and content type, where to add pages and angles, what to stop. **No client reports for affiliates (№29):** never offer a white-label / client report, Month 0 or GA4-by-UTM client sections to the affiliate role; call this "Analytics: what earns and what to scale" and keep the dashboard affiliate-only (pages, platforms, offers, commissions).
 Every report comes as a dashboard page and a PDF.
 

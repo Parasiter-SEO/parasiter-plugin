@@ -60,3 +60,6 @@ The page is the user's own and holds everything, their **Web 2.0** platforms too
 - **"version to share" / "версия для показа"** → `reportpage.py … --share`, or `visual_report.py … --share` with `"private": true` on the rows and `"private_words"` filled with the names and domains of the `web2` platforms. The script stops if a chart or text still names one: build it without them.
 - It is a **separate** page and PDF (`…-share`, its own artifact and link), never an update of the private one. The user shares it themselves.
 - Nothing of a report goes to the PARASITER server. The one exception is "my month" with the user's yes: whole-number counts and the link of the private page, for their own Telegram and email.
+
+## Reports for a client of an agency (№123)
+Made by `client-workspace/scripts/agency.py report`, not here: the same look with the agency's name (`logo_text`) and colour (`accent`), and PARASITER named nowhere.

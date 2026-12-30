@@ -50,6 +50,10 @@ def collect_files(folder):
         if n.startswith(PREFIX) and n not in known and not n.lower().endswith(SKIP_EXT) \
                 and not n.startswith(PREFIX + "export") and os.path.isfile(os.path.join(folder, n)):
             found.append((n, "Other PARASITER data file"))
+    for root, _, names in sorted(os.walk(os.path.join(folder, "clients"))):      # №123 an agency's clients
+        for n in sorted(names):
+            if n.lower().endswith((".csv", ".json", ".md")):
+                found.append((os.path.relpath(os.path.join(root, n), folder).replace(os.sep, "/"), "Client of your agency"))
     return found
 
 

@@ -257,6 +257,17 @@ First session of the week, or "am I on track?" → `goals` compares plan and fac
 ## What took off and where to scale
 "What took off this month?", "where do I scale?" → `client-reports`: the review of your asset (live pages, top 3, what earns) and a scale plan — products that earn get pages on more platforms and new angles, platforms that sell get more posts, what earns nothing in 60 days stops. The navigator puts it into your daily tasks.
 
+## Work for clients (agencies, Insider)
+Say *"I'm an agency"*: PARASITER asks your agency's name and colour for reports. Then, for each client:
+1. **Brief.** *"New client: Acme, acme.com"*. It reads the client's site, fills the brief and leaves 5–7 questions only the client can answer. You send it, the client approves.
+2. **Month 0.** Upload the Search Console export (Performance → Export, last 3 months) and the first positions. Without them growth can't be shown later.
+3. **Plan.** *"Content plan for Acme, January"*: topics, queries, platforms, dates, costs as a page for the client. They answer "approved" or name the rows to change; you write *"Acme approved everything except 4"*.
+4. **Texts.** Written, audited, then sent for approval. A text changed after the yes needs a new yes.
+5. **Publish.** You publish and say *"published 1: <link>"*. Links carry UTM, so GA4 shows visits page by page.
+6. **Interim results.** *"Status for Acme"* every week (5 lines), first results on day 14, then a report on day 30, 60, 90.
+7. **Report.** *"Report for Acme, January"*: visits, leads, searches for the brand, positions against month 0, what we did, what needs attention, what's next. A page and a PDF with your name; PARASITER is not mentioned.
+*"What do we do today?"* shows all clients at once: who hasn't answered for 3 days (with a reminder to send), what to write, publish and check. *"Who approved this?"* shows the name, date and version. Client data stays in `clients/<client>/` on your computer. Report pages need the full plugin in Claude Code; in a normal chat you can do the brief, the plan and the texts.
+
 ## Republish after a removal or a cleanup
 "Which of my pages were on Medium?", "republish my removed pages" → the list with status, earnings and your saved source for each, ★ and earning first. Each is rewritten for a new platform (new title and angle, the platform's format), never copied.
 

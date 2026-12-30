@@ -1,8 +1,8 @@
 {
   "name": "parasiter",
   "displayName": "PARASITER by Rumer",
-  "version": "0.103.0",
-  "description": "Parasite SEO in your AI assistant — one working environment for everyone who does parasite SEO: affiliates, startups and SaaS, companies and services, e-commerce, local businesses, creators and info products. Official brand profiles, platforms, content that converts, audits, indexing, goals and a daily plan, and one journal of every profile, page, post and video you have on other sites.",
+  "version": "0.104.0",
+  "description": "Parasite SEO in your AI assistant — one working environment for everyone who does parasite SEO: affiliates, startups and SaaS, companies and services, e-commerce, local businesses, creators and info products, and for agencies who do it for clients. Official brand profiles, platforms, content that converts, audits, indexing, goals and a daily plan, and one journal of every profile, page, post and video you have on other sites.",
   "author": {
     "name": "Rumer (Affiliate Credo)",
     "url": "https://affiliatecredo.com"
@@ -28,7 +28,8 @@
     "startups",
     "ecommerce",
     "local seo",
-    "creators"
+    "creators",
+    "agencies"
   ],
   "userConfig": {
     "parasiter_key": {
