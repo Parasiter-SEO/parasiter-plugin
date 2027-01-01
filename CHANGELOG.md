@@ -2,6 +2,22 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.105.0 — 2027-01-01
+
+**🗂 Several projects in one PARASITER.** You promote supplements and you also have your own service? Until now it all lived in one journal. Now each business is a project with its own role, journal, links, goals and tasks.
+
+**Where it comes from.** Rumer runs it this way himself: health product reviews in one project, PARASITER in another. Commissions and sign-ups are different numbers and need different plans.
+
+**How to start.** Say *"new project: My Service, https://…"*. What you already have becomes the first project, nothing moves. Then *"switch to My Service"*, and every page, sale and report goes there.
+
+**A launch plan for your own product.** The site is the official source, your profiles are the official channels, parasite pages talk about you from outside, ads bring people back. PARASITER shows every step from Search Console and the pixel to the first outside pages, marks what is done and puts the rest into the project's tasks.
+
+**All projects on one page.** Say **P** or *"my projects"*: pages, what is in Google, what to check, what is urgent. *"Where else can I post this project?"* shows platforms your other projects use and this one doesn't.
+
+**Who gets it.** Pro and Insider, no limit on projects. It needs the full plugin in Claude Code. Your projects stay on your computer.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.104.1 — 2026-12-30
 
 **Client reports spell platforms correctly.** LinkedIn, YouTube and EIN Presswire now look in the report the way your client knows them.

@@ -15,6 +15,8 @@ If you called agents, add them after an arrow (`▸ PARASITER · brand-profiles 
 
 Every answer here is PARASITER at work: Rumer's Brand Profile method (course «Brand Profile», strategy #15 for affiliates' own author brand), the profile table in `navigator/references/roles.md` and the PARASITER platform base — never general knowledge alone. Heavy steps (brand SERP check for many queries) → agent `serp-analyst` by the agents mode in `parasite-seo-profile.md` (`on` → agent, `lite` → one query by web search, `offer` → ask once), as in `navigator/references/agents-and-plan.md`.
 
+**Projects (№153).** `parasite-seo-projects.json` in the user's PARASITER folder → the user runs several projects: run `../navigator/scripts/projects.py where` first, work only with the files in the folder it returns, and add the project to the work label. Rules: `../navigator/references/projects.md`. No such file → one project, nothing changes.
+
 ## Plan
 
 Free: the profile set for the type and the fill-in sheet for **3 profiles**. Pro / Insider: all profiles, posting rhythm, brand SERP checks, journal and monitoring. A locked step shows "🔒 Pro" with what it gives (`navigator/references/upgrade-showcase.md`), never a wall.

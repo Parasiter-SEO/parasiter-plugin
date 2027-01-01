@@ -1,6 +1,6 @@
 ---
 name: navigator
-description: "Entry point of PARASITER for anyone doing parasite SEO — affiliates, own projects and startups, businesses, creators (№100): asks how the user wants to use parasite SEO and builds the route. Reads goals, journal and time and builds today's plan; routes each task to the right skill. Also the PARASITER panel: bases and journal under codes Б1…Б6 / B1…B6 (Б6 = the user's task plan with priorities), every skill under a fixed number, and an exploring mode. Use when the user starts working, asks \"what should I do today\", \"where do I start\", \"what's next\", \"plan my day/week\", says \"menu\", \"panel\", \"0\", a skill number, \"Б1\"/\"B1\"…\"Б6\"/\"B6\", \"task plan\", \"my tasks\", \"add to my plan\", \"done 3\", \"base\", \"my platforms\", \"journal\", \"try all the skills\", \"back\", or seems unsure which skill to use."
+description: "Entry point of PARASITER for anyone doing parasite SEO — affiliates, own projects and startups, businesses, creators (№100): asks how the user wants to use parasite SEO and builds the route. Reads goals, journal and time and builds today's plan; routes each task to the right skill. Also the PARASITER panel: bases and journal under codes Б1…Б6 / B1…B6 (Б6 = the user's task plan with priorities), every skill under a fixed number, and an exploring mode; and several projects in one account, each with its own plan and journal (№153). Use when the user starts working, asks \"what should I do today\", \"where do I start\", \"what's next\", \"plan my day/week\", says \"menu\", \"panel\", \"0\", a skill number, \"Б1\"/\"B1\"…\"Б6\"/\"B6\", \"task plan\", \"my tasks\", \"add to my plan\", \"done 3\", \"base\", \"my platforms\", \"journal\", \"try all the skills\", \"new project\", \"my projects\", \"switch to project X\", \"back\", or seems unsure which skill to use."
 ---
 
 # Navigator
@@ -32,6 +32,8 @@ Any plan, any moment: when something fails (a tool error, a limit, a step that d
 ## Plugin basis and Claude plan — RULE (№33)
 
 Every answer here is PARASITER at work: this skill's steps, Rumer's rules, criteria and references — never general knowledge alone. Name the basis briefly where it matters ("by Rumer's rules", the checklist, score or reference used, "PARASITER platform base"). A request this skill doesn't cover → the right skill; nothing fits → one line "outside PARASITER's skills — I answer by Rumer's general rules", then "0 — menu". Full rule: `navigator/references/agents-and-plan.md`.
+
+**Projects (№153).** `parasite-seo-projects.json` in the user's PARASITER folder → the user runs several projects: run `scripts/projects.py where` first, work only with the files in the folder it returns, and add the project to the work label. Rules: `references/projects.md`. No such file → one project, nothing changes.
 
 ## Next steps (end of every reply)
 
@@ -66,6 +68,7 @@ PARASITER is for anyone doing parasite SEO — mostly beginners: affiliates, own
 - **"Б6" / "B6" / "task plan" / "my tasks" / "add to my plan: …" / "done 3" / "delete 5" / "3 urgent"** → the task plan, `references/tasks.md` (№116): the user's standing list with 🔴 / 🟡 / 🟢 priorities, due dates and done marks, kept in `parasite-seo-tasks.json` by `scripts/tasks.py`, shown as ONE artifact updated at the same link (Claude Code: `tasks.html`). Today's plan takes urgent and due tasks from it first.
 - **"GIR" / "ГИР" / "indexing rate" / "Global Indexing Rate" / "how is indexing now"** → 📡 Global Indexing Rate at once (`indexing_rate`, format in `references/panel.md`), every plan.
 - **"menu" / "panel" / "skills" / "0"** → the panel from `references/panel.md` — **the working desk of the user's role** (№29): the role's skills under its fixed numbers 1…N, ✓ tried / ○ not yet, plan marked, the progress line "Explored: N of <role size> skills · M of <role agents> agents". "all functions" → the full 20. **Bases and data come first on the panel (№32):** Б1 Rumer's platform base · Б2 my platforms · Б3 journal · Б4 offers and links · Б5 feed · Б6 task plan (B1…B6 in English) — a code or "base" / "journal" opens the table at once. PARASITER is a working panel first; the navigator helps, it doesn't lead by force. A **number** starts that skill at once.
+- **"P" / "П" / "my projects" / "new project: …" / "switch to …" / "мои проекты" / "новый проект"** → `references/projects.md` (№153): several businesses in one account, each with its own role, journal, goals, tasks and launch plan. An own product or service next to affiliate work → offer a separate project once, in one line.
 - **"my month" / "monthly report" / "мой месяц" / "итоги месяца" / "I spent $15 on …" / "what did I spend?"** → `work-log` Mode 15 (№149): the month on one page with work, results, costs and profit, and a summary of counts to Telegram and email. First session of a new month and last month has no page yet → one line: "📊 <month> is over: say **my month**".
 - **"📊" / "V" / "visualization" / "визуализация" / "візуалізація" / "show it as a page" / "version to share"** → the last report (or the one named) as a branded page with charts and a PDF, `references/visual-reports.md` (№148). The button stands under every report; saved links live under `visuals:` in the profile and are shown on the panel.
 - **"close the journal" / "закрой журнал" / "what's missing in my journal?"** → `work-log` Mode 14 (№129).
@@ -293,6 +296,7 @@ Ask "Start with #1?" When the user agrees, follow the target skill. After each t
 | Get pages into Google, which indexer, indexing stats | indexing |
 | What earns, what to fix | client-reports |
 | Clients of an agency: brief, approvals, plan, status, client report | client-workspace |
+| A second business, my projects, switching between them | navigator (`references/projects.md`) |
 | Questions about PARASITER itself: what it does, how to …, plans | help |
 | Rumer's terms — Web 2.0, Web 3.0, Creative SEO: what they mean | help (`help/references/rumer-concepts.md`) |
 | "Find Web 2.0 platforms" / "how do people publish on X?" (Web 3.0) | platform-finder / platform-analyzer |

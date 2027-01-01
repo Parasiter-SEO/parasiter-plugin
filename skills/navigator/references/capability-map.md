@@ -22,7 +22,7 @@ The user must always know every skill and agent PARASITER has and not forget the
 **1. Plan**
 | Skill | What it does | How to start | Plan |
 |---|---|---|---|
-| navigator | entry point: first setup, today's plan, leads you through the other skills | "Where do I start?", "What do we do today?" | Pro |
+| navigator | entry point: first setup, today's plan, leads you through the other skills; several projects, each with its own plan and journal | "Where do I start?", "What do we do today?", "New project: <name>" | Pro |
 | goals | starting point, goals, Rumer's rule, weekly review | "Set my goals for 3 months", "Am I on track?" | Free |
 
 **2. Find**

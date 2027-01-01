@@ -36,6 +36,7 @@ FILES = [
     ("parasite-seo-queue-settings.json", "Publication queue mix (scale / expand / explore)"),
     ("parasite-seo-profile.md", "Your PARASITER profile: role, language, time, settings"),
     ("parasite-seo-goals.md", "Goals, milestones and weekly targets"),
+    ("parasite-seo-projects.json", "The list of your projects"),
     ("parasite-seo-writer.md", "Writer settings: voice, author block, disclosure"),
 ]
 PREFIX = "parasite-seo-"
@@ -54,6 +55,10 @@ def collect_files(folder):
         for n in sorted(names):
             if n.lower().endswith((".csv", ".json", ".md")):
                 found.append((os.path.relpath(os.path.join(root, n), folder).replace(os.sep, "/"), "Client of your agency"))
+    for root, _, names in sorted(os.walk(os.path.join(folder, "projects"))):     # №153 the user's other projects
+        for n in sorted(names):
+            if n.startswith(PREFIX) and n.lower().endswith((".csv", ".json", ".md")):
+                found.append((os.path.relpath(os.path.join(root, n), folder).replace(os.sep, "/"), "Your other project"))
     return found
 
 

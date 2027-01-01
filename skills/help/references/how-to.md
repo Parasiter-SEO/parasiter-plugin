@@ -257,6 +257,15 @@ First session of the week, or "am I on track?" → `goals` compares plan and fac
 ## What took off and where to scale
 "What took off this month?", "where do I scale?" → `client-reports`: the review of your asset (live pages, top 3, what earns) and a scale plan — products that earn get pages on more platforms and new angles, platforms that sell get more posts, what earns nothing in 60 days stops. The navigator puts it into your daily tasks.
 
+## Several projects in one account (Pro, Insider)
+You promote affiliate products and also have your own service, shop or channel? Give each its own project: own role, journal, links, goals and tasks.
+1. *"New project: My Service, https://…"*. What you already have becomes the first project, nothing moves.
+2. Own product: PARASITER shows a **launch plan** in one system: site, Search Console, analytics, pixel, schema, blog, official profiles, competitors, platforms, parasite pages, ads. What you agree to goes into the project's task plan.
+3. *"Switch to My Service"* or *"switch to 2"*. From then on every page, sale and report belongs to that project.
+4. *"My projects"* or **P**: all projects on one page with pages, what is in Google, what to check and urgent tasks.
+5. *"Where else can I post this project?"* shows platforms your other projects use and this one doesn't.
+*"Close this project"* hides it, the files stay. Everything lives in `projects/<name>/` on your computer and goes into *"export my base"*. Projects need the full plugin in Claude Code. Free has one project. Clients of an agency are a different thing: see "Work for clients".
+
 ## Work for clients (agencies, Insider)
 Say *"I'm an agency"*: PARASITER asks your agency's name and colour for reports. Then, for each client:
 1. **Brief.** *"New client: Acme, acme.com"*. It reads the client's site, fills the brief and leaves 5–7 questions only the client can answer. You send it, the client approves.

@@ -5,7 +5,7 @@ so they can open them and see for themselves that nothing lives on the PARASITER
 Usage:
   python3 wheredata.py [FOLDER] [--lang en|ru|uk] [--json]
 
-FOLDER defaults to the current folder (the user's project folder). For agencies pass clients/<slug>.
+FOLDER defaults to the current folder (the user's project folder). For agencies pass clients/<slug>, for another project projects/<slug>.
 Read-only: lists files, sizes, rows and last change. Never opens the network, never writes.
 Standard library only.
 """
