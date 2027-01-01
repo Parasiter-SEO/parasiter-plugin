@@ -19,6 +19,8 @@ Pro skill. On Free or with no key, Step 0 answers with the **locked card** from 
 
 Every answer here is PARASITER at work: this skill's steps, Rumer's rules, criteria and references — never general knowledge alone. Name the basis briefly where it matters ("by Rumer's rules", the checklist, score or reference used, "PARASITER platform base"). A request this skill doesn't cover → the right skill; nothing fits → one line "outside PARASITER's skills — I answer by Rumer's general rules", then "0 — menu". Full rule: `navigator/references/agents-and-plan.md`.
 
+**Projects (№153).** `parasite-seo-projects.json` in the user's PARASITER folder → the user runs several projects: run `../navigator/scripts/projects.py where` first, work only with the files in the folder it returns, and add the project to the work label. Rules: `../navigator/references/projects.md`. No such file → one project, nothing changes.
+
 **Agents and Claude plan.** Heavy step: the fresh check of placements → agent `placement-scout`. Mode: `agents:` in `parasite-seo-profile.md`, else `agents_default` from `account_info`.
 - `on` (Claude Max, Team) → run the agent; label `▸ PARASITER · <skill> → placement-scout`.
 - `lite` (Claude Pro) → the **Lite version** below, label `▸ PARASITER · <skill> · Lite`. When the full version would clearly give a better result here, add one line of advice — why, and the phrase **full** ("For 20 products the full version is better: placement-scout checks every one, about 3–5× more of your Claude limits. Say **full** — or I keep Lite").
