@@ -2,6 +2,22 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.106.0 — 2027-01-01
+
+**🔎 Why one forum post goes live and another disappears.** Everyone who posts on forums has seen it: your post is hidden, and someone's review with four links stands right there. Now the breakdown of a forum or community explains it.
+
+**What it looks at.** First the software: XenForo, Discourse, phpBB, Invision, Telligent. Each can check the text (links, words, antispam) and the author (a new account, frequent or similar posts). Then the live post: how long it is, how many links, how they look, where they stand. Then it compares that post with yours.
+
+**Where it comes from.** On one engineers' forum two posts did not get through, while a review with four affiliate links went live there the same day. The likely reason was the account, not the links.
+
+**What to say.** Send the link and say *"break down this platform"*. Your post was hidden? Add *"why didn't mine pass?"*
+
+**Honest limits.** A forum's settings are not visible from outside, so PARASITER marks what it saw, what the documentation says and what is only likely. It doesn't help to trick moderators.
+
+**Who gets it.** The full breakdown on Pro and Insider, the short version in the page audit on Free.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.105.0 — 2027-01-01
 
 **🗂 Several projects in one PARASITER.** You promote supplements and you also have your own service? Until now it all lived in one journal. Now each business is a project with its own role, journal, links, goals and tasks.

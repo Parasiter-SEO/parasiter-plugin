@@ -117,6 +117,7 @@ Give rewritten fragments for the top 1–3 critical issues (new title, quick fac
 
 Always for a page with a URL; for pasted text ask for the platform and run what can be run. Method: `references/platform-part.md` (from the server, free), scored with `platform-analyzer/references/scoring.md` and checked with `platform-analyzer/references/checks.md` (full on Pro / Insider, short outline on Free). Covers:
 1. **How the page was added** — page type, automation signs, clones on the same account / subdomain.
+   **Forum or community → how it lets posts through (№154), always and first:** read the software, what it can check in the text and in the author, how this live post is made, and why it passed: `platform-analyzer/references/software-moderation.md`. Three lines in the report; a conclusion is marked "likely", never given as the site's setting.
 2. **Why it is indexed** — `site:` the subdomain or profile, the exact title in quotes, how fast new posts there get in.
 3. **Other posts on the platform** — 3–10 recent affiliate posts, same niche first, links with dates; plus the **publication frequency**: about how many new posts a day appear there (№126; free, from post numbers or dates: `platform-analyzer/scripts/platformpulse.py pace`).
 4. **Top 10** — 2–3 buyer queries for the page's product and 1–2 for neighbour products: does the platform rank, and who ranks instead; plus the **niches that rank best** there, each with a page and its position (№126; how to check: `platform-analyzer` check 12, "small sample" without an SEO account).

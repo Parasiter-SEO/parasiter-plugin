@@ -137,6 +137,8 @@ Next to every found platform you see what it is made on: **XenForo, MyBB, Invisi
 
 Why look at the software: forums on one software work the same way, so the sign-up, the editor and the place for a link are already familiar. And when a site works for you, **🔎 Find Similar Software** finds others like it. The software says nothing about the rules: every forum has its own owner. Reading it is free.
 
+**Why does one post go live and another disappear?** In the breakdown of a forum or community PARASITER names the software and tells what it can check: the text (links, words, antispam) and the author (new account, frequent or similar posts). It compares the live post with yours and says what is seen on the page, what the software's documentation says and what is only likely. The exact settings of a forum are never visible from outside. Post hidden? Don't send it again: check your email, appeal once, or take another platform.
+
 ## Check in Google
 You found platforms. Are the posts there in Google, and does the site rank? Pro / Insider:
 1. Every platform in a list shows two statuses: **In Google** and **Google top 20**. Until you check them they say **⚪ not checked**: a post that opens is not yet a post Google shows.
