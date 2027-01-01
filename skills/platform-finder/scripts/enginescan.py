@@ -51,11 +51,18 @@ SHAPES = [
     ("phpBB", re.compile(r"/viewtopic\.php\?", re.I)),
     ("MyBB", re.compile(r"/showthread\.php\?tid=", re.I)),
     ("Discourse", re.compile(r"/t/[^/?#]+/\d+", re.I)),
+    ("WoltLab Suite", re.compile(r"/thread/\d+-[^/?#]+", re.I)),
+    ("Flarum", re.compile(r"^https?://[^/]+/(?:forum/)?d/\d+-[^/?#]+", re.I)),
+    ("ActiveBoard", re.compile(r"activeboard\.com/t\d+", re.I)),
     ("Khoros", re.compile(r"/t5/[^/?#]+/", re.I)),
     ("Telligent (Verint Community)", re.compile(r"/f/[^/?#]+/\d+/[^/?#]+", re.I)),
 ]
 # №154 software that leaves no "Powered by", only its own file addresses in the page code.
-MARKERS = [("Telligent (Verint Community)", re.compile(r"telligent\.evolution|/cfs-filesystemfile/", re.I))]
+MARKERS = [("Telligent (Verint Community)", re.compile(r"telligent\.evolution|/cfs-filesystemfile/", re.I)),
+           ("wpForo", re.compile(r"/plugins/wpforo/", re.I)),
+           ("NodeBB", re.compile(r"""(?:src|href)=["'][^"']*/nodebb[^"']*\.js""", re.I)),
+           ("Flarum", re.compile(r"""id=["']flarum-""", re.I)),
+           ("WoltLab Suite", re.compile(r"woltlab\.com[^<]{0,80}>[^<]*WoltLab", re.I))]
 POWERED = re.compile(r"(?:powered|software|hosted|built|created|made)\s+(?:by|with|on)\s*:?\s*", re.I)
 LINK = re.compile(r"""<a\b[^>]*href=["']([^"']+)["'][^>]*>(.*?)</a>""", re.I | re.S)
 
@@ -299,6 +306,11 @@ def self_test():
                     '<script src="/cfs-filesystemfile/__key/system/js/telligent.evolution.min.js"></script>')
     assert [(g["engine"], g["how"]) for g in tell] == [("Telligent (Verint Community)", "page code")], tell
     assert by_address("https://c.example/general/f/general---forum/61714/hello") == "Telligent (Verint Community)"
+    for u, e in (("https://f.example/thread/1675-hello/", "WoltLab Suite"), ("https://f.example/d/117-hello", "Flarum"),
+                 ("https://x.activeboard.com/t735/hello/", "ActiveBoard"), ("https://f.example/thread/12/hello", "ProBoards / Freeforums")):
+        assert by_address(u) == e, (u, by_address(u))
+    assert by_address("https://docs.example/document/d/123-abc/edit") == ""
+    assert identify("https://f.example/x", '<link href="/wp-content/plugins/wpforo/a.css">')[0]["engine"] == "wpForo"
     assert identify("https://own.example/post/1", "<p>Made with love in Ohio</p>") == []
     items = [{"url_from": "https://a.example/community/bk", "anchor": "BoardKit", "last_seen": "2026-12-01 00:00:00"},
              {"url_from": "https://a.example/other"}, {"url_from": "https://blog.example/top-apps", "anchor": "x"},

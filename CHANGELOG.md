@@ -2,6 +2,20 @@
 
 Each version's section is posted to the news feed and the Telegram channels when it is released. Written for users: what you can do now and what to say to start it.
 
+## 0.107.0 — 2027-01-01
+
+**📚 PARASITER now knows how forums moderate.** 13 kinds of forum software in one reference: XenForo, Discourse, phpBB, MyBB, NodeBB, wpForo, Invision, vBulletin, Flarum, WoltLab, Telligent, Khoros and Xenforum.
+
+**What you get.** Before you write a post, you know what is waiting for it. On Discourse a new user gets 2 links in a post by default. On phpBB the first 3 posts usually wait for a moderator. NodeBB holds the first post until someone approves it. wpForo can cut the links out of a new user's post.
+
+**Where it comes from.** The makers' documentation and, for open-source forums, the default settings in their own code. Every fact is marked with its source. A forum's owner can change the settings, so PARASITER says "by default".
+
+**What to say.** *"How does XenForo moderate?"*, or send a link and say *"break down this platform"*.
+
+**Who gets it.** The full breakdown on Pro and Insider, the short version in the page audit on Free.
+
+**Updating the plugin:** refresh the marketplace, then update the plugin (`/plugin marketplace update parasiter`, then `/plugin update parasiter@parasiter`). Your key, settings and journal stay.
+
 ## 0.106.0 — 2027-01-01
 
 **🔎 Why one forum post goes live and another disappears.** Everyone who posts on forums has seen it: your post is hidden, and someone's review with four links stands right there. Now the breakdown of a forum or community explains it.

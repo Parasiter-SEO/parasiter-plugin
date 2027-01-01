@@ -1,6 +1,6 @@
 ---
 name: platform-analyzer
-description: Break down one parasite SEO platform before investing time in it — affiliate reviews ranking in the top 10 there, registration, indexing of fresh pages, noindex, moderation and keyword filters, account warm-up, content limits, free or paid, stability, how often people post there and which niches rank best — and give a 0–100 score with a verdict on what to publish there and Rumer's class (proven, Web 2.0, Web 3.0); for a Web 3.0 platform researches how people publish there. Use when the user asks "should I post on X", "is X still working", "analyze this platform/forum", or before the first post on a new platform, or asks "how do people publish on X?", "is this Web 2.0 / Web 3.0?".
+description: Break down one parasite SEO platform before investing time in it — affiliate reviews ranking in the top 10 there, registration, indexing of fresh pages, noindex, moderation and keyword filters, account warm-up, content limits, free or paid, stability, how often people post there and which niches rank best — and give a 0–100 score with a verdict on what to publish there and Rumer's class (proven, Web 2.0, Web 3.0); for a Web 3.0 platform researches how people publish there. Use when the user asks "should I post on X", "is X still working", "analyze this platform/forum", or before the first post on a new platform, or asks "how does XenForo / Discourse / phpBB moderate?", "why was my post hidden?", "how do people publish on X?", "is this Web 2.0 / Web 3.0?".
 ---
 
 # Platform Analyzer
